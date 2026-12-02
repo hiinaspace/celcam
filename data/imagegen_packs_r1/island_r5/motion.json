@@ -1,0 +1,312 @@
+{
+ "drawings": 48,
+ "fps": 24,
+ "on": 2,
+ "surf_hold_drawings": 2,
+ "sun_deg": 20.5,
+ "patch": {
+  "r_frac": 0.45,
+  "offset_frac": 0.12,
+  "centre_px": [
+   2788,
+   904
+  ]
+ },
+ "ratios": [
+  60.0,
+  180.0,
+  6000.0
+ ],
+ "defocus_frame": 0.0015,
+ "r_eq_px": 1127.3,
+ "points": 4115,
+ "duty": 0.522,
+ "persistence_mean": 0.884,
+ "lit_frac_band_mean": 0.0448,
+ "radial_profile_d00_ref_units": {
+  "0-5": 0.054,
+  "5-10": 0.051,
+  "10-20": 0.044,
+  "20-30": 0.035,
+  "30-45": 0.018,
+  "45-60": 0.006
+ },
+ "reference_profile": {
+  "0-5": 0.276,
+  "5-10": 0.234,
+  "10-20": 0.193,
+  "20-30": 0.071,
+  "30-45": 0.02,
+  "45-60": 0.005
+ },
+ "bins": {
+  "glint_lo": [
+   0.0,
+   0.45,
+   60.0
+  ],
+  "glint_mid": [
+   0.45,
+   1.2,
+   180.0
+  ],
+  "glint_star": [
+   1.2,
+   99.0,
+   6000.0
+  ]
+ },
+ "counts": [
+  {
+   "glint_lo": 565,
+   "glint_mid": 1445,
+   "glint_star": 135
+  },
+  {
+   "glint_lo": 618,
+   "glint_mid": 1423,
+   "glint_star": 132
+  },
+  {
+   "glint_lo": 560,
+   "glint_mid": 1458,
+   "glint_star": 135
+  },
+  {
+   "glint_lo": 577,
+   "glint_mid": 1434,
+   "glint_star": 134
+  },
+  {
+   "glint_lo": 582,
+   "glint_mid": 1404,
+   "glint_star": 131
+  },
+  {
+   "glint_lo": 552,
+   "glint_mid": 1436,
+   "glint_star": 121
+  },
+  {
+   "glint_lo": 582,
+   "glint_mid": 1428,
+   "glint_star": 121
+  },
+  {
+   "glint_lo": 618,
+   "glint_mid": 1400,
+   "glint_star": 130
+  },
+  {
+   "glint_lo": 600,
+   "glint_mid": 1416,
+   "glint_star": 123
+  },
+  {
+   "glint_lo": 581,
+   "glint_mid": 1389,
+   "glint_star": 131
+  },
+  {
+   "glint_lo": 594,
+   "glint_mid": 1382,
+   "glint_star": 127
+  },
+  {
+   "glint_lo": 589,
+   "glint_mid": 1430,
+   "glint_star": 122
+  },
+  {
+   "glint_lo": 563,
+   "glint_mid": 1428,
+   "glint_star": 135
+  },
+  {
+   "glint_lo": 580,
+   "glint_mid": 1410,
+   "glint_star": 135
+  },
+  {
+   "glint_lo": 542,
+   "glint_mid": 1455,
+   "glint_star": 124
+  },
+  {
+   "glint_lo": 562,
+   "glint_mid": 1422,
+   "glint_star": 121
+  },
+  {
+   "glint_lo": 615,
+   "glint_mid": 1385,
+   "glint_star": 119
+  },
+  {
+   "glint_lo": 603,
+   "glint_mid": 1412,
+   "glint_star": 116
+  },
+  {
+   "glint_lo": 582,
+   "glint_mid": 1424,
+   "glint_star": 126
+  },
+  {
+   "glint_lo": 571,
+   "glint_mid": 1412,
+   "glint_star": 135
+  },
+  {
+   "glint_lo": 566,
+   "glint_mid": 1398,
+   "glint_star": 141
+  },
+  {
+   "glint_lo": 607,
+   "glint_mid": 1383,
+   "glint_star": 135
+  },
+  {
+   "glint_lo": 586,
+   "glint_mid": 1413,
+   "glint_star": 127
+  },
+  {
+   "glint_lo": 601,
+   "glint_mid": 1394,
+   "glint_star": 131
+  },
+  {
+   "glint_lo": 573,
+   "glint_mid": 1395,
+   "glint_star": 138
+  },
+  {
+   "glint_lo": 567,
+   "glint_mid": 1362,
+   "glint_star": 142
+  },
+  {
+   "glint_lo": 566,
+   "glint_mid": 1402,
+   "glint_star": 133
+  },
+  {
+   "glint_lo": 571,
+   "glint_mid": 1426,
+   "glint_star": 131
+  },
+  {
+   "glint_lo": 599,
+   "glint_mid": 1428,
+   "glint_star": 121
+  },
+  {
+   "glint_lo": 563,
+   "glint_mid": 1475,
+   "glint_star": 118
+  },
+  {
+   "glint_lo": 586,
+   "glint_mid": 1478,
+   "glint_star": 119
+  },
+  {
+   "glint_lo": 596,
+   "glint_mid": 1471,
+   "glint_star": 120
+  },
+  {
+   "glint_lo": 592,
+   "glint_mid": 1466,
+   "glint_star": 120
+  },
+  {
+   "glint_lo": 632,
+   "glint_mid": 1450,
+   "glint_star": 121
+  },
+  {
+   "glint_lo": 588,
+   "glint_mid": 1438,
+   "glint_star": 129
+  },
+  {
+   "glint_lo": 595,
+   "glint_mid": 1438,
+   "glint_star": 125
+  },
+  {
+   "glint_lo": 546,
+   "glint_mid": 1404,
+   "glint_star": 145
+  },
+  {
+   "glint_lo": 569,
+   "glint_mid": 1371,
+   "glint_star": 138
+  },
+  {
+   "glint_lo": 538,
+   "glint_mid": 1405,
+   "glint_star": 126
+  },
+  {
+   "glint_lo": 584,
+   "glint_mid": 1351,
+   "glint_star": 131
+  },
+  {
+   "glint_lo": 623,
+   "glint_mid": 1335,
+   "glint_star": 122
+  },
+  {
+   "glint_lo": 552,
+   "glint_mid": 1351,
+   "glint_star": 126
+  },
+  {
+   "glint_lo": 588,
+   "glint_mid": 1368,
+   "glint_star": 124
+  },
+  {
+   "glint_lo": 565,
+   "glint_mid": 1404,
+   "glint_star": 132
+  },
+  {
+   "glint_lo": 583,
+   "glint_mid": 1422,
+   "glint_star": 131
+  },
+  {
+   "glint_lo": 618,
+   "glint_mid": 1422,
+   "glint_star": 132
+  },
+  {
+   "glint_lo": 590,
+   "glint_mid": 1463,
+   "glint_star": 125
+  },
+  {
+   "glint_lo": 579,
+   "glint_mid": 1465,
+   "glint_star": 121
+  }
+ ],
+ "registration": {
+  "method": "polar warp, ring median radius -> bg waterline",
+  "ring_centre": [
+   288.8,
+   257.4
+  ],
+  "island_centre": [
+   615.2,
+   461.5
+  ]
+ }
+}

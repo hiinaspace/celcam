@@ -1,0 +1,12 @@
+1. PARTIAL — the driving setup reads, but the dense, bright white sparkle field makes the sea feel like a particle effect rather than calm water. Assessment is from extracted frames and transition measurements, not real-time playback.
+
+2. DRIVING: Yes. The tracked car against rightward-moving guardrail posts is the strongest cue; changing wheel drawings and restrained body bounce support it. The posts advance about 35 pixels per frame (840 pixels/second), repeating every eight frames: a conspicuously fast, regular cadence with strobing risk. The unbroken road stripe contributes little motion information, and the sharp wheel drawings can read as alternating poses rather than continuous rolling.
+
+3. SEA: The level horizon and broad, quiet color bands read as calm. The reflection's placement beneath the sun is convincing, but hundreds of round white points and numerous large crossed flares resemble suspended glitter/confetti. They need more horizontal water-surface structure. Heavy changing grain adds visual agitation across otherwise quiet areas.
+
+4. SEAM: No obvious special jump at f47 -> f00 in the inspected frames. Guardrail displacement remains 35 pixels through the wrap. After softening grain, the whole-frame boundary difference is essentially the ordinary median (4.83 versus 4.79 intensity levels). Wheel/body changes fall within ordinary transitions. The eight-frame rail repetition is more conspicuous than the two-second boundary; numerical continuity does not guarantee an imperceptible seam in playback.
+
+5. TOP THREE FIXES:
+- Replace most round glints with short, warm horizontal strokes; reduce white saturation and reserve large cross flares for a few softly fading highlights.
+- Reduce grain amplitude and chromatic noise so the sea and painted shading remain legible between frames.
+- Add directional blur to the fast-moving rail/posts and slight rotational softness to wheel drawings, preserving the existing wrap displacement and timing.

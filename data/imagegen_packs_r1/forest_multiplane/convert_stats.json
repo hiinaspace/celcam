@@ -1,0 +1,15 @@
+{
+ "girl": {
+  "coverage": 0.052553272694449094,
+  "ink_frac_of_cel": 0.08122770360989544,
+  "colours": 8
+ },
+ "foreground_leaves": {
+  "coverage": 0.22618598708033322,
+  "ink_frac_of_cel": 0.005250861859244658,
+  "colours": 8
+ },
+ "tlight_open_frac": {
+  "sun_glints": 0.0001340892916945747
+ }
+}

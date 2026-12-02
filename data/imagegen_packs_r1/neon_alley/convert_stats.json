@@ -1,0 +1,13 @@
+{
+ "woman": {
+  "coverage": 0.11033275729445746,
+  "ink_frac_of_cel": 0.061191218296155,
+  "colours": 8
+ },
+ "tlight_open_frac": {
+  "neon_magenta": 0.01494523270051909,
+  "neon_cyan": 0.009037045927871735,
+  "neon_green": 0.0008849075634209645,
+  "lanterns": 0.004119648202026122
+ }
+}

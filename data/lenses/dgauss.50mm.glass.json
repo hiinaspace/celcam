@@ -1,0 +1,13 @@
+{
+  "source": "U.S. Patent 2,673,491, example table",
+  "source_url": "https://patents.google.com/patent/US2673491A/en",
+  "reference_wavelength_nm": 587.6,
+  "assignments": [
+    {"surface_index": 0, "nd": 1.67125, "vd": 47.1},
+    {"surface_index": 2, "nd": 1.67125, "vd": 47.1},
+    {"surface_index": 3, "nd": 1.69842, "vd": 30.1},
+    {"surface_index": 6, "nd": 1.60266, "vd": 38.4},
+    {"surface_index": 7, "nd": 1.65953, "vd": 57.0},
+    {"surface_index": 9, "nd": 1.71740, "vd": 48.1}
+  ]
+}

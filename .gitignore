@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+*.pyc
+/out/
+/renders/
+*.exr
+!tests/**/golden/*.exr
+
+# Feasibility probes write nothing durable; run outputs live in /work/cel-runs.
+/probes/**/out/
+
+# Calibration sprint outputs (celcam calibrate --out runs/...).
+/runs/

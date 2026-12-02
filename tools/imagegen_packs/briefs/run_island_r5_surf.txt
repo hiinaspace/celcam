@@ -1,0 +1,20 @@
+Use your image generation tool (the newest image model, which can make animation sprite sheets).
+Inputs in ./pack/: finished.png (an overhead tropical island, 1536x1024) and cel_surf.png (the surf
+line around its shoreline on transparent).
+
+Make ONE file, ./pack/surf_sheet.png: a single animation sprite sheet for a seamless looping GIF of
+shoreline surf, drawn the way a 1990 anime effects animator would cel-animate it. Exactly 6
+sequential frames in a precise 3-column by 2-row grid, read left-to-right then top-to-bottom; every
+panel identical dimensions; no borders, gutters, labels or numbers. Each panel shows the WHOLE
+shoreline ring (same shape, proportions and orientation as cel_surf.png) on a pure flat MAGENTA
+(#FF00FF) background with nothing else (no island, no water).
+The motion must NOT be the whole ring pulsing or swelling uniformly. Instead: a number of separate
+small curved wave crests / ripple lines, each a distinct white stroke with a pale-blue shadow tone
+and thin dark ink outline, travel in toward the shore at different places around the ring; each
+crest moves inward a little each frame, breaks into a short lacy foam fringe at the waterline, and a
+new crest appears further out. Different parts of the ring are at different phases, so at any
+moment some crests are arriving while others are just forming. Frame 6 leads smoothly into frame 1.
+A thin steady foam line stays along the waterline itself. Flat cel paint, no gradients, no glow.
+Then add "surf_sheet": "surf_sheet.png" and the exact prompt under prompts.surf_sheet to
+./pack/manifest.json (create it as {"scene":"island_r5","cels":[],"tlight":{},"prompts":{}} if
+missing). No code post-processing except copying/renaming.

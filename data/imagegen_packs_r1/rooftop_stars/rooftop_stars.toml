@@ -1,0 +1,83 @@
+# Imagegen test pack "rooftop_stars" (gpt-image via Codex, 2026-11-03). Artwork is generated, palettes are
+# k-means of the generated cels: declared, not measured. Camera note: hold; 4-point cross screen on the T-light pass (2 mm pitch, 15 um groove)
+[shot]
+name = "rooftop_stars"
+description = "Imagegen test pack rooftop_stars; reference shot is generated, not ground truth."
+asset_root = "."
+seed = 7
+[film]
+format = "academy_35"
+grain = true
+halation = true
+[stock]
+id = "kodak_vision3_500t"
+stand_in_for = "period EI 100T tungsten negative"
+[lens]
+f_number = 5.6
+focus_layer = "boy"
+focus_offset_mm = 0.0
+
+[stand]
+field_width_mm = 304.8
+exposure_bias_stops = 1.0
+[stand.lamps]
+temperature_k = 3200.0
+angle_deg = 35.0
+height_m = 1.2
+[stand.platen]
+ior = 1.52
+thickness_mm = 6.0
+gap_mm = 0.2
+
+[[layers]]
+kind = "background"
+name = "background"
+image = "background.png"
+
+[[layers]]
+kind = "cel"
+name = "fence"
+ink = "fence_ink.png"
+paint_id = "fence_paint.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#8f95a5"
+"2" = "#4e535e"
+"3" = "#818793"
+"4" = "#5f6570"
+"5" = "#060607"
+"6" = "#3e424e"
+"7" = "#717783"
+"8" = "#858b9e"
+
+[[layers]]
+kind = "cel"
+name = "boy"
+ink = "boy_ink.png"
+paint_id = "boy_paint.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#131212"
+"2" = "#2a2734"
+"3" = "#dbaf99"
+"4" = "#1e1d22"
+"5" = "#8c6e62"
+"6" = "#2a2833"
+"7" = "#4f423b"
+"8" = "#f3f1ee"
+
+[[t_passes]]
+name = "white_points"
+mask = "t_white_points.png"
+gel = { srgb = "#FFFFFF" }
+exposure_ratio = 24.0
+defocus_frame = 0.0
+front_filters = [{ kind = "cross_screen", line_pitch_mm = 2.0, groove_width_um = 15.0, orientations_deg = [45.0, 135.0] }]
+
+[[t_passes]]
+name = "red_points"
+mask = "t_red_points.png"
+gel = { srgb = "#FF0000" }
+exposure_ratio = 24.0
+defocus_frame = 0.0
+front_filters = [{ kind = "cross_screen", line_pitch_mm = 2.0, groove_width_um = 15.0, orientations_deg = [45.0, 135.0] }]

@@ -1,0 +1,298 @@
+{
+ "drawings": 48,
+ "fps": 24,
+ "on": 2,
+ "surf_hold_drawings": 2,
+ "sun_deg": 20.5,
+ "r_eq_px": 1126.0,
+ "points": 3556,
+ "duty": 0.522,
+ "persistence_mean": 0.892,
+ "lit_frac_band_mean": 0.1163,
+ "radial_profile_d00_ref_units": {
+  "0-5": 0.242,
+  "5-10": 0.238,
+  "10-20": 0.169,
+  "20-30": 0.053,
+  "30-45": 0.011,
+  "45-60": 0.0
+ },
+ "reference_profile": {
+  "0-5": 0.276,
+  "5-10": 0.234,
+  "10-20": 0.193,
+  "20-30": 0.071,
+  "30-45": 0.02,
+  "45-60": 0.005
+ },
+ "bins": {
+  "glint_lo": [
+   0.0,
+   0.45,
+   4.0
+  ],
+  "glint_mid": [
+   0.45,
+   1.2,
+   12.0
+  ],
+  "glint_hi": [
+   1.2,
+   99.0,
+   40.0
+  ]
+ },
+ "counts": [
+  {
+   "glint_lo": 478,
+   "glint_mid": 1243,
+   "glint_hi": 128
+  },
+  {
+   "glint_lo": 510,
+   "glint_mid": 1235,
+   "glint_hi": 129
+  },
+  {
+   "glint_lo": 521,
+   "glint_mid": 1225,
+   "glint_hi": 143
+  },
+  {
+   "glint_lo": 485,
+   "glint_mid": 1236,
+   "glint_hi": 132
+  },
+  {
+   "glint_lo": 540,
+   "glint_mid": 1198,
+   "glint_hi": 120
+  },
+  {
+   "glint_lo": 527,
+   "glint_mid": 1214,
+   "glint_hi": 110
+  },
+  {
+   "glint_lo": 530,
+   "glint_mid": 1232,
+   "glint_hi": 95
+  },
+  {
+   "glint_lo": 470,
+   "glint_mid": 1249,
+   "glint_hi": 96
+  },
+  {
+   "glint_lo": 490,
+   "glint_mid": 1235,
+   "glint_hi": 95
+  },
+  {
+   "glint_lo": 512,
+   "glint_mid": 1219,
+   "glint_hi": 87
+  },
+  {
+   "glint_lo": 462,
+   "glint_mid": 1222,
+   "glint_hi": 81
+  },
+  {
+   "glint_lo": 526,
+   "glint_mid": 1206,
+   "glint_hi": 87
+  },
+  {
+   "glint_lo": 507,
+   "glint_mid": 1224,
+   "glint_hi": 87
+  },
+  {
+   "glint_lo": 488,
+   "glint_mid": 1241,
+   "glint_hi": 87
+  },
+  {
+   "glint_lo": 490,
+   "glint_mid": 1204,
+   "glint_hi": 103
+  },
+  {
+   "glint_lo": 496,
+   "glint_mid": 1195,
+   "glint_hi": 105
+  },
+  {
+   "glint_lo": 547,
+   "glint_mid": 1169,
+   "glint_hi": 109
+  },
+  {
+   "glint_lo": 508,
+   "glint_mid": 1216,
+   "glint_hi": 106
+  },
+  {
+   "glint_lo": 543,
+   "glint_mid": 1205,
+   "glint_hi": 116
+  },
+  {
+   "glint_lo": 482,
+   "glint_mid": 1248,
+   "glint_hi": 114
+  },
+  {
+   "glint_lo": 456,
+   "glint_mid": 1265,
+   "glint_hi": 113
+  },
+  {
+   "glint_lo": 512,
+   "glint_mid": 1247,
+   "glint_hi": 119
+  },
+  {
+   "glint_lo": 489,
+   "glint_mid": 1270,
+   "glint_hi": 114
+  },
+  {
+   "glint_lo": 500,
+   "glint_mid": 1259,
+   "glint_hi": 121
+  },
+  {
+   "glint_lo": 502,
+   "glint_mid": 1248,
+   "glint_hi": 118
+  },
+  {
+   "glint_lo": 510,
+   "glint_mid": 1230,
+   "glint_hi": 114
+  },
+  {
+   "glint_lo": 496,
+   "glint_mid": 1217,
+   "glint_hi": 120
+  },
+  {
+   "glint_lo": 493,
+   "glint_mid": 1212,
+   "glint_hi": 119
+  },
+  {
+   "glint_lo": 566,
+   "glint_mid": 1187,
+   "glint_hi": 112
+  },
+  {
+   "glint_lo": 514,
+   "glint_mid": 1219,
+   "glint_hi": 104
+  },
+  {
+   "glint_lo": 528,
+   "glint_mid": 1205,
+   "glint_hi": 98
+  },
+  {
+   "glint_lo": 475,
+   "glint_mid": 1233,
+   "glint_hi": 96
+  },
+  {
+   "glint_lo": 466,
+   "glint_mid": 1230,
+   "glint_hi": 105
+  },
+  {
+   "glint_lo": 512,
+   "glint_mid": 1224,
+   "glint_hi": 102
+  },
+  {
+   "glint_lo": 487,
+   "glint_mid": 1230,
+   "glint_hi": 104
+  },
+  {
+   "glint_lo": 518,
+   "glint_mid": 1230,
+   "glint_hi": 100
+  },
+  {
+   "glint_lo": 481,
+   "glint_mid": 1235,
+   "glint_hi": 95
+  },
+  {
+   "glint_lo": 501,
+   "glint_mid": 1236,
+   "glint_hi": 93
+  },
+  {
+   "glint_lo": 492,
+   "glint_mid": 1231,
+   "glint_hi": 100
+  },
+  {
+   "glint_lo": 491,
+   "glint_mid": 1211,
+   "glint_hi": 105
+  },
+  {
+   "glint_lo": 571,
+   "glint_mid": 1174,
+   "glint_hi": 99
+  },
+  {
+   "glint_lo": 508,
+   "glint_mid": 1211,
+   "glint_hi": 91
+  },
+  {
+   "glint_lo": 518,
+   "glint_mid": 1197,
+   "glint_hi": 93
+  },
+  {
+   "glint_lo": 490,
+   "glint_mid": 1224,
+   "glint_hi": 101
+  },
+  {
+   "glint_lo": 482,
+   "glint_mid": 1254,
+   "glint_hi": 105
+  },
+  {
+   "glint_lo": 499,
+   "glint_mid": 1252,
+   "glint_hi": 113
+  },
+  {
+   "glint_lo": 487,
+   "glint_mid": 1243,
+   "glint_hi": 117
+  },
+  {
+   "glint_lo": 505,
+   "glint_mid": 1243,
+   "glint_hi": 121
+  }
+ ],
+ "registration": {
+  "method": "polar warp, ring median radius -> bg waterline",
+  "ring_centre": [
+   298.2,
+   250.0
+  ],
+  "island_centre": [
+   615.6,
+   460.8
+  ]
+ }
+}

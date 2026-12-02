@@ -1,0 +1,52 @@
+# Imagegen test pack "island_r5" (gpt-image via Codex, 2026-11-03). Artwork is generated, palettes are
+# k-means of the generated cels: declared, not measured. Camera note: overhead hold; round sun-glitter patch of pinhole glints (brightest through a cross screen) scintillates per drawing; surf cel cycles 6 drawings; house painted into the bg
+[shot]
+name = "island_r5"
+description = "Imagegen test pack island_r5; reference shot is generated, not ground truth."
+asset_root = "."
+seed = 7
+[film]
+format = "academy_35"
+grain = true
+halation = true
+[stock]
+id = "kodak_vision3_500t"
+stand_in_for = "period EI 100T tungsten negative"
+[lens]
+f_number = 5.6
+focus_layer = "surf"
+focus_offset_mm = 0.0
+
+[stand]
+field_width_mm = 304.8
+exposure_bias_stops = 1.5
+[stand.lamps]
+temperature_k = 3200.0
+angle_deg = 35.0
+height_m = 1.2
+[stand.platen]
+ior = 1.52
+thickness_mm = 6.0
+gap_mm = 0.2
+
+[[layers]]
+kind = "background"
+name = "background"
+image = "background.png"
+
+[[layers]]
+kind = "cel"
+name = "surf"
+ink = "surf_ink.png"
+paint_id = "surf_paint.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#b9e2f9"
+"2" = "#fafafc"
+"3" = "#494b4f"
+"4" = "#94cdf5"
+"5" = "#3b566e"
+"6" = "#858486"
+"7" = "#6892b1"
+"8" = "#c1c1c2"
+

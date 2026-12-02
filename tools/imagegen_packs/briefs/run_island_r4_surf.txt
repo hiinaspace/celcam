@@ -1,0 +1,16 @@
+Use your image generation tool (the newest image model, which can make animation sprite sheets).
+Inputs in ./pack/: finished.png (an overhead tropical island, 1536x1024) and cel_surf.png (the thin
+surf/foam line around its shoreline on transparent).
+
+Make ONE file, ./pack/surf_sheet.png: a single animation sprite sheet for a seamless looping GIF of
+the surf only. Exactly 6 sequential frames in a precise 3-column by 2-row grid, read left-to-right
+then top-to-bottom; every panel identical dimensions; no borders, gutters, labels or numbers. Each
+panel shows the WHOLE shoreline foam ring with the same shape, proportions and orientation as in
+cel_surf.png / finished.png, on a pure flat MAGENTA (#FF00FF) background with nothing else (no
+island, no water). The foam gently washes up the beach and draws back, its broken lacy edge
+shifting; frame 6 transitions smoothly into frame 1. Draw it like a 1990 hand-painted anime cel:
+flat white foam with one flat pale-blue shadow tone and a thin dark ink outline, slightly thicker
+and more broken-lacy than cel_surf.png on the sunlit right side.
+Use finished.png and cel_surf.png as references so the ring geometry matches.
+Then add "surf_sheet": "surf_sheet.png" and the exact prompt (under prompts.surf_sheet) to
+./pack/manifest.json. No code post-processing except copying/renaming.

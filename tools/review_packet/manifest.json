@@ -1,0 +1,507 @@
+{
+ "placeholder": false,
+ "title": "Rostrum Review",
+ "items": [
+  {
+   "id": "night_street_academy_35",
+   "title": "Night street, 35 mm Academy",
+   "caption": "Feature gauge. 2048 px at 10.7 µm/px, 8192 spp, VISION3 500T as a stand-in for a period EI 100T stock, printed to 2383 and viewed through a K75P projector. Glows are T光 second exposures. Hold to swap against the flat digital comparator.",
+   "variants": [
+    {
+     "key": "hero",
+     "label": "Photographed · datasheet film MTF",
+     "src": "img/night_street_academy_35_hero.jpg",
+     "w": 2048,
+     "h": 1493,
+     "pitch_um": 10.72,
+     "format": "academy_35",
+     "notes": "film sharpness fitted to Kodak 5219 published MTF; gamut-compressed display"
+    },
+    {
+     "key": "softfilm",
+     "label": "Photographed · old film model (softer)",
+     "src": "img/night_street_academy_35_softfilm.jpg",
+     "w": 2048,
+     "h": 1493,
+     "pitch_um": 10.72,
+     "format": "academy_35",
+     "notes": "previous emulsion-scatter prior, 2–2.7× softer than the datasheet"
+    },
+    {
+     "key": "hard",
+     "label": "Photographed · hard T光 (no defocus or diffusion)",
+     "src": "img/night_street_academy_35_hard.jpg",
+     "w": 2048,
+     "h": 1493,
+     "pitch_um": 10.72,
+     "format": "academy_35",
+     "notes": "same film; T光 passes sharp"
+    },
+    {
+     "key": "win",
+     "label": "Photographed · windows T光 at 0.25× exposure",
+     "src": "img/night_street_academy_35_win.jpg",
+     "w": 2048,
+     "h": 1493,
+     "pitch_um": 10.72,
+     "format": "academy_35",
+     "notes": "window gel exposure cut two stops"
+    },
+    {
+     "key": "clip",
+     "label": "Photographed · old display write (hard clip)",
+     "src": "img/night_street_academy_35_clip.jpg",
+     "w": 2048,
+     "h": 1493,
+     "pitch_um": 10.72,
+     "format": "academy_35",
+     "notes": "31% of pixels had red clipped to 0"
+    },
+    {
+     "key": "digital",
+     "label": "Flat digital comparator",
+     "src": "img/night_street_academy_35_digital.jpg",
+     "w": 2048,
+     "h": 1493,
+     "pitch_um": 10.72,
+     "format": "academy_35",
+     "notes": "same artwork composited in software with a simple glow"
+    },
+    {
+     "key": "crn",
+     "label": "R6 · datasheet film, grain held fixed",
+     "src": "img/night_street_academy_35_crn.jpg",
+     "w": 2048,
+     "h": 1493,
+     "pitch_um": 10.72,
+     "format": "academy_35",
+     "notes": "common-random-number grain: same grain pattern across variants"
+    },
+    {
+     "key": "crnold",
+     "label": "R6 · old film model, same grain",
+     "src": "img/night_street_academy_35_crnold.jpg",
+     "w": 2048,
+     "h": 1493,
+     "pitch_um": 10.72,
+     "format": "academy_35",
+     "notes": "Q4 redone without the grain confound"
+    },
+    {
+     "key": "dye",
+     "label": "R6 · dye-cloud grain + 2383 print MTF",
+     "src": "img/night_street_academy_35_dye.jpg",
+     "w": 2048,
+     "h": 1493,
+     "pitch_um": 10.72,
+     "format": "academy_35",
+     "notes": "grain clumps of 8/8/11 µm (prior), 48 µm granularity kept"
+    }
+   ],
+   "crops": [
+    {
+     "region": "headlight",
+     "label": "Headlight",
+     "variants": {
+      "hero": "img/night_street_academy_35_hero_headlight.png",
+      "softfilm": "img/night_street_academy_35_softfilm_headlight.png",
+      "hard": "img/night_street_academy_35_hard_headlight.png",
+      "win": "img/night_street_academy_35_win_headlight.png",
+      "clip": "img/night_street_academy_35_clip_headlight.png",
+      "digital": "img/night_street_academy_35_digital_headlight.png",
+      "crn": "img/night_street_academy_35_crn_headlight.png",
+      "crnold": "img/night_street_academy_35_crnold_headlight.png",
+      "dye": "img/night_street_academy_35_dye_headlight.png"
+     },
+     "bbox": {
+      "x": 887,
+      "y": 647,
+      "w": 384,
+      "h": 384
+     }
+    },
+    {
+     "region": "neon_sign",
+     "label": "Neon sign",
+     "variants": {
+      "hero": "img/night_street_academy_35_hero_neon_sign.png",
+      "softfilm": "img/night_street_academy_35_softfilm_neon_sign.png",
+      "hard": "img/night_street_academy_35_hard_neon_sign.png",
+      "win": "img/night_street_academy_35_win_neon_sign.png",
+      "clip": "img/night_street_academy_35_clip_neon_sign.png",
+      "digital": "img/night_street_academy_35_digital_neon_sign.png",
+      "crn": "img/night_street_academy_35_crn_neon_sign.png",
+      "crnold": "img/night_street_academy_35_crnold_neon_sign.png",
+      "dye": "img/night_street_academy_35_dye_neon_sign.png"
+     },
+     "bbox": {
+      "x": 1588,
+      "y": 287,
+      "w": 384,
+      "h": 384
+     }
+    },
+    {
+     "region": "scooter_ink_line",
+     "label": "Scooter ink line",
+     "variants": {
+      "hero": "img/night_street_academy_35_hero_scooter_ink_line.png",
+      "softfilm": "img/night_street_academy_35_softfilm_scooter_ink_line.png",
+      "hard": "img/night_street_academy_35_hard_scooter_ink_line.png",
+      "win": "img/night_street_academy_35_win_scooter_ink_line.png",
+      "clip": "img/night_street_academy_35_clip_scooter_ink_line.png",
+      "digital": "img/night_street_academy_35_digital_scooter_ink_line.png",
+      "crn": "img/night_street_academy_35_crn_scooter_ink_line.png",
+      "crnold": "img/night_street_academy_35_crnold_scooter_ink_line.png",
+      "dye": "img/night_street_academy_35_dye_scooter_ink_line.png"
+     },
+     "bbox": {
+      "x": 988,
+      "y": 808,
+      "w": 384,
+      "h": 384
+     }
+    },
+    {
+     "region": "dark_wall_sky_grain",
+     "label": "Sky and wall grain",
+     "variants": {
+      "hero": "img/night_street_academy_35_hero_dark_wall_sky_grain.png",
+      "softfilm": "img/night_street_academy_35_softfilm_dark_wall_sky_grain.png",
+      "hard": "img/night_street_academy_35_hard_dark_wall_sky_grain.png",
+      "win": "img/night_street_academy_35_win_dark_wall_sky_grain.png",
+      "clip": "img/night_street_academy_35_clip_dark_wall_sky_grain.png",
+      "digital": "img/night_street_academy_35_digital_dark_wall_sky_grain.png",
+      "crn": "img/night_street_academy_35_crn_dark_wall_sky_grain.png",
+      "crnold": "img/night_street_academy_35_crnold_dark_wall_sky_grain.png",
+      "dye": "img/night_street_academy_35_dye_dark_wall_sky_grain.png"
+     }
+    }
+   ],
+   "default_ab": [
+    "hero",
+    "digital"
+   ]
+  },
+  {
+   "id": "night_street_standard_16",
+   "title": "Night street, 16 mm",
+   "caption": "TV gauge, the period norm for 80s/90s TV anime. 2048 px at 5.0 µm/px on the smaller frame, so grain and lens softness are larger relative to the picture. Hold to swap against the 35 mm still.",
+   "variants": [
+    {
+     "key": "hero",
+     "label": "16 mm photographed · datasheet film MTF",
+     "src": "img/night_street_standard_16_hero.jpg",
+     "w": 2048,
+     "h": 1495,
+     "pitch_um": 5.01,
+     "format": "standard_16",
+     "notes": "as the 35 mm hero"
+    },
+    {
+     "key": "softfilm",
+     "label": "16 mm · old film model (softer)",
+     "src": "img/night_street_standard_16_softfilm.jpg",
+     "w": 2048,
+     "h": 1495,
+     "pitch_um": 5.01,
+     "format": "standard_16",
+     "notes": "previous scatter prior"
+    },
+    {
+     "key": "a35",
+     "label": "35 mm Academy photographed (for comparison)",
+     "src": "img/night_street_standard_16_a35.jpg",
+     "w": 2048,
+     "h": 1493,
+     "pitch_um": 10.72,
+     "format": "academy_35",
+     "notes": "same shot on the larger gauge"
+    },
+    {
+     "key": "digital",
+     "label": "Flat digital comparator",
+     "src": "img/night_street_standard_16_digital.jpg",
+     "w": 2048,
+     "h": 1495,
+     "pitch_um": 5.01,
+     "format": "standard_16",
+     "notes": ""
+    },
+    {
+     "key": "crn",
+     "label": "R6 · 16 mm, grain held fixed",
+     "src": "img/night_street_standard_16_crn.jpg",
+     "w": 2048,
+     "h": 1495,
+     "pitch_um": 5.01,
+     "format": "standard_16",
+     "notes": "white per-pixel grain, CRN"
+    },
+    {
+     "key": "dye",
+     "label": "R6 · 16 mm, dye-cloud grain + 2383 print MTF",
+     "src": "img/night_street_standard_16_dye.jpg",
+     "w": 2048,
+     "h": 1495,
+     "pitch_um": 5.01,
+     "format": "standard_16",
+     "notes": "grain clumps of 8/8/11 µm (prior)"
+    }
+   ],
+   "crops": [
+    {
+     "region": "headlight",
+     "label": "Headlight",
+     "variants": {
+      "hero": "img/night_street_standard_16_hero_headlight.png",
+      "softfilm": "img/night_street_standard_16_softfilm_headlight.png",
+      "a35": "img/night_street_standard_16_a35_headlight.png",
+      "digital": "img/night_street_standard_16_digital_headlight.png",
+      "crn": "img/night_street_standard_16_crn_headlight.png",
+      "dye": "img/night_street_standard_16_dye_headlight.png"
+     },
+     "bbox": {
+      "x": 887,
+      "y": 648,
+      "w": 384,
+      "h": 384
+     }
+    },
+    {
+     "region": "neon_sign",
+     "label": "Neon sign",
+     "variants": {
+      "hero": "img/night_street_standard_16_hero_neon_sign.png",
+      "softfilm": "img/night_street_standard_16_softfilm_neon_sign.png",
+      "a35": "img/night_street_standard_16_a35_neon_sign.png",
+      "digital": "img/night_street_standard_16_digital_neon_sign.png",
+      "crn": "img/night_street_standard_16_crn_neon_sign.png",
+      "dye": "img/night_street_standard_16_dye_neon_sign.png"
+     },
+     "bbox": {
+      "x": 1588,
+      "y": 288,
+      "w": 384,
+      "h": 384
+     }
+    },
+    {
+     "region": "scooter_ink_line",
+     "label": "Scooter ink line",
+     "variants": {
+      "hero": "img/night_street_standard_16_hero_scooter_ink_line.png",
+      "softfilm": "img/night_street_standard_16_softfilm_scooter_ink_line.png",
+      "a35": "img/night_street_standard_16_a35_scooter_ink_line.png",
+      "digital": "img/night_street_standard_16_digital_scooter_ink_line.png",
+      "crn": "img/night_street_standard_16_crn_scooter_ink_line.png",
+      "dye": "img/night_street_standard_16_dye_scooter_ink_line.png"
+     },
+     "bbox": {
+      "x": 988,
+      "y": 810,
+      "w": 384,
+      "h": 384
+     }
+    },
+    {
+     "region": "dark_wall_sky_grain",
+     "label": "Sky and wall grain",
+     "variants": {
+      "hero": "img/night_street_standard_16_hero_dark_wall_sky_grain.png",
+      "softfilm": "img/night_street_standard_16_softfilm_dark_wall_sky_grain.png",
+      "a35": "img/night_street_standard_16_a35_dark_wall_sky_grain.png",
+      "digital": "img/night_street_standard_16_digital_dark_wall_sky_grain.png",
+      "crn": "img/night_street_standard_16_crn_dark_wall_sky_grain.png",
+      "dye": "img/night_street_standard_16_dye_dark_wall_sky_grain.png"
+     }
+    }
+   ],
+   "default_ab": [
+    "hero",
+    "a35"
+   ]
+  }
+ ],
+ "calibration": [
+  {
+   "format": "academy_35",
+   "label": "35 mm Academy · 21.95 × 16.00 mm",
+   "sheet": "img/cal_academy_35.png",
+   "pitch_declared_um": 10.716,
+   "pitch_measured_um": 10.728,
+   "mtf": {
+    "10": 0.954,
+    "20": 0.862,
+    "30": 0.756
+   },
+   "grain_x1000": {
+    "R": 11.7,
+    "G": 10.7,
+    "B": 18.3
+   },
+   "halo": {
+    "r50_um": 71.1,
+    "r90_um": 138.7
+   },
+   "oracles": [
+    {
+     "name": "Ruler pitch within 1% of declared",
+     "pass": true
+    },
+    {
+     "name": "Grain and halo agree across resolutions within 5%",
+     "pass": true
+    },
+    {
+     "name": "Lens MTF agrees across resolutions (±0.02)",
+     "detail": "Academy 1024 vs 2048 differs by 0.056 at 20 cyc/mm because 1024 is pixel-limited (0.43 cyc/px); 2048 vs 3072 agree within 0.011",
+     "pass": false
+    },
+    {
+     "name": "Grain is spatially correlated like dye clouds",
+     "detail": "neighbour correlation ≈ 0.00: grain is white per-pixel noise. Known defect, not yet fixed",
+     "pass": false
+    }
+   ],
+   "note": "Measured at the shot's 12-field (304.8 mm), f/5.6, with the old film model; datasheet-fit film-only MTF50 is R 62.5 / G 53.6 / B 35.1 cyc/mm (Kodak: 60.2 / 52.4 / 34.3). Grain vs Kodak plot: G and B in range, R about 1.5× high."
+  },
+  {
+   "format": "standard_16",
+   "label": "16 mm · 10.26 × 7.49 mm",
+   "sheet": "img/cal_standard_16.png",
+   "pitch_declared_um": 5.011,
+   "pitch_measured_um": 5.011,
+   "mtf": {
+    "10": 0.971,
+    "20": 0.907,
+    "30": 0.796
+   },
+   "grain_x1000": {
+    "R": 11.7,
+    "G": 10.7,
+    "B": 18.4
+   },
+   "halo": {
+    "r50_um": 70.3,
+    "r90_um": 137.8
+   },
+   "oracles": [
+    {
+     "name": "Ruler pitch within 1% of declared",
+     "pass": true
+    },
+    {
+     "name": "Grain and halo agree across resolutions within 5%",
+     "pass": true
+    },
+    {
+     "name": "Lens MTF agrees across resolutions (±0.02)",
+     "detail": "Academy 1024 vs 2048 differs by 0.056 at 20 cyc/mm because 1024 is pixel-limited (0.43 cyc/px); 2048 vs 3072 agree within 0.011",
+     "pass": true
+    },
+    {
+     "name": "Grain is spatially correlated like dye clouds",
+     "detail": "neighbour correlation ≈ 0.00: grain is white per-pixel noise. Known defect, not yet fixed",
+     "pass": false
+    }
+   ],
+   "note": "Measured at the shot's 12-field (304.8 mm), f/5.6, with the old film model; datasheet-fit film-only MTF50 is R 62.5 / G 53.6 / B 35.1 cyc/mm (Kodak: 60.2 / 52.4 / 34.3). Grain vs Kodak plot: G and B in range, R about 1.5× high."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "item": "night_street_academy_35",
+   "text": "Does the 35 mm still read as a photographed cel frame, clearly different from the flat digital comparator?",
+   "compare": {
+    "item": "night_street_academy_35",
+    "a": "hero",
+    "b": "digital",
+    "zoom": "fit"
+   }
+  },
+  {
+   "id": "q2",
+   "item": "night_street_standard_16",
+   "text": "Is the 16 mm still's grain and softness plausible for 80s TV anime shot on 16 mm?",
+   "compare": {
+    "item": "night_street_standard_16",
+    "a": "dye",
+    "b": "a35",
+    "zoom": "fit"
+   }
+  },
+  {
+   "id": "q3",
+   "item": "night_street_academy_35",
+   "text": "Does the soft T光 neon read better as a lit practical glow than the hard T光 neon?",
+   "compare": {
+    "item": "night_street_academy_35",
+    "a": "hero",
+    "b": "hard",
+    "region": "neon_sign",
+    "zoom": "1:1"
+   }
+  },
+  {
+   "id": "q4",
+   "item": "night_street_academy_35",
+   "text": "Does the datasheet-fit film sharpness look more like period cel photography than the old softer film model?",
+   "compare": {
+    "item": "night_street_academy_35",
+    "a": "hero",
+    "b": "softfilm",
+    "region": "scooter_ink_line",
+    "zoom": "1:1"
+   }
+  },
+  {
+   "id": "q5",
+   "item": "night_street_academy_35",
+   "text": "Is the grain level acceptable at normal full-frame viewing?",
+   "compare": {
+    "item": "night_street_academy_35",
+    "a": "hero",
+    "b": "digital",
+    "region": "dark_wall_sky_grain",
+    "zoom": "1:1"
+   }
+  },
+  {
+   "id": "q6",
+   "item": "night_street_academy_35",
+   "text": "Are the windows better at 0.25× T光 exposure (amber kept) than at full exposure (clipped to cream)?",
+   "compare": {
+    "item": "night_street_academy_35",
+    "a": "hero",
+    "b": "win",
+    "zoom": "fit"
+   }
+  },
+  {
+   "id": "q7",
+   "item": "night_street_standard_16",
+   "text": "Compare 'grain held fixed' with 'dye-cloud grain + 2383 print MTF' (best on 16 mm at 1:1). Does the dye-cloud version look more like film grain?",
+   "compare": {
+    "item": "night_street_standard_16",
+    "a": "crn",
+    "b": "dye",
+    "region": "scooter_ink_line",
+    "zoom": "1:1"
+   }
+  },
+  {
+   "id": "q8",
+   "item": "night_street_academy_35",
+   "text": "Q4 redone without the grain confound: 'R6 · datasheet film' vs 'R6 · old film model, same grain'. Can you see a sharpness difference at all?",
+   "compare": {
+    "item": "night_street_academy_35",
+    "a": "crn",
+    "b": "crnold",
+    "region": "scooter_ink_line",
+    "zoom": "1:1"
+   }
+  }
+ ]
+}

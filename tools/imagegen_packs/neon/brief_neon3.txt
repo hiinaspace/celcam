@@ -1,0 +1,37 @@
+You are making one TEST SCENE PACK (stills only) for a physically modelled 1990-era anime camera stand. Neon glow is
+added later by the camera as backlit exposures, so NOTHING may be painted glowing except in finished.png.
+Use your image generation tool; every image landscape 1536x1024; each image in its OWN request.
+
+INPUTS in ./in/:
+- layout.png: a 3D blockout of the alley rendered from the exact camera. It fixes the PERSPECTIVE and LAYOUT. Every
+  wall edge, the floor, the end wall, the three sign boards (big vertical blade sign upper left = sign A, small square
+  sign mid-left = sign B, small horizontal sign far left = sign C), the air conditioner, the door with its step, the
+  bin and the windows must stay EXACTLY where they are in layout.png, same sizes, same vanishing point. Do not move,
+  add or remove architecture; paint over it.
+- ref_harbor.png and ref_rooftop.png: two earlier frames whose LEVEL OF DETAIL and painting finish are right: a
+  hand-painted 1990 OVA background with real texture where it matters (wall plaster, a few pipes, sign brackets, a
+  little grime at the base of walls), but not over-rendered. Match that level of detail, not their colours.
+
+STYLE: hand-painted poster-colour background for a 1988-1992 OVA, a little more detailed than a TV episode. Limited
+palette (about 10-12 colours), night blues and grey-violets, slightly desaturated, neutral white balance, no rain, no
+wet reflections, no volumetric fog, no bloom, no film grain. The character is a CEL: uniform thin dark ink lines,
+flat paint with one hard-edged shadow tone, no gradients. No readable text except the word BAR on sign A; no other
+letters, numbers or kanji anywhere.
+
+SCENE id: neon3. The night alley of layout.png. Sign A: the word BAR in simple rounded neon tube letters, written
+vertically down the blade sign (B, A, R stacked). Sign B: a cocktail-glass outline in neon tube. Sign C: a
+right-pointing arrow of 5 separate short tube segments. A few windows lit. A young man in a dark jacket and jeans
+leans with his back and one shoulder against the right wall next to the door, arms folded, head turned slightly
+toward the signs, standing on the alley floor in correct scale for the door (head at about 85% of the door height).
+
+Files in ./pack/ (exact names):
+1. finished.png - the scene with the signs ON as a photographed frame would show them (tubes bright, soft coloured
+   glow on the wall: A pink, B cyan, C amber), windows lit warm-white, the man present.
+2. bg.png - edit of finished.png: the man REMOVED (paint the wall and floor where he stood), every sign and window OFF:
+   tubes painted as pale grey-white glass lines on their dark boards, windows dark, no glow anywhere.
+3. cel_man.png - the man alone on a fully TRANSPARENT background (real alpha), same position and size as finished.png.
+4. tlight_A.png, tlight_B.png, tlight_C.png, tlight_windows.png - pure black except pure white exactly on that sign's
+   tube lines (or the lit windows), at their positions in finished.png. Hard edges, no glow.
+Then ./pack/manifest.json: {"scene": "neon3", "cels": ["cel_man.png"], "tlight": {"A": "#ff4fa8", "B": "#40e8ff",
+"C": "#ffc040", "windows": "#fff0d8"}, "prompts": {...exact prompts...}, "notes": "..."}. No code post-processing
+except copying, renaming and converting to PNG.

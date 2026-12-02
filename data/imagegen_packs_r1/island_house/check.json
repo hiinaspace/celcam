@@ -1,0 +1,31 @@
+{
+ "scene": "island_house",
+ "size": [
+  1536,
+  1024
+ ],
+ "layers": {
+  "cel_surf.png": {
+   "has_alpha": true,
+   "coverage": 0.0265,
+   "soft_alpha_frac": 0.0256,
+   "dE_vs_finished_inside": 29.55
+  },
+  "cel_house.png": {
+   "has_alpha": true,
+   "coverage": 0.0393,
+   "soft_alpha_frac": 0.0052,
+   "dE_vs_finished_inside": 11.69
+  }
+ },
+ "mean_dE": 3.22,
+ "frac_dE_gt_20": 0.0316,
+ "ssim_quarter_res": 0.777,
+ "tlight": {
+  "open_frac": 0.00846,
+  "grey_frac": 0.0033,
+  "finished_luma_at_open": 0.734,
+  "finished_luma_overall": 0.343
+ },
+ "verdict": "PASS"
+}

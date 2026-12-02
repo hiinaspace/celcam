@@ -1,0 +1,78 @@
+# Imagegen test pack "komorebi" (gpt-image via Codex, 2026-11-03). Artwork is generated, palettes are
+# k-means of the generated cels: declared, not measured. Camera note: dappled sunlight: shadow cel by double exposure (ダブラシ), raised foreground leaves, stream glints, sun sparkle
+[shot]
+name = "komorebi_B_d0"
+description = "Imagegen test pack komorebi; reference shot is generated, not ground truth."
+asset_root = "."
+seed = 800
+[film]
+format = "academy_35"
+grain = true
+halation = true
+[stock]
+id = "kodak_vision3_500t"
+stand_in_for = "period EI 100T tungsten negative"
+[lens]
+f_number = 5.6
+focus_layer = "girl"
+focus_offset_mm = 0.0
+
+[stand]
+field_width_mm = 304.8
+exposure_bias_stops = 1.0
+[stand.lamps]
+temperature_k = 3200.0
+angle_deg = 35.0
+height_m = 1.2
+[stand.platen]
+ior = 1.52
+thickness_mm = 6.0
+gap_mm = 0.2
+
+[[layers]]
+kind = "background"
+name = "background"
+image = "background.png"
+
+[[layers]]
+kind = "cel"
+name = "girl"
+ink = "girl_ink.png"
+paint_id = "girl_paint.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#e2dce8"
+"2" = "#fbbf91"
+"3" = "#131313"
+"4" = "#7f86a4"
+"5" = "#d93137"
+"6" = "#a67b5b"
+"7" = "#f6bf70"
+"8" = "#f5e4cb"
+
+[[layers]]
+kind = "cel"
+name = "shadow"
+ink = "shadow0_ink.png"
+paint_id = "shadow0_paint.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#000000"
+
+[[layers]]
+kind = "cel"
+name = "leaves"
+ink = "leaves_ink.png"
+paint_id = "leaves_paint.png"
+gauge_mm = 0.125
+elevation_mm = 120
+[layers.palette]
+"1" = "#577132"
+"2" = "#204726"
+"3" = "#9fb751"
+"4" = "#26532b"
+"5" = "#2a5b2e"
+"6" = "#153015"
+"7" = "#7b9543"
+"8" = "#3d471e"
+

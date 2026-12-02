@@ -1,0 +1,40 @@
+You are making one TEST SCENE PACK (stills only) for a physically modelled cel-animation camera
+simulator. Use your image generation tool. Every image is landscape 1536x1024.
+
+STYLE (most important): a hand-painted background from a 1986-1990 Japanese TV anime, as shot on
+film. Poster-colour (gouache) painting with visible brush work; the ocean is a soft AIRBRUSHED
+gradient of saturated cobalt/cerulean blue, lighter turquoise near the shore and deeper blue toward
+the frame edges; a few faint painted ripple lines circle the island. Trees are dense clumps of
+dark-green foliage painted with flat light/shadow shapes and dark crevices, palms with drooping
+fronds; the grass has painted light and shadow areas; the sand ring is warm cream with a soft
+shaded edge. Lighting: high sun from the UPPER RIGHT, shadows fall to the lower left.
+Avoid: vector/flat-design/SVG look, clean digital gradients with no brushwork, modern mobile-game
+look, outlines on the background painting, text or lettering anywhere, watermark, film grain, bloom.
+
+SCENE id: island_r4. Straight top-down / slightly oblique bird's-eye view of a small round tropical
+island in open ocean, midday. Island about 45% of the frame width, centred slightly left and up.
+Original design: a small two-storey house with a red hip roof and pale pink-white walls, several
+palm trees and dark bushy trees around it, a patch of lawn, a wide sand beach ring. The house is a
+CEL: flat paint fills with one hard-edged shadow tone and uniform thin dark ink lines (it sits over
+the painted background, as in a real cel setup).
+
+Produce these files in ./pack/ (copy from wherever the tool saves them; use these exact names):
+1. finished.png - the finished frame. On the sunlit RIGHT side of the island, show the classic
+   sun-glint shimmer: a dense crescent band of tiny white sparkle points hugging the shoreline on
+   the right/upper-right, very dense at the water's edge and fading out within a short distance;
+   no glints elsewhere.
+2. bg.png - the SAME shot as an edit of finished.png: the house removed (ground painted in where it
+   stood) and NO glints, no surf foam, no sparkle; only the background painting.
+3. cel_house.png - the house alone on a fully TRANSPARENT background (real alpha), same position,
+   size and pose as in finished.png, flat cel paint + ink, no glow, no halo, no cast shadow.
+4. cel_surf.png - only the thin white surf/foam line along the shoreline, alone on a fully
+   TRANSPARENT background, same position as in finished.png, flat white with one pale-blue shadow
+   tone and thin ink outline.
+5. shadow.png - the house's cast shadow only, as a flat dark semi-transparent shape on transparent.
+
+Then write ./pack/manifest.json:
+{"scene": "island_r4", "cels": ["cel_surf.png", "cel_house.png"], "tlight": {},
+ "prompts": {...the exact prompts you used...}, "notes": "anything that went wrong"}
+Do not post-process images with code except copying/renaming and converting to PNG. Do not generate
+anything not listed. If a cel comes back without real transparency, retry once asking explicitly for
+a transparent background, then record it in notes.

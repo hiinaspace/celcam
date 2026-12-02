@@ -1,0 +1,35 @@
+You are making one TEST SCENE PACK (stills only) for a physically modelled 1990-era anime camera stand. Neon glow is
+added later by the camera as backlit exposures, so NOTHING may be painted glowing. Use your image generation tool;
+every image landscape 1536x1024; each image in its OWN request; images 2-6 are edits of finished.png (same framing).
+
+STYLE - read carefully, this matters more than the subject. The painting must look like a background painted by hand
+for a 1990 Japanese TV anime: poster colour (gouache) on board, painted by one background artist in a working day.
+- Economy: large simple shapes, broad flat areas of one colour, detail ONLY where the eye should go (the signs).
+  Walls are a few flat planes with at most a couple of brush-texture strokes; no brick-by-brick texture, no grime
+  everywhere, no wires-and-pipes clutter, no rows of tiny objects. At most 6 props in the whole picture.
+- Colour: a LIMITED palette of about 8-10 colours, slightly desaturated, cool night blues and grey-violets for the
+  alley; neutral white balance; NO warm or sepia cast, NO teal-orange grading, NO rain, NO wet reflections.
+- Paint: flat opaque fills with hard edges and at most two value steps per surface; soft airbrush only for the sky.
+  No photographic lighting, no volumetric fog, no bloom, no glow, no lens effects, no film grain.
+- No readable text except the single word BAR on one sign. No other letters, numbers, kanji or signage text anywhere.
+
+SCENE id: neon. A narrow back alley at night, eye-level, looking down the alley. Dark sky strip at the top. On the
+left wall, three unlit neon signs mounted at different heights, each a simple shape made of a single neon TUBE line
+(a tube is a thin line of glass, about as thick as a pencil at this distance) on a dark backing board:
+  sign A: the word BAR in simple rounded tube letters, vertical board, nearest and largest;
+  sign B: a cocktail-glass outline (tube), small square board, middle distance;
+  sign C: a right-pointing arrow made of 5 separate short tube segments in a row, far.
+A few lit windows (small plain rectangles) high on the right wall, an air conditioner unit, a door, a bin. Nobody in
+the alley.
+
+Files in ./pack/ (exact names):
+1. finished.png - the scene with the signs SWITCHED ON as a photographed frame would show them (tubes bright, a soft
+   coloured glow around them on the wall: A pink, B cyan, C yellow), windows lit warm-white.
+2. bg.png - the same scene with every sign and window OFF: tubes painted as pale grey-white glass lines on their dark
+   boards, windows dark; no glow anywhere.
+3. tlight_A.png, tlight_B.png, tlight_C.png - one mask per sign: pure black everywhere except pure white exactly on
+   that sign's TUBE lines (thin lines, not the board), at their exact positions in finished.png. Hard edges, no glow.
+4. tlight_windows.png - pure black except pure white on the lit window rectangles.
+Then ./pack/manifest.json: {"scene": "neon", "cels": [], "tlight": {"A": "#ff4fa8", "B": "#40e8ff", "C": "#ffd040",
+"windows": "#fff0d8"}, "prompts": {...exact prompts...}, "notes": "..."}. No code post-processing except copying,
+renaming and converting to PNG.

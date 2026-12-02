@@ -1,0 +1,10 @@
+Use your image generation tool (the newest image model, which makes animation sprite sheets).
+Inputs: ./pack/finished.png and ./pack/cel_guardrail.png (a sunset coastal highway; the guardrail cel).
+Make ONE file ./pack/guardrail_cycle.png: a sprite sheet for a seamless looping GIF, grid 3x2 (6
+frames), every panel identical, no borders/gutters/labels. Each panel shows the WHOLE 1536x1024
+framing scaled into the panel, with ONLY the guardrail and its posts on pure flat MAGENTA #FF00FF.
+The camera tracks along with a car, so the guardrail slides toward screen RIGHT: each frame the posts
+move right by 1/6 of the post spacing, so after 6 frames the pattern has moved exactly one post spacing
+and frame 6 flows into frame 1. Same rail height, same perspective, same colours as cel_guardrail.png;
+1990 anime cel style, flat paint, thin ink, no motion blur. Then add "guardrail_cycle" with the exact
+prompt to ./pack/manifest.json. No code post-processing except copying/renaming.

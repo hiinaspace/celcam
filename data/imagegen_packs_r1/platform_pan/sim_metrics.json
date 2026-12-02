@@ -1,0 +1,347 @@
+{
+  "benchmark": "shot_v1",
+  "shot": "platform_pan",
+  "stock": "kodak_vision3_500t - stand-in for period EI 100T tungsten negative",
+  "spec_hash": "0427b5ef35eda55c",
+  "spec_file": "/home/s/code/cel-camera-sim/runs/imagegen-r1/shots/platform_pan/platform_pan.toml",
+  "spec_file_sha256": "87231d60809dcc1c57cfbd62c30ec8427312b8bbd18b961a1105c30d41e10164",
+  "source_image_sha256": {
+    "background": "5dd2c1fa74aec85bc51e43230e88df29d2d993d30fd1ded8fa031be4debbe4d1",
+    "kids": {
+      "ink": "7feaac4e445369da174ece0bd509b841e93009c18453a4cd63d04bf995d3ab29",
+      "paint_id": "fc9d85acba666fff04d64fd2316fd3ef9e850ba75f3d8af50af541ec5cfee7a7"
+    },
+    "vending_mask": "f90654bc7130f019a3c9c35f076c70ba3126afb1d9fba76d449ef192604d6d30",
+    "lamps_mask": "955b363b8c0498e8e67a327b79c8509741929f078a556b3d137cf4d976323396"
+  },
+  "format": {
+    "name": "academy_35",
+    "gate_mm": [
+      21.9456,
+      16.002
+    ],
+    "provenance": "SMPTE 59 35 mm Academy camera aperture, 0.864 x 0.630 in (21.95 x 16.00 mm)"
+  },
+  "render": {
+    "width": 1024,
+    "height": 747,
+    "spp": 4096,
+    "pass_spp": {},
+    "seed": 7,
+    "variant": "cuda_ad_spectral",
+    "film_pitch_um": 21.43125,
+    "authoring_shape_hw": [
+      2986,
+      4096
+    ],
+    "authoring_oversample": 4.0,
+    "framing_error_px": 0.5
+  },
+  "geometry": {
+    "object_distance_m": 0.7265414311532734,
+    "magnification": 0.07200000000000006,
+    "field_mm": [
+      304.8,
+      222.34921875000003
+    ],
+    "f_number": 5.6,
+    "aperture_diameter_mm": 8.992529813984582,
+    "stack_z_mm": {
+      "background": 0.0,
+      "kids": -0.155,
+      "platen": -0.355
+    }
+  },
+  "film_chain": {
+    "grain": true,
+    "grain_noise": "crn: fixed normal field per (seed, layer, pixel position)",
+    "grain_structure": "dye_cloud",
+    "grain_spec": {
+      "particle_area_um2": 0.2,
+      "particle_scale": [
+        1.6,
+        1.6,
+        3.2
+      ],
+      "uniformity": [
+        0.97,
+        0.99,
+        0.97
+      ],
+      "structure": "dye_cloud",
+      "dye_cloud_um": [
+        8.0,
+        8.0,
+        11.0
+      ]
+    },
+    "halation": true,
+    "print_mtf": "kodak_2383_datasheet",
+    "print_path": "contact_1to1",
+    "print_pitch_um": 21.43125
+  },
+  "exposure": {
+    "shutter_scale": 0.11565982146333614,
+    "exposure_bias_stops": 0.5,
+    "metered_card_layers": [
+      4.145176251903177,
+      4.756965692192316,
+      5.676399994641542
+    ],
+    "target_layers": [
+      0.5467182090219953,
+      0.5539146243808108,
+      0.5718566740680037
+    ],
+    "reference_scalar": 0.7884191147973058,
+    "passes": [
+      {
+        "name": "vending",
+        "exposure_ratio": 16.0,
+        "defocus_mm": 0.0,
+        "declared_defocus_frame": 0.0,
+        "declared_defocus_mm": null,
+        "declared_spread_frame": null,
+        "resolved_defocus_mm": 0.0,
+        "resolved_blur_diameter_um": 0.0,
+        "resolved_diffusion_alpha": null,
+        "predicted_sheet_sigma_um": null,
+        "gate_width_mm": 21.9456,
+        "sheet_sigma_factor": 1.354,
+        "diffusion": null,
+        "gel": {
+          "srgb": "#FFF4D6",
+          "wavelengths_nm": null,
+          "transmission": null
+        },
+        "k_scale": 19.124197351280344,
+        "open_level_raw": 0.6596201453606287,
+        "scene_hash": "726bab20259999f2",
+        "plate_key": "ab58632ce3d702f9",
+        "mask_provenance": {
+          "sha256": "f90654bc7130f019a3c9c35f076c70ba3126afb1d9fba76d449ef192604d6d30",
+          "soft_pixels": 0,
+          "coverage": "binary"
+        },
+        "mask_open_fraction": 0.007847494034661754,
+        "measured_blur_sigma_px": 0.2698303347785097,
+        "measured_blur_sigma_mm_field": 0.08031668558641579
+      },
+      {
+        "name": "lamps",
+        "exposure_ratio": 16.0,
+        "defocus_mm": 0.0,
+        "declared_defocus_frame": 0.0,
+        "declared_defocus_mm": null,
+        "declared_spread_frame": null,
+        "resolved_defocus_mm": 0.0,
+        "resolved_blur_diameter_um": 0.0,
+        "resolved_diffusion_alpha": null,
+        "predicted_sheet_sigma_um": null,
+        "gate_width_mm": 21.9456,
+        "sheet_sigma_factor": 1.354,
+        "diffusion": null,
+        "gel": {
+          "srgb": "#FFF0B8",
+          "wavelengths_nm": null,
+          "transmission": null
+        },
+        "k_scale": 21.499260308693845,
+        "open_level_raw": 0.5867506907507777,
+        "scene_hash": "9c7656fc9bbff39c",
+        "plate_key": "503508028ad1a775",
+        "mask_provenance": {
+          "sha256": "955b363b8c0498e8e67a327b79c8509741929f078a556b3d137cf4d976323396",
+          "soft_pixels": 0,
+          "coverage": "binary"
+        },
+        "mask_open_fraction": 0.0028072901404470863,
+        "measured_blur_sigma_px": 0.418102347703444,
+        "measured_blur_sigma_mm_field": 0.12445077693360328
+      }
+    ],
+    "front_filters": {},
+    "cache_dir": "runs/imagegen-r1/out/platform_pan/work/cache",
+    "cache_hits": {},
+    "mean_exposure_per_plate": {
+      "main": 0.6453937081993918,
+      "vending": 0.09964447959231419,
+      "lamps": 0.03475468520417871
+    }
+  },
+  "cels": {
+    "kids": {
+      "name": "kids",
+      "authoring_shape_hw": [
+        2986,
+        4096
+      ],
+      "source_sha256": {
+        "ink": "7feaac4e445369da174ece0bd509b841e93009c18453a4cd63d04bf995d3ab29",
+        "paint_id": "fc9d85acba666fff04d64fd2316fd3ef9e850ba75f3d8af50af541ec5cfee7a7"
+      },
+      "palette_srgb8": {
+        "1": [
+          97,
+          86,
+          96
+        ],
+        "2": [
+          47,
+          45,
+          62
+        ],
+        "3": [
+          234,
+          158,
+          106
+        ],
+        "4": [
+          211,
+          192,
+          191
+        ],
+        "5": [
+          25,
+          25,
+          25
+        ],
+        "6": [
+          139,
+          92,
+          63
+        ],
+        "7": [
+          52,
+          35,
+          29
+        ],
+        "8": [
+          174,
+          53,
+          44
+        ]
+      },
+      "palette_note": "declared, not measured; reflectance-lift convention of celcam.scene.artwork",
+      "coverage": "binary",
+      "alpha": "straight",
+      "soft_pixels_cut": 0,
+      "painted_fraction": 0.07594457729822505,
+      "ink_fraction": 0.00301243040438714,
+      "clear_acetate_fraction": 0.9210429922973878
+    }
+  },
+  "scene_hashes": {
+    "main": "5b392fb66f705477"
+  },
+  "plate_keys": {
+    "main": "d2819b626a07a59d"
+  },
+  "timings_s": {
+    "meter": 0.014431372008402832,
+    "main": 5.147365393961081,
+    "t_open_vending": 0.00638783500471618,
+    "t_vending": 1.4994809079362312,
+    "t_open_lamps": 0.002944131992990151,
+    "t_lamps": 1.364003505994333,
+    "film_chain": 2.710902361999615,
+    "total_wall": 188.573599166004
+  },
+  "outputs": {
+    "print": "runs/imagegen-r1/out/platform_pan/print_k75p.png",
+    "print_main_only": "runs/imagegen-r1/out/platform_pan/print_k75p_main_only.png",
+    "print_linear_exr": "runs/imagegen-r1/out/platform_pan/print_k75p_linear.exr",
+    "print_main_only_linear_exr": "runs/imagegen-r1/out/platform_pan/print_k75p_main_only_linear.exr",
+    "digital_comparator": "runs/imagegen-r1/out/platform_pan/DIGITAL_COMPARATOR_flat_composite.png",
+    "negative_exposure_plates": {
+      "main": "runs/imagegen-r1/out/platform_pan/negative_exposure_main.exr",
+      "vending": "runs/imagegen-r1/out/platform_pan/negative_exposure_vending.exr",
+      "lamps": "runs/imagegen-r1/out/platform_pan/negative_exposure_lamps.exr",
+      "sum": "runs/imagegen-r1/out/platform_pan/negative_exposure_sum.exr"
+    },
+    "viewer": "runs/imagegen-r1/out/platform_pan/compare.html"
+  },
+  "digital_comparator": {
+    "label": "DIGITAL COMPARATOR (flat composite, not a photograph)",
+    "glow_sigma_fraction_of_width": 0.012,
+    "glow_gain": 0.6,
+    "downsample": "area average in linear light"
+  },
+  "display": {
+    "display_gamut": "clip",
+    "clipped_fraction_before_mapping": {
+      "low_below_0": {
+        "R": 0.05464305137215529,
+        "G": 0.0,
+        "B": 0.006229344461178046
+      },
+      "high_above_1": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      }
+    },
+    "clipped_fraction_after_mapping": {
+      "low_below_0": {
+        "R": 0.05464305137215529,
+        "G": 0.0,
+        "B": 0.006229344461178046
+      },
+      "high_above_1": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      }
+    },
+    "max_low_clip_fraction_threshold": 0.01,
+    "low_clip_within_bound": false
+  },
+  "checks": {
+    "t_light_brighter_than_background": true,
+    "ink_line_survives": true,
+    "finite_and_nonnegative": true,
+    "clip_fraction_within_bound": true,
+    "display_gamut_low_clip_within_bound": false
+  },
+  "check_values": {
+    "matte_background_median_luminance": 0.0634535499159179,
+    "matte_background_pixels": 548034,
+    "t_light_to_background_luminance_ratio": {
+      "vending": 12.945174953513693,
+      "lamps": 12.865439715498361
+    },
+    "t_light_min_ratio_threshold": 2.0,
+    "ink_pixels": 2566,
+    "ink_ring_pixels": 9157,
+    "ink_mean_luminance": 0.07202819829491293,
+    "paint_ring_mean_luminance": 0.28176752700369645,
+    "ink_edge_michelson_contrast": 0.5928260680135695,
+    "ink_min_contrast_threshold": 0.15,
+    "clip_fraction_above_white": 0.0,
+    "clip_fraction_threshold": 0.05,
+    "print_luminance_percentiles_1_50_99": [
+      0.0007947319430896328,
+      0.0641503293952832,
+      0.8014235940610659
+    ]
+  },
+  "git": {
+    "commit": "51bc84b2bec405c56ac30360a6752143dfb80a7c",
+    "branch": "claude/rostrum-sprint",
+    "dirty": false,
+    "dirty_files": [],
+    "worktree": "/home/s/code/cel-camera-sim"
+  },
+  "environment": {
+    "host": "sayu",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.44",
+    "python": "3.13.13",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "numpy": "2.5.2",
+    "variant": "cuda_ad_spectral",
+    "llvm_backend": "19.1.7",
+    "thread_count": 16,
+    "uv_lock_sha256": "6de377786328c78c"
+  }
+}

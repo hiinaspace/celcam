@@ -1,0 +1,3 @@
+# Cache keys (hex hashes) in render metrics, not secrets.
+data/imagegen_packs_r1/platform_pan/sim_metrics.json:generic-api-key:120
+data/imagegen_packs_r1/rooftop_stars/sim_metrics.json:generic-api-key:125

@@ -1,0 +1,25 @@
+{
+ "scene": "island_r4",
+ "size": [
+  1536,
+  1024
+ ],
+ "layers": {
+  "cel_surf.png": {
+   "has_alpha": true,
+   "coverage": 0.02,
+   "soft_alpha_frac": 0.01,
+   "dE_vs_finished_inside": 29.26
+  },
+  "cel_house.png": {
+   "has_alpha": true,
+   "coverage": 0.0335,
+   "soft_alpha_frac": 0.0018,
+   "dE_vs_finished_inside": 14.83
+  }
+ },
+ "mean_dE": 4.22,
+ "frac_dE_gt_20": 0.0302,
+ "ssim_quarter_res": 0.889,
+ "verdict": "PASS"
+}

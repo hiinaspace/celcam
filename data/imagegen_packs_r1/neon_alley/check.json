@@ -1,0 +1,25 @@
+{
+ "scene": "neon_alley",
+ "size": [
+  1536,
+  1024
+ ],
+ "layers": {
+  "cel_woman.png": {
+   "has_alpha": true,
+   "coverage": 0.1009,
+   "soft_alpha_frac": 0.005,
+   "dE_vs_finished_inside": 8.36
+  }
+ },
+ "mean_dE": 4.92,
+ "frac_dE_gt_20": 0.0138,
+ "ssim_quarter_res": 0.934,
+ "tlight": {
+  "open_frac": 0.02637,
+  "grey_frac": 0.0061,
+  "finished_luma_at_open": 0.642,
+  "finished_luma_overall": 0.28
+ },
+ "verdict": "PASS"
+}

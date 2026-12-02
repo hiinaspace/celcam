@@ -1,0 +1,40 @@
+{
+ "frames": 48,
+ "fps": 24,
+ "pan_step_shot_px": 280,
+ "tile_shot_px": 2240,
+ "tile_pack": [
+  195,
+  963
+ ],
+ "bounce_shot_px": [
+  0,
+  -6,
+  0,
+  -3
+ ],
+ "wheel_deg_per_drawing": 24,
+ "horizon_px": 1010,
+ "sun_centre": [
+  3588,
+  854
+ ],
+ "sun_r": 263.5,
+ "glints": 900,
+ "stars": 135,
+ "sudare": {
+  "period_px": 96,
+  "pull_px_per_frame": 4,
+  "open_frac": 0.7
+ },
+ "glint_persistence": 0.865,
+ "lit_per_frame": [
+  599,
+  655
+ ],
+ "ratios": [
+  20.0,
+  60.0,
+  6000.0
+ ]
+}

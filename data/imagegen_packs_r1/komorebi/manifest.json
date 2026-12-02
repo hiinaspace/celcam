@@ -1,0 +1,15 @@
+{
+  "scene": "komorebi",
+  "cels": ["cel_girl.png", "cel_shadow.png", "cel_leaves.png"],
+  "tlight": {"water": "#fffbe8", "sun": "#fff6d8"},
+  "prompts": {
+    "finished.png": "1988-1992 OVA film frame, high-angle camera looking down about 60 degrees at a girl on a forest path beside a shallow stream, looking straight into camera and holding her straw-hat brim; dark hair, red ribbon, white sundress; centered, 55% frame height; gouache/poster-colour forest with roots, ferns, stones; natural midday daylight, neutral white balance, fresh greens; dappled leaf shadows over ground and girl; cel girl with thin dark ink, flat paint, one hard-edged shadow tone; exact 1536x1024 landscape; no sepia, bloom, lens flare, grain, gradients, airbrush, text, watermark.",
+    "bg.png": "From finished frame: remove girl and paint the path beneath her; remove every leaf shadow and dapple pattern; remove water sparkles; preserve stream, stones, roots, ferns, exact 1536x1024 framing; evenly sunlit hand-painted gouache background only.",
+    "cel_girl.png": "From finished frame: isolate only the girl on real transparent alpha, preserving exact pose, position, scale, hat, ribbon, hair, sundress, hands, knees, neck, sandals and ink contours; evenly lit flat cel paint with one hard-edged cel shadow tone; no leaf shadows, no background, no halo, no gradients; exact 1536x1024.",
+    "cel_shadow.png": "From finished frame: transparent layer containing only the dappled leaf-shadow pattern, solid pure black irregular leaf-cluster shapes with rounded holes, covering the same ground and girl areas; hard edges; no grey, gradients, scene, girl, water glints, or text; exact 1536x1024.",
+    "tlight_water.png": "From finished frame: pure black image except small pure white sparkle points and short horizontal glint strokes on the stream surface only; exact 1536x1024; hard edges; no grey, gradients, marks outside stream, scene detail, or text.",
+    "cel_leaves.png": "From finished frame: isolate only a few large foreground leaf sprays at the extreme top-left and top-right edges on real transparent alpha; raised multiplane cel shapes, flat solid fills in two discrete greens, thin dark ink outlines, crisp hard edges; no glow, haze, blur, gradients, shadows, background, girl, stream, or text; exact 1536x1024.",
+    "tlight_sun.png": "From finished frame: pure black image except 6-10 tiny pure white points in gaps between the foreground leaf sprays at the top frame edges; exact 1536x1024; no grey, gradients, other marks, scene, girl, foliage, or text."
+  },
+  "notes": "Generated as seven separate image-generation requests in order. finished.png is the alignment source for edits 2-7. Transparent assets were requested with real alpha; black/white light passes were requested as hard-edged raster passes."
+}

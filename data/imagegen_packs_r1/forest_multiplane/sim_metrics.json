@@ -1,0 +1,374 @@
+{
+  "benchmark": "shot_v1",
+  "shot": "forest_multiplane",
+  "stock": "kodak_vision3_500t - stand-in for period EI 100T tungsten negative",
+  "spec_hash": "d8b92200c8d7aa3f",
+  "spec_file": "/home/s/code/cel-camera-sim/runs/imagegen-r1/shots/forest_multiplane/forest_multiplane.toml",
+  "spec_file_sha256": "4c4529b94c89c704a8ff881785609b0b7c147f1e95f7046450ee90e6f6f2eee3",
+  "source_image_sha256": {
+    "background": "c09bfd22542049299a06f4c941d99b7c15c92865d909ae584a70aaf8539178e8",
+    "girl": {
+      "ink": "ba03d57e76626ff6545f464872ec270bd61c641542d350adb1b1f7255bccb186",
+      "paint_id": "1b4d52a56d65a6923340b60e95fc9aba328af415018ed56270fb9ab0cdbb1ea9"
+    },
+    "foreground_leaves": {
+      "ink": "d551dfd63655cb35bbdbe3d3d7969113c5573c2536ca512365a8cc12939d30d8",
+      "paint_id": "6d5ab5143581e745fd9a3c36d9d3f2b29d766cdddc971b073d63f1fdbcd52424"
+    },
+    "sun_glints_mask": "37a5d9c6fdfa7470ca7a14007b26cacd8377f1d7fa24353ce4701666fb0663ab"
+  },
+  "format": {
+    "name": "academy_35",
+    "gate_mm": [
+      21.9456,
+      16.002
+    ],
+    "provenance": "SMPTE 59 35 mm Academy camera aperture, 0.864 x 0.630 in (21.95 x 16.00 mm)"
+  },
+  "render": {
+    "width": 1024,
+    "height": 747,
+    "spp": 4096,
+    "pass_spp": {},
+    "seed": 7,
+    "variant": "cuda_ad_spectral",
+    "film_pitch_um": 21.43125,
+    "authoring_shape_hw": [
+      2986,
+      4096
+    ],
+    "authoring_oversample": 4.0,
+    "framing_error_px": 0.5
+  },
+  "geometry": {
+    "object_distance_m": 0.7265414311532734,
+    "magnification": 0.07200000000000006,
+    "field_mm": [
+      304.8,
+      222.34921875000003
+    ],
+    "f_number": 5.6,
+    "aperture_diameter_mm": 8.992529813984582,
+    "stack_z_mm": {
+      "background": 0.0,
+      "girl": -0.155,
+      "foreground_leaves": -0.31,
+      "platen": -0.51
+    }
+  },
+  "film_chain": {
+    "grain": true,
+    "grain_noise": "crn: fixed normal field per (seed, layer, pixel position)",
+    "grain_structure": "dye_cloud",
+    "grain_spec": {
+      "particle_area_um2": 0.2,
+      "particle_scale": [
+        1.6,
+        1.6,
+        3.2
+      ],
+      "uniformity": [
+        0.97,
+        0.99,
+        0.97
+      ],
+      "structure": "dye_cloud",
+      "dye_cloud_um": [
+        8.0,
+        8.0,
+        11.0
+      ]
+    },
+    "halation": true,
+    "print_mtf": "kodak_2383_datasheet",
+    "print_path": "contact_1to1",
+    "print_pitch_um": 21.43125
+  },
+  "exposure": {
+    "shutter_scale": 0.11565692267375244,
+    "exposure_bias_stops": 0.0,
+    "metered_card_layers": [
+      4.145273961424827,
+      4.757066273838282,
+      5.67657298386097
+    ],
+    "target_layers": [
+      0.5467182090219953,
+      0.5539146243808108,
+      0.5718566740680037
+    ],
+    "reference_scalar": 0.5574965024902699,
+    "passes": [
+      {
+        "name": "sun_glints",
+        "exposure_ratio": 16.0,
+        "defocus_mm": 0.0,
+        "declared_defocus_frame": 0.0,
+        "declared_defocus_mm": null,
+        "declared_spread_frame": null,
+        "resolved_defocus_mm": 0.0,
+        "resolved_blur_diameter_um": 0.0,
+        "resolved_diffusion_alpha": null,
+        "predicted_sheet_sigma_um": null,
+        "gate_width_mm": 21.9456,
+        "sheet_sigma_factor": 1.354,
+        "diffusion": null,
+        "gel": {
+          "srgb": "#FFFFFF",
+          "wavelengths_nm": null,
+          "transmission": null
+        },
+        "k_scale": 11.354665388392764,
+        "open_level_raw": 0.7855752446005742,
+        "scene_hash": "f4d280d4a354c922",
+        "plate_key": "1a2c299d2e0e85ce",
+        "mask_provenance": {
+          "sha256": "37a5d9c6fdfa7470ca7a14007b26cacd8377f1d7fa24353ce4701666fb0663ab",
+          "soft_pixels": 0,
+          "coverage": "binary"
+        },
+        "mask_open_fraction": 0.0001340892916945747,
+        "measured_blur_sigma_px": 0.4002422868847635,
+        "measured_blur_sigma_mm_field": 0.11913461820554289
+      }
+    ],
+    "front_filters": {},
+    "cache_dir": "runs/imagegen-r1/out/forest_multiplane/work/cache",
+    "cache_hits": {},
+    "mean_exposure_per_plate": {
+      "main": 0.2838754502107015,
+      "sun_glints": 0.0011748104943412818
+    }
+  },
+  "cels": {
+    "girl": {
+      "name": "girl",
+      "authoring_shape_hw": [
+        2986,
+        4096
+      ],
+      "source_sha256": {
+        "ink": "ba03d57e76626ff6545f464872ec270bd61c641542d350adb1b1f7255bccb186",
+        "paint_id": "1b4d52a56d65a6923340b60e95fc9aba328af415018ed56270fb9ab0cdbb1ea9"
+      },
+      "palette_srgb8": {
+        "1": [
+          123,
+          133,
+          159
+        ],
+        "2": [
+          239,
+          185,
+          137
+        ],
+        "3": [
+          16,
+          16,
+          15
+        ],
+        "4": [
+          220,
+          213,
+          215
+        ],
+        "5": [
+          206,
+          53,
+          55
+        ],
+        "6": [
+          105,
+          87,
+          67
+        ],
+        "7": [
+          225,
+          183,
+          102
+        ],
+        "8": [
+          228,
+          212,
+          182
+        ]
+      },
+      "palette_note": "declared, not measured; reflectance-lift convention of celcam.scene.artwork",
+      "coverage": "binary",
+      "alpha": "straight",
+      "soft_pixels_cut": 0,
+      "painted_fraction": 0.048284491036294376,
+      "ink_fraction": 0.004268781658154722,
+      "clear_acetate_fraction": 0.9474467273055509
+    },
+    "foreground_leaves": {
+      "name": "foreground_leaves",
+      "authoring_shape_hw": [
+        2986,
+        4096
+      ],
+      "source_sha256": {
+        "ink": "d551dfd63655cb35bbdbe3d3d7969113c5573c2536ca512365a8cc12939d30d8",
+        "paint_id": "6d5ab5143581e745fd9a3c36d9d3f2b29d766cdddc971b073d63f1fdbcd52424"
+      },
+      "palette_srgb8": {
+        "1": [
+          10,
+          31,
+          15
+        ],
+        "2": [
+          52,
+          91,
+          55
+        ],
+        "3": [
+          1,
+          3,
+          1
+        ],
+        "4": [
+          83,
+          69,
+          44
+        ],
+        "5": [
+          32,
+          57,
+          32
+        ],
+        "6": [
+          7,
+          21,
+          10
+        ],
+        "7": [
+          48,
+          84,
+          47
+        ],
+        "8": [
+          49,
+          87,
+          47
+        ]
+      },
+      "palette_note": "declared, not measured; reflectance-lift convention of celcam.scene.artwork",
+      "coverage": "binary",
+      "alpha": "straight",
+      "soft_pixels_cut": 0,
+      "painted_fraction": 0.2249983157076775,
+      "ink_fraction": 0.0011876713726557268,
+      "clear_acetate_fraction": 0.7738140129196668
+    }
+  },
+  "scene_hashes": {
+    "main": "7ab3a7d2ac36b6a6"
+  },
+  "plate_keys": {
+    "main": "7d79a5600ce9fdb4"
+  },
+  "timings_s": {
+    "meter": 0.015281492000212893,
+    "main": 5.7444245529623,
+    "t_open_sun_glints": 0.008383818989386782,
+    "t_sun_glints": 1.3627487579506123,
+    "film_chain": 2.7385920230008196,
+    "total_wall": 158.17402562699863
+  },
+  "outputs": {
+    "print": "runs/imagegen-r1/out/forest_multiplane/print_k75p.png",
+    "print_main_only": "runs/imagegen-r1/out/forest_multiplane/print_k75p_main_only.png",
+    "print_linear_exr": "runs/imagegen-r1/out/forest_multiplane/print_k75p_linear.exr",
+    "print_main_only_linear_exr": "runs/imagegen-r1/out/forest_multiplane/print_k75p_main_only_linear.exr",
+    "digital_comparator": "runs/imagegen-r1/out/forest_multiplane/DIGITAL_COMPARATOR_flat_composite.png",
+    "negative_exposure_plates": {
+      "main": "runs/imagegen-r1/out/forest_multiplane/negative_exposure_main.exr",
+      "sun_glints": "runs/imagegen-r1/out/forest_multiplane/negative_exposure_sun_glints.exr",
+      "sum": "runs/imagegen-r1/out/forest_multiplane/negative_exposure_sum.exr"
+    },
+    "viewer": "runs/imagegen-r1/out/forest_multiplane/compare.html"
+  },
+  "digital_comparator": {
+    "label": "DIGITAL COMPARATOR (flat composite, not a photograph)",
+    "glow_sigma_fraction_of_width": 0.012,
+    "glow_gain": 0.6,
+    "downsample": "area average in linear light"
+  },
+  "display": {
+    "display_gamut": "clip",
+    "clipped_fraction_before_mapping": {
+      "low_below_0": {
+        "R": 0.32392721929384205,
+        "G": 0.0,
+        "B": 9.151188085676038e-06
+      },
+      "high_above_1": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      }
+    },
+    "clipped_fraction_after_mapping": {
+      "low_below_0": {
+        "R": 0.32392721929384205,
+        "G": 0.0,
+        "B": 9.151188085676038e-06
+      },
+      "high_above_1": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      }
+    },
+    "max_low_clip_fraction_threshold": 0.01,
+    "low_clip_within_bound": false
+  },
+  "checks": {
+    "t_light_brighter_than_background": true,
+    "ink_line_survives": true,
+    "finite_and_nonnegative": true,
+    "clip_fraction_within_bound": true,
+    "display_gamut_low_clip_within_bound": false
+  },
+  "check_values": {
+    "matte_background_median_luminance": 0.014058110495487487,
+    "matte_background_pixels": 480317,
+    "t_light_to_background_luminance_ratio": {
+      "sun_glints": 48.05886510122214
+    },
+    "t_light_min_ratio_threshold": 2.0,
+    "ink_pixels": 4763,
+    "ink_ring_pixels": 17748,
+    "ink_mean_luminance": 0.029931837899046056,
+    "paint_ring_mean_luminance": 0.1519257660618319,
+    "ink_edge_michelson_contrast": 0.6708211562549221,
+    "ink_min_contrast_threshold": 0.15,
+    "clip_fraction_above_white": 0.0,
+    "clip_fraction_threshold": 0.05,
+    "print_luminance_percentiles_1_50_99": [
+      0.0003481535074921612,
+      0.00914936096586709,
+      0.36575752391343996
+    ]
+  },
+  "git": {
+    "commit": "51bc84b2bec405c56ac30360a6752143dfb80a7c",
+    "branch": "claude/rostrum-sprint",
+    "dirty": false,
+    "dirty_files": [],
+    "worktree": "/home/s/code/cel-camera-sim"
+  },
+  "environment": {
+    "host": "sayu",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.44",
+    "python": "3.13.13",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "numpy": "2.5.2",
+    "variant": "cuda_ad_spectral",
+    "llvm_backend": "19.1.7",
+    "thread_count": 16,
+    "uv_lock_sha256": "6de377786328c78c"
+  }
+}

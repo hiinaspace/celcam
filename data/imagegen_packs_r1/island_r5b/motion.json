@@ -1,0 +1,302 @@
+{
+ "drawings": 48,
+ "fps": 24,
+ "on": 2,
+ "surf_hold_drawings": 2,
+ "sun_deg": 20.5,
+ "patch": {
+  "r_frac": 0.5,
+  "offset_frac": 0.3,
+  "centre_px": [
+   2978,
+   833
+  ]
+ },
+ "ratios": [
+  40.0,
+  120.0,
+  6000.0
+ ],
+ "defocus_frame": 0.0015,
+ "r_eq_px": 1127.3,
+ "points": 3459,
+ "duty": 0.522,
+ "persistence_mean": 0.883,
+ "lit_frac_band_mean": 0.0236,
+ "radial_profile_d00_ref_units": {
+  "0-5": 0.016,
+  "5-10": 0.016,
+  "10-20": 0.023,
+  "20-30": 0.022,
+  "30-45": 0.023,
+  "45-60": 0.016
+ },
+ "reference_profile": {
+  "0-5": 0.276,
+  "5-10": 0.234,
+  "10-20": 0.193,
+  "20-30": 0.071,
+  "30-45": 0.02,
+  "45-60": 0.005
+ },
+ "bins": {
+  "glint_lo": [
+   0.0,
+   0.45,
+   40.0
+  ],
+  "glint_mid": [
+   0.45,
+   1.2,
+   120.0
+  ],
+  "glint_star": [
+   1.2,
+   99.0,
+   6000.0
+  ]
+ },
+ "counts": [
+  {
+   "glint_lo": 429,
+   "glint_mid": 1175,
+   "glint_star": 205
+  },
+  {
+   "glint_lo": 467,
+   "glint_mid": 1141,
+   "glint_star": 207
+  },
+  {
+   "glint_lo": 448,
+   "glint_mid": 1146,
+   "glint_star": 208
+  },
+  {
+   "glint_lo": 433,
+   "glint_mid": 1145,
+   "glint_star": 202
+  },
+  {
+   "glint_lo": 484,
+   "glint_mid": 1098,
+   "glint_star": 194
+  },
+  {
+   "glint_lo": 445,
+   "glint_mid": 1110,
+   "glint_star": 199
+  },
+  {
+   "glint_lo": 418,
+   "glint_mid": 1130,
+   "glint_star": 196
+  },
+  {
+   "glint_lo": 446,
+   "glint_mid": 1103,
+   "glint_star": 207
+  },
+  {
+   "glint_lo": 482,
+   "glint_mid": 1091,
+   "glint_star": 209
+  },
+  {
+   "glint_lo": 482,
+   "glint_mid": 1096,
+   "glint_star": 212
+  },
+  {
+   "glint_lo": 436,
+   "glint_mid": 1117,
+   "glint_star": 226
+  },
+  {
+   "glint_lo": 457,
+   "glint_mid": 1130,
+   "glint_star": 227
+  },
+  {
+   "glint_lo": 459,
+   "glint_mid": 1124,
+   "glint_star": 226
+  },
+  {
+   "glint_lo": 422,
+   "glint_mid": 1143,
+   "glint_star": 225
+  },
+  {
+   "glint_lo": 431,
+   "glint_mid": 1114,
+   "glint_star": 230
+  },
+  {
+   "glint_lo": 455,
+   "glint_mid": 1084,
+   "glint_star": 221
+  },
+  {
+   "glint_lo": 488,
+   "glint_mid": 1037,
+   "glint_star": 209
+  },
+  {
+   "glint_lo": 463,
+   "glint_mid": 1038,
+   "glint_star": 207
+  },
+  {
+   "glint_lo": 435,
+   "glint_mid": 1086,
+   "glint_star": 195
+  },
+  {
+   "glint_lo": 458,
+   "glint_mid": 1091,
+   "glint_star": 200
+  },
+  {
+   "glint_lo": 452,
+   "glint_mid": 1118,
+   "glint_star": 203
+  },
+  {
+   "glint_lo": 464,
+   "glint_mid": 1149,
+   "glint_star": 207
+  },
+  {
+   "glint_lo": 426,
+   "glint_mid": 1204,
+   "glint_star": 215
+  },
+  {
+   "glint_lo": 467,
+   "glint_mid": 1215,
+   "glint_star": 215
+  },
+  {
+   "glint_lo": 457,
+   "glint_mid": 1223,
+   "glint_star": 211
+  },
+  {
+   "glint_lo": 473,
+   "glint_mid": 1212,
+   "glint_star": 212
+  },
+  {
+   "glint_lo": 455,
+   "glint_mid": 1205,
+   "glint_star": 217
+  },
+  {
+   "glint_lo": 426,
+   "glint_mid": 1190,
+   "glint_star": 214
+  },
+  {
+   "glint_lo": 494,
+   "glint_mid": 1124,
+   "glint_star": 200
+  },
+  {
+   "glint_lo": 440,
+   "glint_mid": 1125,
+   "glint_star": 198
+  },
+  {
+   "glint_lo": 447,
+   "glint_mid": 1102,
+   "glint_star": 192
+  },
+  {
+   "glint_lo": 450,
+   "glint_mid": 1063,
+   "glint_star": 201
+  },
+  {
+   "glint_lo": 454,
+   "glint_mid": 1043,
+   "glint_star": 203
+  },
+  {
+   "glint_lo": 476,
+   "glint_mid": 1025,
+   "glint_star": 207
+  },
+  {
+   "glint_lo": 429,
+   "glint_mid": 1058,
+   "glint_star": 217
+  },
+  {
+   "glint_lo": 464,
+   "glint_mid": 1085,
+   "glint_star": 215
+  },
+  {
+   "glint_lo": 449,
+   "glint_mid": 1098,
+   "glint_star": 220
+  },
+  {
+   "glint_lo": 427,
+   "glint_mid": 1128,
+   "glint_star": 226
+  },
+  {
+   "glint_lo": 402,
+   "glint_mid": 1142,
+   "glint_star": 234
+  },
+  {
+   "glint_lo": 451,
+   "glint_mid": 1124,
+   "glint_star": 227
+  },
+  {
+   "glint_lo": 516,
+   "glint_mid": 1085,
+   "glint_star": 215
+  },
+  {
+   "glint_lo": 469,
+   "glint_mid": 1109,
+   "glint_star": 212
+  },
+  {
+   "glint_lo": 442,
+   "glint_mid": 1145,
+   "glint_star": 204
+  },
+  {
+   "glint_lo": 451,
+   "glint_mid": 1136,
+   "glint_star": 212
+  },
+  {
+   "glint_lo": 462,
+   "glint_mid": 1144,
+   "glint_star": 209
+  },
+  {
+   "glint_lo": 459,
+   "glint_mid": 1164,
+   "glint_star": 206
+  },
+  {
+   "glint_lo": 455,
+   "glint_mid": 1176,
+   "glint_star": 211
+  },
+  {
+   "glint_lo": 471,
+   "glint_mid": 1175,
+   "glint_star": 209
+  }
+ ],
+ "registration": {}
+}

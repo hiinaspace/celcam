@@ -1,0 +1,12 @@
+{
+ "surf": {
+  "coverage": 0.021898253045462158,
+  "ink_frac_of_cel": 0.13199790912145765,
+  "colours": 8
+ },
+ "house": {
+  "coverage": 0.03661414400012559,
+  "ink_frac_of_cel": 0.06077732992418745,
+  "colours": 8
+ }
+}

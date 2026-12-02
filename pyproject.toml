@@ -1,0 +1,67 @@
+[project]
+name = "celcam"
+version = "0.1.0"
+description = "Physically modeled cel-animation photography: spectral transport through scene, compound lens, and film"
+readme = "README.md"
+authors = [{ name = "Hiina", email = "hiina@hiina.space" }]
+# GPLv3 because Phase 4 builds on spektrafilm. Its software is GPLv3; the bundled
+# unmodified calibration profile is separately CC BY-SA 4.0. See README.
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = "==3.13.*"
+dependencies = [
+    # Pinned exactly: the whole harness is a reproducibility claim, and Mitsuba's
+    # plugin/variant surface churns between minor releases.
+    "mitsuba==3.9.1",
+    "numpy>=2.1,<3",
+    "pydantic>=2.9,<3",
+    "typer>=0.15,<1",
+]
+
+[project.scripts]
+celcam = "celcam.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "ruff>=0.9",
+    "ty>=0.0.1a1",
+    "pre-commit>=4",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 96
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "NPY"]
+ignore = [
+    # Typer declares CLI options as function-call defaults; that is its documented
+    # idiom, not an accident.
+    "B008",
+    # This project's docstrings and comments state physics in physics notation:
+    # rho for albedo, lambda for wavelength, the integral sign, and x for
+    # multiplication. RUF001 (ambiguous characters in *identifiers*) stays on,
+    # because that is the case that actually causes confusion.
+    "RUF002",
+    "RUF003",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Render tests are slow enough to want to skip during tight loops:
+#   uv run pytest -m "not render"
+markers = ["render: requires a Mitsuba render (seconds, not milliseconds)"]
+addopts = "-q"
+
+[tool.ty.rules]
+# Mitsuba's Python bindings are nanobind-generated and only partially stubbed.
+unresolved-attribute = "ignore"
+
+[tool.ruff.lint.per-file-ignores]
+# SVG path data in the shot generators is one long literal per shape.
+"assets/**" = ["E501", "B007"]

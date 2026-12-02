@@ -1,0 +1,15 @@
+Use your image generation tool. Input: ./pack/bg.png (1536x1024), an overhead painted background of
+a small tropical island, and ./pack/finished.png (the same shot with a house on it).
+
+Make ONE file, ./pack/bg_house.png: an EDIT of bg.png that paints a small house INTO the background
+painting itself, in exactly the same hand-painted gouache technique as the rest of the painting
+(painterly brushwork, the same light from the upper right, soft painted shadow falling lower-left),
+so it looks like the background artist painted it, not a separate cel: no ink outlines, no flat
+vector look, no stiff rigid geometry. The house is a modest one-storey cottage with a red hip roof
+and white walls seen from high above at the same oblique angle as the island, nestled in the open
+lawn left of centre so that it does NOT overlap any palm tree or tree crown. Change nothing else:
+same framing, same island, same trees, same sea, same colours. Style reference: 1986-1990 Japanese
+TV anime background art. No text, no watermark, no glints or sparkles, no surf foam.
+Then write ./pack/manifest.json: {"scene": "island_r5", "cels": [], "tlight": {},
+"prompts": {"bg_house": "<exact prompt>"}, "notes": "anything that went wrong"}.
+No code post-processing except copying/renaming and converting to PNG.

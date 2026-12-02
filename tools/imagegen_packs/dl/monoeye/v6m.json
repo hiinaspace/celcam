@@ -1,0 +1,1 @@
+{"tones": "mattes", "night_gain": 1.0, "bias": 0.3, "jitter_px": 1.5, "kage_thr": 0.18, "rim_thr": 0.35, "airbrush_steps": 10, "super_ratio": 0.3, "super_defocus": 0.008, "core_ratio": 8, "core_boost": 12, "core_spread": 0.0045, "glint_ratio": 120000, "seed0": 2400, "bg_gain": 0.8, "ab_range": 0.95, "ab_floor": 0.03, "airbrush_max": 0.85}

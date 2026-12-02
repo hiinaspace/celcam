@@ -1,0 +1,22 @@
+You are making one TEST SCENE PACK (stills only) for a physically modelled cel-animation camera simulator.
+Use your image generation tool. Every image is landscape 1536x1024.
+STYLE: a frame from a 1988-1993 Japanese anime OVA/TV opening: hand-painted poster-colour background
+with visible brushwork; the car is a CEL (uniform thin dark ink lines, flat paint with one hard-edged
+shadow tone and crisp painted highlights, no gradients). No text, no logos, no license plate text,
+no watermark, no grain, no bloom.
+SCENE id: ocean_highway. Late sunset. Side-on tracking shot: a sleek early-1990s Japanese-style
+two-door sports coupe (original design, red, pop-up headlights down) drives toward screen left along
+a coastal highway that runs across the lower third of the frame. Beyond a white metal guardrail the
+ocean fills the middle band; a large orange sun sits low near the horizon at upper right with a
+broad path of sparkling sun glints on the water toward the camera; purple-orange gradient sky with a
+few painted cloud bands. A row of guardrail posts and the road edge run across the foreground.
+Produce in ./pack/ (exact names):
+1. finished.png - the finished frame (may show the sun glow and the glint path).
+2. bg.png - edit of finished.png: the car AND the guardrail removed (road, sea, sky only), no glow halos.
+3. cel_car.png - the car alone on a fully TRANSPARENT background (real alpha), same position/size.
+4. cel_guardrail.png - only the guardrail and its posts, alone on TRANSPARENT, same position.
+5. tlight.png - pure black except pure white ONLY on: the sun disc, the small sun-glint sparkle points
+   on the sea, and the car's tail lights. Hard edges, no grey.
+Then ./pack/manifest.json: {"scene":"ocean_highway","cels":["cel_guardrail.png","cel_car.png"],
+"tlight":{"sun":"#ffb060","glints":"#fff0d0","tail":"#ff2020"},"prompts":{...},"notes":"..."}
+Make each image in its own request (edits of finished.png). No code post-processing except copying/renaming.

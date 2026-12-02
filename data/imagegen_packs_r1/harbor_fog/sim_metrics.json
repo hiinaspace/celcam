@@ -1,0 +1,523 @@
+{
+  "benchmark": "shot_v1",
+  "shot": "harbor_fog",
+  "stock": "kodak_vision3_500t - stand-in for period EI 100T tungsten negative",
+  "spec_hash": "9e7add9b8f6c5c2a",
+  "spec_file": "/home/s/code/cel-camera-sim/runs/imagegen-r1/shots/harbor_fog/harbor_fog.toml",
+  "spec_file_sha256": "cb8627b01d1d41f9812373eb660481b2d72e1344fbdbdede5c2986f68020fa91",
+  "source_image_sha256": {
+    "background": "e344a907bf55c4fa6d3ad18d03d0589fb07eea702f79ea15e099fa0b760a178c",
+    "fisherman": {
+      "ink": "af940aee3f93e79ee2f6d6f5570a326ea27d6b429ee85b738cdaae67bfbb4748",
+      "paint_id": "003576379ab3546e25cc982018eccb5b9cb98dffade6d763797affe45c1d6300"
+    },
+    "cat": {
+      "ink": "2583ad99d8857407f8f77917409193e576c86026d552420c7bc0d11e3b17ef72",
+      "paint_id": "c981f107e7c056d1d34299645aeb63b6cf244f4b9b108000a67997f6a8f79bfe"
+    },
+    "lamps_mask": "926e6a88a47b093a10763d1adcf4f6a7a5d974be02a31ea9b6776af0ec524580"
+  },
+  "format": {
+    "name": "academy_35",
+    "gate_mm": [
+      21.9456,
+      16.002
+    ],
+    "provenance": "SMPTE 59 35 mm Academy camera aperture, 0.864 x 0.630 in (21.95 x 16.00 mm)"
+  },
+  "render": {
+    "width": 1024,
+    "height": 747,
+    "spp": 4096,
+    "pass_spp": {},
+    "seed": 7,
+    "variant": "cuda_ad_spectral",
+    "film_pitch_um": 21.43125,
+    "authoring_shape_hw": [
+      2986,
+      4096
+    ],
+    "authoring_oversample": 4.0,
+    "framing_error_px": 0.5
+  },
+  "geometry": {
+    "object_distance_m": 0.7265414311532734,
+    "magnification": 0.07200000000000006,
+    "field_mm": [
+      304.8,
+      222.34921875000003
+    ],
+    "f_number": 5.6,
+    "aperture_diameter_mm": 8.992529813984582,
+    "stack_z_mm": {
+      "background": 0.0,
+      "fisherman": -0.155,
+      "cat": -0.31,
+      "platen": -0.51
+    }
+  },
+  "film_chain": {
+    "grain": true,
+    "grain_noise": "crn: fixed normal field per (seed, layer, pixel position)",
+    "grain_structure": "dye_cloud",
+    "grain_spec": {
+      "particle_area_um2": 0.2,
+      "particle_scale": [
+        1.6,
+        1.6,
+        3.2
+      ],
+      "uniformity": [
+        0.97,
+        0.99,
+        0.97
+      ],
+      "structure": "dye_cloud",
+      "dye_cloud_um": [
+        8.0,
+        8.0,
+        11.0
+      ]
+    },
+    "halation": true,
+    "print_mtf": "kodak_2383_datasheet",
+    "print_path": "contact_1to1",
+    "print_pitch_um": 21.43125
+  },
+  "exposure": {
+    "shutter_scale": 0.11565692255834656,
+    "exposure_bias_stops": 1.0,
+    "metered_card_layers": [
+      4.145273961648345,
+      4.75706626534462,
+      5.67657301068306
+    ],
+    "target_layers": [
+      0.5467182090219953,
+      0.5539146243808108,
+      0.5718566740680037
+    ],
+    "reference_scalar": 1.1149930049805399,
+    "passes": [
+      {
+        "name": "lamps",
+        "exposure_ratio": 24.0,
+        "defocus_mm": 0.0,
+        "declared_defocus_frame": 0.0,
+        "declared_defocus_mm": null,
+        "declared_spread_frame": null,
+        "resolved_defocus_mm": 0.0,
+        "resolved_blur_diameter_um": 0.0,
+        "resolved_diffusion_alpha": null,
+        "predicted_sheet_sigma_um": null,
+        "gate_width_mm": 21.9456,
+        "sheet_sigma_factor": 1.354,
+        "diffusion": null,
+        "gel": {
+          "srgb": "#FFF1C7",
+          "wavelengths_nm": null,
+          "transmission": null
+        },
+        "k_scale": 43.123513306583234,
+        "open_level_raw": 0.6205392387509346,
+        "scene_hash": "a963964a0505ca1f",
+        "plate_key": "513b3fb3a07586a7",
+        "mask_provenance": {
+          "sha256": "926e6a88a47b093a10763d1adcf4f6a7a5d974be02a31ea9b6776af0ec524580",
+          "soft_pixels": 0,
+          "coverage": "binary"
+        },
+        "mask_open_fraction": 0.0009606189561704621,
+        "measured_blur_sigma_px": 0.3981545550719928,
+        "measured_blur_sigma_mm_field": 0.11851319178314787
+      }
+    ],
+    "front_filters": {
+      "main": [
+        {
+          "filters": [
+            {
+              "kind": "fog",
+              "distance_mm": 30.0,
+              "optical_depth": 0.4,
+              "g": 0.98
+            }
+          ],
+          "geometry": {
+            "image_distance_mm": 39.73169325954074,
+            "object_distance_mm": 726.5414311532734,
+            "pupil_diameter_mm": 8.992529813984582
+          },
+          "spectral_weights": "stock layer sensitivity x blackbody 3200 K (stand lamps)",
+          "pitch_um": 21.43125,
+          "kernels": [
+            {
+              "kind": "fog",
+              "kernel_shape": [
+                1493,
+                2047
+              ],
+              "kernel_sum_per_layer": [
+                0.987197191931572,
+                0.987197191931572,
+                0.987197191931572
+              ],
+              "accounting": {
+                "layers": [
+                  {
+                    "tau": 0.4,
+                    "g": 0.98,
+                    "unscattered": 0.6703200460356393,
+                    "scattered_forward": 0.3279830688093939,
+                    "reflected_backward": 0.0016968851542383256,
+                    "scattered_in_canvas": 0.3168771458959327,
+                    "lost_outside_canvas": 0.011105922913461186,
+                    "norm_correction": 0.9999871522319072,
+                    "kernel_sum": 0.987197191931572,
+                    "orders": 10.0
+                  },
+                  {
+                    "tau": 0.4,
+                    "g": 0.98,
+                    "unscattered": 0.6703200460356393,
+                    "scattered_forward": 0.3279830688093939,
+                    "reflected_backward": 0.0016968851542383256,
+                    "scattered_in_canvas": 0.3168771458959327,
+                    "lost_outside_canvas": 0.011105922913461186,
+                    "norm_correction": 0.9999871522319072,
+                    "kernel_sum": 0.987197191931572,
+                    "orders": 10.0
+                  },
+                  {
+                    "tau": 0.4,
+                    "g": 0.98,
+                    "unscattered": 0.6703200460356393,
+                    "scattered_forward": 0.3279830688093939,
+                    "reflected_backward": 0.0016968851542383256,
+                    "scattered_in_canvas": 0.3168771458959327,
+                    "lost_outside_canvas": 0.011105922913461186,
+                    "norm_correction": 0.9999871522319072,
+                    "kernel_sum": 0.987197191931572,
+                    "orders": 10.0
+                  }
+                ],
+                "film_scale_um": 38091.11125461064
+              }
+            }
+          ]
+        }
+      ],
+      "lamps": [
+        {
+          "filters": [
+            {
+              "kind": "fog",
+              "distance_mm": 30.0,
+              "optical_depth": 0.4,
+              "g": 0.98
+            }
+          ],
+          "geometry": {
+            "image_distance_mm": 39.73169325954074,
+            "object_distance_mm": 726.5414311532734,
+            "pupil_diameter_mm": 8.992529813984582
+          },
+          "spectral_weights": "stock layer sensitivity x blackbody 3200 K x gel",
+          "pitch_um": 21.43125,
+          "kernels": [
+            {
+              "kind": "fog",
+              "kernel_shape": [
+                1493,
+                2047
+              ],
+              "kernel_sum_per_layer": [
+                0.987197191931572,
+                0.987197191931572,
+                0.987197191931572
+              ],
+              "accounting": {
+                "layers": [
+                  {
+                    "tau": 0.4,
+                    "g": 0.98,
+                    "unscattered": 0.6703200460356393,
+                    "scattered_forward": 0.3279830688093939,
+                    "reflected_backward": 0.0016968851542383256,
+                    "scattered_in_canvas": 0.3168771458959327,
+                    "lost_outside_canvas": 0.011105922913461186,
+                    "norm_correction": 0.9999871522319072,
+                    "kernel_sum": 0.987197191931572,
+                    "orders": 10.0
+                  },
+                  {
+                    "tau": 0.4,
+                    "g": 0.98,
+                    "unscattered": 0.6703200460356393,
+                    "scattered_forward": 0.3279830688093939,
+                    "reflected_backward": 0.0016968851542383256,
+                    "scattered_in_canvas": 0.3168771458959327,
+                    "lost_outside_canvas": 0.011105922913461186,
+                    "norm_correction": 0.9999871522319072,
+                    "kernel_sum": 0.987197191931572,
+                    "orders": 10.0
+                  },
+                  {
+                    "tau": 0.4,
+                    "g": 0.98,
+                    "unscattered": 0.6703200460356393,
+                    "scattered_forward": 0.3279830688093939,
+                    "reflected_backward": 0.0016968851542383256,
+                    "scattered_in_canvas": 0.3168771458959327,
+                    "lost_outside_canvas": 0.011105922913461186,
+                    "norm_correction": 0.9999871522319072,
+                    "kernel_sum": 0.987197191931572,
+                    "orders": 10.0
+                  }
+                ],
+                "film_scale_um": 38091.11125461064
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cache_dir": "runs/imagegen-r1/out/harbor_fog/work/cache",
+    "cache_hits": {},
+    "mean_exposure_per_plate": {
+      "main": 0.9490857861178199,
+      "lamps": 0.025387409709166687
+    }
+  },
+  "cels": {
+    "fisherman": {
+      "name": "fisherman",
+      "authoring_shape_hw": [
+        2986,
+        4096
+      ],
+      "source_sha256": {
+        "ink": "af940aee3f93e79ee2f6d6f5570a326ea27d6b429ee85b738cdaae67bfbb4748",
+        "paint_id": "003576379ab3546e25cc982018eccb5b9cb98dffade6d763797affe45c1d6300"
+      },
+      "palette_srgb8": {
+        "1": [
+          238,
+          173,
+          23
+        ],
+        "2": [
+          60,
+          58,
+          57
+        ],
+        "3": [
+          177,
+          175,
+          179
+        ],
+        "4": [
+          232,
+          161,
+          106
+        ],
+        "5": [
+          65,
+          52,
+          20
+        ],
+        "6": [
+          149,
+          107,
+          20
+        ],
+        "7": [
+          20,
+          20,
+          18
+        ],
+        "8": [
+          88,
+          101,
+          106
+        ]
+      },
+      "palette_note": "declared, not measured; reflectance-lift convention of celcam.scene.artwork",
+      "coverage": "binary",
+      "alpha": "straight",
+      "soft_pixels_cut": 0,
+      "painted_fraction": 0.11587636836486939,
+      "ink_fraction": 0.008609186620897522,
+      "clear_acetate_fraction": 0.875514445014233
+    },
+    "cat": {
+      "name": "cat",
+      "authoring_shape_hw": [
+        2986,
+        4096
+      ],
+      "source_sha256": {
+        "ink": "2583ad99d8857407f8f77917409193e576c86026d552420c7bc0d11e3b17ef72",
+        "paint_id": "c981f107e7c056d1d34299645aeb63b6cf244f4b9b108000a67997f6a8f79bfe"
+      },
+      "palette_srgb8": {
+        "1": [
+          54,
+          53,
+          57
+        ],
+        "2": [
+          121,
+          111,
+          111
+        ],
+        "3": [
+          24,
+          23,
+          25
+        ],
+        "4": [
+          98,
+          93,
+          93
+        ],
+        "5": [
+          40,
+          39,
+          41
+        ],
+        "6": [
+          176,
+          176,
+          96
+        ],
+        "7": [
+          127,
+          118,
+          118
+        ],
+        "8": [
+          74,
+          70,
+          71
+        ]
+      },
+      "palette_note": "declared, not measured; reflectance-lift convention of celcam.scene.artwork",
+      "coverage": "binary",
+      "alpha": "straight",
+      "soft_pixels_cut": 0,
+      "painted_fraction": 0.015827687411043203,
+      "ink_fraction": 0.0008103408353566645,
+      "clear_acetate_fraction": 0.9833619717536002
+    }
+  },
+  "scene_hashes": {
+    "main": "76b41866cdfcc1cf"
+  },
+  "plate_keys": {
+    "main": "9aae000ca4eba5fd"
+  },
+  "timings_s": {
+    "meter": 0.014495823008473963,
+    "main": 6.593933418946108,
+    "t_open_lamps": 0.006323056994006038,
+    "t_lamps": 1.4090995590086095,
+    "film_chain": 3.447197232002509,
+    "total_wall": 147.08714518000488
+  },
+  "outputs": {
+    "print": "runs/imagegen-r1/out/harbor_fog/print_k75p.png",
+    "print_main_only": "runs/imagegen-r1/out/harbor_fog/print_k75p_main_only.png",
+    "print_linear_exr": "runs/imagegen-r1/out/harbor_fog/print_k75p_linear.exr",
+    "print_main_only_linear_exr": "runs/imagegen-r1/out/harbor_fog/print_k75p_main_only_linear.exr",
+    "digital_comparator": "runs/imagegen-r1/out/harbor_fog/DIGITAL_COMPARATOR_flat_composite.png",
+    "negative_exposure_plates": {
+      "main": "runs/imagegen-r1/out/harbor_fog/negative_exposure_main.exr",
+      "lamps": "runs/imagegen-r1/out/harbor_fog/negative_exposure_lamps.exr",
+      "sum": "runs/imagegen-r1/out/harbor_fog/negative_exposure_sum.exr"
+    },
+    "viewer": "runs/imagegen-r1/out/harbor_fog/compare.html"
+  },
+  "digital_comparator": {
+    "label": "DIGITAL COMPARATOR (flat composite, not a photograph)",
+    "glow_sigma_fraction_of_width": 0.012,
+    "glow_gain": 0.6,
+    "downsample": "area average in linear light"
+  },
+  "display": {
+    "display_gamut": "clip",
+    "clipped_fraction_before_mapping": {
+      "low_below_0": {
+        "R": 0.011449443607764391,
+        "G": 0.0,
+        "B": 0.0030499602576974567
+      },
+      "high_above_1": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      }
+    },
+    "clipped_fraction_after_mapping": {
+      "low_below_0": {
+        "R": 0.011449443607764391,
+        "G": 0.0,
+        "B": 0.0030499602576974567
+      },
+      "high_above_1": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      }
+    },
+    "max_low_clip_fraction_threshold": 0.01,
+    "low_clip_within_bound": false
+  },
+  "checks": {
+    "t_light_brighter_than_background": true,
+    "ink_line_survives": true,
+    "finite_and_nonnegative": true,
+    "clip_fraction_within_bound": true,
+    "display_gamut_low_clip_within_bound": false
+  },
+  "check_values": {
+    "matte_background_median_luminance": 0.17332242986437205,
+    "matte_background_pixels": 521238,
+    "t_light_to_background_luminance_ratio": {
+      "lamps": 4.785115503132007
+    },
+    "t_light_min_ratio_threshold": 2.0,
+    "ink_pixels": 8012,
+    "ink_ring_pixels": 25228,
+    "ink_mean_luminance": 0.09776119593264625,
+    "paint_ring_mean_luminance": 0.22316278460962802,
+    "ink_edge_michelson_contrast": 0.3907516928622385,
+    "ink_min_contrast_threshold": 0.15,
+    "clip_fraction_above_white": 0.0,
+    "clip_fraction_threshold": 0.05,
+    "print_luminance_percentiles_1_50_99": [
+      0.005674006651179395,
+      0.1670604277503467,
+      0.3642266130025847
+    ]
+  },
+  "git": {
+    "commit": "51bc84b2bec405c56ac30360a6752143dfb80a7c",
+    "branch": "claude/rostrum-sprint",
+    "dirty": false,
+    "dirty_files": [],
+    "worktree": "/home/s/code/cel-camera-sim"
+  },
+  "environment": {
+    "host": "sayu",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.44",
+    "python": "3.13.13",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "numpy": "2.5.2",
+    "variant": "cuda_ad_spectral",
+    "llvm_backend": "19.1.7",
+    "thread_count": 16,
+    "uv_lock_sha256": "6de377786328c78c"
+  }
+}

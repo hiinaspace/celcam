@@ -1,0 +1,31 @@
+{
+ "scene": "rooftop_stars",
+ "size": [
+  1536,
+  1024
+ ],
+ "layers": {
+  "cel_fence.png": {
+   "has_alpha": true,
+   "coverage": 0.1134,
+   "soft_alpha_frac": 0.0759,
+   "dE_vs_finished_inside": 12.49
+  },
+  "cel_boy.png": {
+   "has_alpha": true,
+   "coverage": 0.1347,
+   "soft_alpha_frac": 0.0043,
+   "dE_vs_finished_inside": 1.82
+  }
+ },
+ "mean_dE": 3.48,
+ "frac_dE_gt_20": 0.0298,
+ "ssim_quarter_res": 0.916,
+ "tlight": {
+  "open_frac": 0.00183,
+  "grey_frac": 0.0014,
+  "finished_luma_at_open": 0.486,
+  "finished_luma_overall": 0.22
+ },
+ "verdict": "PASS"
+}

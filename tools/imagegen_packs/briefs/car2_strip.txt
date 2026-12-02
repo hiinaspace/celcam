@@ -1,0 +1,15 @@
+Use your image generation tool. Inputs: ./pack/finished.png (a 1990-style anime OP frame of a car on a
+coastal highway at sunset) and ./pack/cel_guardrail.png (its white guardrail cel on transparent).
+
+Make ONE file ./pack/strip.png, 1536x1024: a HORIZONTALLY SEAMLESS, TILEABLE overlay cel of the
+roadside between the road and the sea, for a repeating background pan: a white steel guardrail
+(same height, same rail shape and colours as cel_guardrail.png) with its posts at EXACTLY equal
+spacing, exactly 4 posts across the full image width (so posts sit at x = 192, 576, 960, 1344),
+plus a low band of roadside grass tufts at the foot of the posts, painted in flat cel colours
+(2-3 greens with hard edges, sunset rim light on the tops) with a thin dark ink line. The rail must
+be perfectly horizontal and straight and sit at the same vertical position as in cel_guardrail.png.
+The left and right edges must continue into each other seamlessly when tiled. Everything else is
+pure flat MAGENTA #FF00FF (above the rail top and below the grass band). No car, no road, no sky,
+no shadows on magenta, no text. 1990 anime cel style, flat paint, thin ink, no blur.
+Then write ./pack/manifest_strip.json with {"prompt": "<exact prompt>", "notes": "..."}.
+No code post-processing except copying/renaming and converting to PNG.

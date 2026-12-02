@@ -1,0 +1,15 @@
+{
+ "surf": {
+  "coverage": 0.028933035153633622,
+  "ink_frac_of_cel": 0.2711589001610761,
+  "colours": 8
+ },
+ "house": {
+  "coverage": 0.04296139144130944,
+  "ink_frac_of_cel": 0.0996315511013501,
+  "colours": 8
+ },
+ "tlight_open_frac": {
+  "sun_glints": 0.007897532233757535
+ }
+}

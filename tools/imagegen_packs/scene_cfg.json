@@ -1,0 +1,164 @@
+{
+ "neon_alley": {
+  "focus": "woman",
+  "bias": 1.0,
+  "note": "hold; neon is T-light with the night_street s=0.5 neon defocus",
+  "tpass": {
+   "gel": "#ff4fb0",
+   "ratio": 32.0,
+   "defocus_frame": 0.002764802458,
+   "ratio_by": {
+    "lanterns": 4.0
+   },
+   "defocus_by": {
+    "lanterns": 0.0
+   }
+  }
+ },
+ "harbor_fog": {
+  "focus": "fisherman",
+  "bias": 1.0,
+  "note": "hold; Fog 2 on the lens for every exposure",
+  "lens_front_filters": "[{ kind = \"fog\" }]",
+  "tpass": {
+   "gel": "#ffd9a0",
+   "ratio": 24.0
+  }
+ },
+ "rooftop_stars": {
+  "focus": "boy",
+  "bias": 1.0,
+  "note": "hold; 4-point cross screen on the T-light pass (2 mm pitch, 15 um groove)",
+  "tpass": {
+   "gel": "#fff2d8",
+   "ratio": 24.0,
+   "front_filters": "[{ kind = \"cross_screen\", line_pitch_mm = 2.0, groove_width_um = 15.0, orientations_deg = [45.0, 135.0] }]"
+  }
+ },
+ "forest_multiplane": {
+  "focus": "girl",
+  "bias": 1.0,
+  "note": "multiplane: foreground leaves raised 250 mm on the stand (lens defocus is physical); truck-in not modelled",
+  "tpass": {
+   "gel": "#fff6e0",
+   "ratio": 16.0
+  },
+  "f_number": 4.0,
+  "elevation_mm": {
+   "foreground_leaves": 250.0
+  },
+  "glints": {
+   "pct": 99.6,
+   "ymax_frac": 0.6
+  }
+ },
+ "platform_pan": {
+  "focus": "kids",
+  "bias": 0.5,
+  "note": "left-to-right pan intended; the sim renders this single mid-pan frame (no move)",
+  "tpass": {
+   "gel": "#ffe2b0",
+   "ratio": 16.0,
+   "ratio_by": {
+    "vending": 3.0
+   }
+  },
+  "bands": {
+   "vending": 3
+  }
+ },
+ "island_house": {
+  "focus": "house",
+  "bias": 1.5,
+  "note": "overhead hold; sun glints scintillate per drawing (fixed support, loop-periodic), surf cel cycles 6 drawings",
+  "tpass": {
+   "gel": "#fffdf2",
+   "ratio": 16.0
+  }
+ },
+ "island_r4": {
+  "focus": "house",
+  "bias": 1.5,
+  "note": "overhead hold; shoreline glint crescent scintillates per drawing (profile measured from the reference GIF), surf cel cycles 6 drawings",
+  "tpass": {
+   "gel": "#fffdf2",
+   "ratio": 16.0
+  }
+ },
+ "island_r5": {
+  "focus": "surf",
+  "bias": 1.5,
+  "note": "overhead hold; round sun-glitter patch of pinhole glints (brightest through a cross screen) scintillates per drawing; surf cel cycles 6 drawings; house painted into the bg",
+  "tpass": {
+   "gel": "#fffdf2",
+   "ratio": 16.0
+  }
+ },
+ "island_r5b": {
+  "focus": "background",
+  "bias": 1.5,
+  "note": "overhead hold; round sun-glitter patch over open water, pinhole glints, brightest through a cross screen; no surf (dropped after two failed ripple attempts); house painted into the bg",
+  "tpass": {
+   "gel": "#fffdf2",
+   "ratio": 16.0
+  }
+ },
+ "car_loop": {
+  "focus": "body0",
+  "bias": 1.0,
+  "note": "follow pan: strip repeat-panned on 1s, car on 2s (wheels x bounce), sun + \u3059\u3060\u308c-modulated pinhole glints",
+  "tpass": {
+   "gel": "#fff0d0",
+   "ratio": 16.0
+  }
+ },
+ "mech_hawk": {
+  "focus": "mech",
+  "bias": 0.5,
+  "note": "Blender rotoscope drawings on 2s; heat-hawk edge + armour stripes as T-light",
+  "tpass": {
+   "gel": "#ff6020",
+   "ratio": 16.0
+  }
+ },
+ "dl_bike": {
+  "focus": "bike",
+  "bias": 0.5,
+  "note": "dangerous-light bike loop",
+  "tpass": {
+   "gel": "#ffffff",
+   "ratio": 16.0
+  }
+ },
+ "dl_foundry": {
+  "focus": "worker",
+  "bias": 0.5,
+  "note": "dangerous-light foundry loop",
+  "tpass": {
+   "gel": "#ffffff",
+   "ratio": 16.0
+  }
+ },
+ "neon_alley_v2": {
+  "focus": "background",
+  "bias": 0.5,
+  "note": "neon signs flicker/buzz/stutter; sharp + out-of-focus diffused passes per sign",
+  "tpass": {
+   "gel": "#ffffff",
+   "ratio": 16.0
+  }
+ },
+ "komorebi": {
+  "focus": "girl",
+  "bias": 1.0,
+  "f_number": 5.6,
+  "elevation_mm": {
+   "leaves": 120
+  },
+  "note": "dappled sunlight: shadow cel by double exposure (\u30c0\u30d6\u30e9\u30b7), raised foreground leaves, stream glints, sun sparkle",
+  "tpass": {
+   "gel": "#ffffff",
+   "ratio": 16.0
+  }
+ }
+}

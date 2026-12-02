@@ -1,0 +1,53 @@
+You are making one TEST SCENE PACK for a physically modelled cel-animation camera simulator.
+Use your image generation tool. Every image is landscape 1536x1024. Style for all images:
+late-1980s / early-1990s Japanese TV cel anime frame: hand-painted poster-colour background
+painting (visible brush texture, painterly), characters as cels with uniform black ink lines,
+completely FLAT paint fills with one hard-edged shadow tone (no gradients, no airbrush, no
+glow painted on the cel), neutral colour balance (no warm/sepia cast), no text, no watermark,
+no film grain, no bloom, no lens effects. Glows and lights must NOT be painted as soft halos:
+the simulator adds those optically.
+
+Produce these files in ./pack/ (copy from wherever the tool saves them; use these exact names):
+1. finished.png  - the finished composited frame as it would look on screen (this one MAY show
+   soft glow around the light sources, as a photographed frame would).
+2. bg.png        - the SAME shot with every character/cel object removed: only the background
+   painting, same framing, same perspective, same lighting, no glow halos. Generate it as an edit
+   of finished.png so the framing matches.
+3. cel_<name>.png - for each cel level listed in the scene: that object ALONE on a fully
+   TRANSPARENT background (real alpha channel, not a checkerboard), in exactly the same position,
+   size and pose as in finished.png, flat paint + ink lines, no glow. Generate each as an edit of
+   finished.png asking to keep only that object and make everything else transparent.
+4. tlight.png    - a transmitted-light mask: pure black everywhere, pure white ONLY on the small
+   light-emitting shapes (light bulbs, neon tubes, lit windows, sparkle points) listed in the
+   scene, in exactly the positions they occupy in finished.png. Hard edges, no glow, no grey.
+5. Optionally shadow.png if the scene asks for it: a transparent image with a flat dark
+   semi-transparent shadow shape only.
+
+Then write ./pack/manifest.json:
+{"scene": "<id>", "cels": ["cel_<name>.png", ...] (bottom to top), "tlight": {"<light name>": "<colour as hex>"},
+ "prompts": {"finished": "...", "bg": "...", ...}  (the exact prompts you used), "notes": "anything that went wrong"}
+Do not post-process images with code except copying/renaming and converting to PNG. Do not
+generate anything not listed. If an image comes back without real transparency, retry once
+asking explicitly for a transparent background, then record it in notes.
+SCENE id: island_house. Straight top-down overhead view (camera looking directly down, like a
+bird's-eye establishing shot) of a tiny round tropical island in a calm deep-blue ocean, midday.
+The island fills about 30% of the frame width, slightly left of centre: a ring of pale sand, a
+patch of green grass, one small house with a red hip roof and white walls, one palm tree beside
+it, a short wooden jetty. Original design, not any existing show's house. The ocean is a flat
+painted blue with slightly darker swell bands; sunlight glints on the water as many TINY white
+sparkle points scattered over the sea, denser toward the lower right.
+Cel levels (bottom to top): cel_surf.png (only the white surf/foam ring hugging the shoreline),
+cel_house.png (house, palm tree and jetty only).
+tlight.png: ONLY the small sun-glint sparkle points on the water as tiny white dots (a few
+hundred, 2-6 px), none on the island. manifest tlight colours: sun_glints (hex, near white).
+6. surf_sheet.png - ANIMATION: one single animation sprite sheet for a seamless looping GIF of
+   the surf ring only. Exactly 6 sequential frames in a precise 3-column by 2-row grid, read
+   left-to-right then top-to-bottom, every panel identical dimensions, no borders, gutters,
+   labels or numbers. Each panel is the same top-down framing as finished.png (whole frame,
+   same island position and size), showing ONLY the white foam/surf ring around the shoreline
+   on a pure flat MAGENTA (#FF00FF) background (nothing else: no island, no ocean). The foam
+   gently laps in and out and its broken edge shifts; frame 6 transitions smoothly into frame 1.
+   Flat white foam with one flat pale-blue shadow tone and thin ink outline, cel style.
+   Generate it as an edit of cel_surf.png / finished.png so the ring geometry matches.
+   Add "surf_sheet": "surf_sheet.png" to the manifest.
+Camera note: overhead hold; the ocean sparkle scintillates frame to frame (the simulator does this).

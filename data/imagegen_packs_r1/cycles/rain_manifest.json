@@ -1,0 +1,10 @@
+{
+  "sheets": {
+    "rain_streaks2.png": {
+      "grid": [2, 2],
+      "loop": true,
+      "prompt": "Use case: stylized-concept\nAsset type: animation sprite sheet / full-frame rain effects cel.\nCreate exactly ONE landscape image, exactly 1536x1024 pixels. It is a 2 columns by 2 rows sprite sheet: four equal 768x512 rectangular panels arranged as top-left, top-right, bottom-left, bottom-right. The four panels must be visibly separate by their different random rain arrangements, but there must be NO border, gutter, divider, label, number, or line between panels; all panel backgrounds touch edge-to-edge and are the same pure flat #FF00FF magenta.\nIMPORTANT LAYOUT: do not make one continuous canvas of rain. Compose FOUR independent full-frame rain drawings, one inside each quadrant. Each quadrant is its own panel and has its own different random placement of streaks.\nEach of the four panels: HUNDREDS of thin straight rain streaks across the whole panel, heavy steady downpour, visible gaps, streaks all slanted the same way toward lower left at about 15 degrees from vertical, mixed short-to-medium lengths, crisp thin lines, white and pale-blue only, hard edges, no blur.\nFrame differences: same density, same angle, same flat magenta background, but clearly different random arrangements and lengths in each of the four quadrants, like four distinct animator drawings for a looping rain cycle. Do not align or repeat the exact same streak pattern across quadrants.\nStyle: late-1980s / early-1990s Japanese TV anime cel effects; completely flat paint, clean graphic marks.\nNo scene, harbour, character, horizon, camera movement, scaling, wobble, glow, gradients, airbrush, motion blur, speed lines, droplets, splashes, text, watermark, logo, checkerboard, black background, borders, gutters, dividers, or extra panels."
+    }
+  },
+  "notes": "Generated as one landscape 1536x1024 image with four intended full-frame rain-cycle panels."
+}

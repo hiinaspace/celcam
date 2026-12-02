@@ -1,0 +1,25 @@
+{
+ "scene": "platform_pan",
+ "size": [
+  1536,
+  1024
+ ],
+ "layers": {
+  "cel_kids.png": {
+   "has_alpha": true,
+   "coverage": 0.0722,
+   "soft_alpha_frac": 0.0049,
+   "dE_vs_finished_inside": 3.33
+  }
+ },
+ "mean_dE": 3.09,
+ "frac_dE_gt_20": 0.0036,
+ "ssim_quarter_res": 0.97,
+ "tlight": {
+  "open_frac": 0.00984,
+  "grey_frac": 0.0006,
+  "finished_luma_at_open": 0.787,
+  "finished_luma_overall": 0.372
+ },
+ "verdict": "PASS"
+}

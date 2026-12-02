@@ -1,0 +1,15 @@
+{
+ "fisherman": {
+  "coverage": 0.12448555498576691,
+  "ink_frac_of_cel": 0.06915811735652265,
+  "colours": 8
+ },
+ "cat": {
+  "coverage": 0.016638028246399865,
+  "ink_frac_of_cel": 0.048704138696964036,
+  "colours": 8
+ },
+ "tlight_open_frac": {
+  "lamps": 0.0009606189561704621
+ }
+}

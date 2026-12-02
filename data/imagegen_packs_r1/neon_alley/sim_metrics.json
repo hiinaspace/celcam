@@ -1,0 +1,423 @@
+{
+  "benchmark": "shot_v1",
+  "shot": "neon_alley",
+  "stock": "kodak_vision3_500t - stand-in for period EI 100T tungsten negative",
+  "spec_hash": "28333e53ffb4716e",
+  "spec_file": "/home/s/code/cel-camera-sim/runs/imagegen-r1/shots/neon_alley/neon_alley.toml",
+  "spec_file_sha256": "179186780656105f734ac7df477d783febe262bb2ad6aba76eb4e48ac60959c9",
+  "source_image_sha256": {
+    "background": "6b601cb2532fcd25faeda721c0e8b344aabd996cdffd1a44c34be807871d3752",
+    "woman": {
+      "ink": "de93346f8e1582c4e159435ef5d400a3691ad11fe2c395f4e9e5ad8a0e8bca71",
+      "paint_id": "82f94e28d5460c251ce2c3799f7180ededd9f7d46bf25ed224bbdef41e42723f"
+    },
+    "neon_magenta_mask": "d9483c4f2e98b8ac5fa07773b36c31f3fbc2d1ae0f14497310fa2ee9b986f161",
+    "neon_cyan_mask": "cd31af998fe3da97c6dedaaa27425c48e03c644f0b3aaf139041555912ce903b",
+    "neon_green_mask": "dc881ee9ea22b35f149f0aae40de7a8dd4df34efbecba5634a079e4dbc5654dd",
+    "lanterns_mask": "9c25bea9b050f76f92095e2b645cd5fd89be6ed48796581a1f63f86aebfb8ae6"
+  },
+  "format": {
+    "name": "academy_35",
+    "gate_mm": [
+      21.9456,
+      16.002
+    ],
+    "provenance": "SMPTE 59 35 mm Academy camera aperture, 0.864 x 0.630 in (21.95 x 16.00 mm)"
+  },
+  "render": {
+    "width": 1024,
+    "height": 747,
+    "spp": 4096,
+    "pass_spp": {},
+    "seed": 7,
+    "variant": "cuda_ad_spectral",
+    "film_pitch_um": 21.43125,
+    "authoring_shape_hw": [
+      2986,
+      4096
+    ],
+    "authoring_oversample": 4.0,
+    "framing_error_px": 0.5
+  },
+  "geometry": {
+    "object_distance_m": 0.7265414311532734,
+    "magnification": 0.07200000000000006,
+    "field_mm": [
+      304.8,
+      222.34921875000003
+    ],
+    "f_number": 5.6,
+    "aperture_diameter_mm": 8.992529813984582,
+    "stack_z_mm": {
+      "background": 0.0,
+      "woman": -0.155,
+      "platen": -0.355
+    }
+  },
+  "film_chain": {
+    "grain": true,
+    "grain_noise": "crn: fixed normal field per (seed, layer, pixel position)",
+    "grain_structure": "dye_cloud",
+    "grain_spec": {
+      "particle_area_um2": 0.2,
+      "particle_scale": [
+        1.6,
+        1.6,
+        3.2
+      ],
+      "uniformity": [
+        0.97,
+        0.99,
+        0.97
+      ],
+      "structure": "dye_cloud",
+      "dye_cloud_um": [
+        8.0,
+        8.0,
+        11.0
+      ]
+    },
+    "halation": true,
+    "print_mtf": "kodak_2383_datasheet",
+    "print_path": "contact_1to1",
+    "print_pitch_um": 21.43125
+  },
+  "exposure": {
+    "shutter_scale": 0.11565982098788333,
+    "exposure_bias_stops": 1.0,
+    "metered_card_layers": [
+      4.145176263302565,
+      4.756965713799,
+      5.676400023251772
+    ],
+    "target_layers": [
+      0.5467182090219953,
+      0.5539146243808108,
+      0.5718566740680037
+    ],
+    "reference_scalar": 1.1149930049805399,
+    "passes": [
+      {
+        "name": "neon_magenta",
+        "exposure_ratio": 32.0,
+        "defocus_mm": 0.25,
+        "declared_defocus_frame": 0.002764802458,
+        "declared_defocus_mm": null,
+        "declared_spread_frame": null,
+        "resolved_defocus_mm": 0.25,
+        "resolved_blur_diameter_um": 60.67524883310485,
+        "resolved_diffusion_alpha": null,
+        "predicted_sheet_sigma_um": null,
+        "gate_width_mm": 21.9456,
+        "sheet_sigma_factor": 1.354,
+        "diffusion": null,
+        "gel": {
+          "srgb": "#ff19b8",
+          "wavelengths_nm": null,
+          "transmission": null
+        },
+        "k_scale": 90.67735254921054,
+        "open_level_raw": 0.3934805677086115,
+        "scene_hash": "b28902f7847b470a",
+        "plate_key": "882cd598ed4b8004",
+        "mask_provenance": {
+          "sha256": "d9483c4f2e98b8ac5fa07773b36c31f3fbc2d1ae0f14497310fa2ee9b986f161",
+          "soft_pixels": 0,
+          "coverage": "binary"
+        },
+        "mask_open_fraction": 0.01494523270051909,
+        "measured_blur_sigma_px": 1.0846026373465656,
+        "measured_blur_sigma_mm_field": 0.32283875377268867
+      },
+      {
+        "name": "neon_cyan",
+        "exposure_ratio": 32.0,
+        "defocus_mm": 0.25,
+        "declared_defocus_frame": 0.002764802458,
+        "declared_defocus_mm": null,
+        "declared_spread_frame": null,
+        "resolved_defocus_mm": 0.25,
+        "resolved_blur_diameter_um": 60.67524883310485,
+        "resolved_diffusion_alpha": null,
+        "predicted_sheet_sigma_um": null,
+        "gate_width_mm": 21.9456,
+        "sheet_sigma_factor": 1.354,
+        "diffusion": null,
+        "gel": {
+          "srgb": "#19eaff",
+          "wavelengths_nm": null,
+          "transmission": null
+        },
+        "k_scale": 68.34819842460304,
+        "open_level_raw": 0.5220295045338571,
+        "scene_hash": "bd768c7ce0056d95",
+        "plate_key": "ba8acc181f09f2e1",
+        "mask_provenance": {
+          "sha256": "cd31af998fe3da97c6dedaaa27425c48e03c644f0b3aaf139041555912ce903b",
+          "soft_pixels": 0,
+          "coverage": "binary"
+        },
+        "mask_open_fraction": 0.009037045927871735,
+        "measured_blur_sigma_px": 1.170475721119851,
+        "measured_blur_sigma_mm_field": 0.3483994138645807
+      },
+      {
+        "name": "neon_green",
+        "exposure_ratio": 32.0,
+        "defocus_mm": 0.25,
+        "declared_defocus_frame": 0.002764802458,
+        "declared_defocus_mm": null,
+        "declared_spread_frame": null,
+        "resolved_defocus_mm": 0.25,
+        "resolved_blur_diameter_um": 60.67524883310485,
+        "resolved_diffusion_alpha": null,
+        "predicted_sheet_sigma_um": null,
+        "gate_width_mm": 21.9456,
+        "sheet_sigma_factor": 1.354,
+        "diffusion": null,
+        "gel": {
+          "srgb": "#39ff4b",
+          "wavelengths_nm": null,
+          "transmission": null
+        },
+        "k_scale": 118.50331344682911,
+        "open_level_raw": 0.3010867386031896,
+        "scene_hash": "ce03c2e94fd8388b",
+        "plate_key": "741f21fefe02c64b",
+        "mask_provenance": {
+          "sha256": "dc881ee9ea22b35f149f0aae40de7a8dd4df34efbecba5634a079e4dbc5654dd",
+          "soft_pixels": 0,
+          "coverage": "binary"
+        },
+        "mask_open_fraction": 0.0008849075634209645,
+        "measured_blur_sigma_px": 1.0270413761692327,
+        "measured_blur_sigma_mm_field": 0.3057052846253732
+      },
+      {
+        "name": "lanterns",
+        "exposure_ratio": 12.0,
+        "defocus_mm": 0.0,
+        "declared_defocus_frame": 0.0,
+        "declared_defocus_mm": null,
+        "declared_spread_frame": null,
+        "resolved_defocus_mm": 0.0,
+        "resolved_blur_diameter_um": 0.0,
+        "resolved_diffusion_alpha": null,
+        "predicted_sheet_sigma_um": null,
+        "gate_width_mm": 21.9456,
+        "sheet_sigma_factor": 1.354,
+        "diffusion": null,
+        "gel": {
+          "srgb": "#ffd39a",
+          "wavelengths_nm": null,
+          "transmission": null
+        },
+        "k_scale": 27.46070624974029,
+        "open_level_raw": 0.4872385996952653,
+        "scene_hash": "bcd472add45ecdcf",
+        "plate_key": "991634f17e2e31b3",
+        "mask_provenance": {
+          "sha256": "9c25bea9b050f76f92095e2b645cd5fd89be6ed48796581a1f63f86aebfb8ae6",
+          "soft_pixels": 0,
+          "coverage": "binary"
+        },
+        "mask_open_fraction": 0.004119648202026122,
+        "measured_blur_sigma_px": 0.36523772764919826,
+        "measured_blur_sigma_mm_field": 0.10871529237058168
+      }
+    ],
+    "front_filters": {},
+    "cache_dir": "runs/imagegen-r1/out/neon_alley/work/cache",
+    "cache_hits": {},
+    "mean_exposure_per_plate": {
+      "main": 0.6779037735685486,
+      "neon_magenta": 0.5048040722308912,
+      "neon_cyan": 0.31636864212084004,
+      "neon_green": 0.031583571445809706,
+      "lanterns": 0.05433942215816692
+    }
+  },
+  "cels": {
+    "woman": {
+      "name": "woman",
+      "authoring_shape_hw": [
+        2986,
+        4096
+      ],
+      "source_sha256": {
+        "ink": "de93346f8e1582c4e159435ef5d400a3691ad11fe2c395f4e9e5ad8a0e8bca71",
+        "paint_id": "82f94e28d5460c251ce2c3799f7180ededd9f7d46bf25ed224bbdef41e42723f"
+      },
+      "palette_srgb8": {
+        "1": [
+          88,
+          94,
+          115
+        ],
+        "2": [
+          202,
+          165,
+          113
+        ],
+        "3": [
+          86,
+          74,
+          61
+        ],
+        "4": [
+          236,
+          229,
+          226
+        ],
+        "5": [
+          25,
+          24,
+          24
+        ],
+        "6": [
+          246,
+          179,
+          116
+        ],
+        "7": [
+          167,
+          163,
+          166
+        ],
+        "8": [
+          141,
+          113,
+          80
+        ]
+      },
+      "palette_note": "declared, not measured; reflectance-lift convention of celcam.scene.artwork",
+      "coverage": "binary",
+      "alpha": "straight",
+      "soft_pixels_cut": 0,
+      "painted_fraction": 0.10358136145763563,
+      "ink_fraction": 0.006751395836821835,
+      "clear_acetate_fraction": 0.8896672427055425
+    }
+  },
+  "scene_hashes": {
+    "main": "e9b5ca833a51ebe9"
+  },
+  "plate_keys": {
+    "main": "c1671b4cbcab3bcd"
+  },
+  "timings_s": {
+    "meter": 0.01424024200241547,
+    "main": 5.700540744044702,
+    "t_open_neon_magenta": 0.007155166007578373,
+    "t_neon_magenta": 1.9265280039107893,
+    "t_open_neon_cyan": 0.00337003699678462,
+    "t_neon_cyan": 1.3951045969879488,
+    "t_open_neon_green": 0.004037856007926166,
+    "t_neon_green": 1.3542892640543869,
+    "t_open_lanterns": 0.0043720070098061115,
+    "t_lanterns": 1.8754934069729643,
+    "film_chain": 3.146539199995459,
+    "total_wall": 257.0102369230008
+  },
+  "outputs": {
+    "print": "runs/imagegen-r1/out/neon_alley/print_k75p.png",
+    "print_main_only": "runs/imagegen-r1/out/neon_alley/print_k75p_main_only.png",
+    "print_linear_exr": "runs/imagegen-r1/out/neon_alley/print_k75p_linear.exr",
+    "print_main_only_linear_exr": "runs/imagegen-r1/out/neon_alley/print_k75p_main_only_linear.exr",
+    "digital_comparator": "runs/imagegen-r1/out/neon_alley/DIGITAL_COMPARATOR_flat_composite.png",
+    "negative_exposure_plates": {
+      "main": "runs/imagegen-r1/out/neon_alley/negative_exposure_main.exr",
+      "neon_magenta": "runs/imagegen-r1/out/neon_alley/negative_exposure_neon_magenta.exr",
+      "neon_cyan": "runs/imagegen-r1/out/neon_alley/negative_exposure_neon_cyan.exr",
+      "neon_green": "runs/imagegen-r1/out/neon_alley/negative_exposure_neon_green.exr",
+      "lanterns": "runs/imagegen-r1/out/neon_alley/negative_exposure_lanterns.exr",
+      "sum": "runs/imagegen-r1/out/neon_alley/negative_exposure_sum.exr"
+    },
+    "viewer": "runs/imagegen-r1/out/neon_alley/compare.html"
+  },
+  "digital_comparator": {
+    "label": "DIGITAL COMPARATOR (flat composite, not a photograph)",
+    "glow_sigma_fraction_of_width": 0.012,
+    "glow_gain": 0.6,
+    "downsample": "area average in linear light"
+  },
+  "display": {
+    "display_gamut": "clip",
+    "clipped_fraction_before_mapping": {
+      "low_below_0": {
+        "R": 0.21446070741298529,
+        "G": 0.0,
+        "B": 0.00035297439759036144
+      },
+      "high_above_1": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      }
+    },
+    "clipped_fraction_after_mapping": {
+      "low_below_0": {
+        "R": 0.21446070741298529,
+        "G": 0.0,
+        "B": 0.00035297439759036144
+      },
+      "high_above_1": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      }
+    },
+    "max_low_clip_fraction_threshold": 0.01,
+    "low_clip_within_bound": false
+  },
+  "checks": {
+    "t_light_brighter_than_background": true,
+    "ink_line_survives": true,
+    "finite_and_nonnegative": true,
+    "clip_fraction_within_bound": true,
+    "display_gamut_low_clip_within_bound": false
+  },
+  "check_values": {
+    "matte_background_median_luminance": 0.016216669740587296,
+    "matte_background_pixels": 500385,
+    "t_light_to_background_luminance_ratio": {
+      "neon_magenta": 48.74104545117771,
+      "neon_cyan": 48.87123172175571,
+      "neon_green": 50.15525490536816,
+      "lanterns": 50.19041153271607
+    },
+    "t_light_min_ratio_threshold": 2.0,
+    "ink_pixels": 6079,
+    "ink_ring_pixels": 18307,
+    "ink_mean_luminance": 0.0885767552005836,
+    "paint_ring_mean_luminance": 0.3625970296737159,
+    "ink_edge_michelson_contrast": 0.6073497256705117,
+    "ink_min_contrast_threshold": 0.15,
+    "clip_fraction_above_white": 0.0,
+    "clip_fraction_threshold": 0.05,
+    "print_luminance_percentiles_1_50_99": [
+      0.000974156811103357,
+      0.0265636238258904,
+      0.8138594265186694
+    ]
+  },
+  "git": {
+    "commit": "51bc84b2bec405c56ac30360a6752143dfb80a7c",
+    "branch": "claude/rostrum-sprint",
+    "dirty": false,
+    "dirty_files": [],
+    "worktree": "/home/s/code/cel-camera-sim"
+  },
+  "environment": {
+    "host": "sayu",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.44",
+    "python": "3.13.13",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "numpy": "2.5.2",
+    "variant": "cuda_ad_spectral",
+    "llvm_backend": "19.1.7",
+    "thread_count": 16,
+    "uv_lock_sha256": "6de377786328c78c"
+  }
+}

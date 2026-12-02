@@ -1,0 +1,74 @@
+# Imagegen test pack "forest_multiplane" (gpt-image via Codex, 2026-11-03). Artwork is generated, palettes are
+# k-means of the generated cels: declared, not measured. Camera note: multiplane truck-in intended; the sim stacks all levels under one platen, so the leaves are NOT defocused here (gap)
+[shot]
+name = "forest_multiplane"
+description = "Imagegen test pack forest_multiplane; reference shot is generated, not ground truth."
+asset_root = "."
+seed = 7
+[film]
+format = "academy_35"
+grain = true
+halation = true
+[stock]
+id = "kodak_vision3_500t"
+stand_in_for = "period EI 100T tungsten negative"
+[lens]
+f_number = 5.6
+focus_layer = "girl"
+focus_offset_mm = 0.0
+
+[stand]
+field_width_mm = 304.8
+exposure_bias_stops = 0.0
+[stand.lamps]
+temperature_k = 3200.0
+angle_deg = 35.0
+height_m = 1.2
+[stand.platen]
+ior = 1.52
+thickness_mm = 6.0
+gap_mm = 0.2
+
+[[layers]]
+kind = "background"
+name = "background"
+image = "background.png"
+
+[[layers]]
+kind = "cel"
+name = "girl"
+ink = "girl_ink.png"
+paint_id = "girl_paint.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#7b859f"
+"2" = "#efb989"
+"3" = "#10100f"
+"4" = "#dcd5d7"
+"5" = "#ce3537"
+"6" = "#695743"
+"7" = "#e1b766"
+"8" = "#e4d4b6"
+
+[[layers]]
+kind = "cel"
+name = "foreground_leaves"
+ink = "foreground_leaves_ink.png"
+paint_id = "foreground_leaves_paint.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#0a1f0f"
+"2" = "#345b37"
+"3" = "#010301"
+"4" = "#53452c"
+"5" = "#203920"
+"6" = "#07150a"
+"7" = "#30542f"
+"8" = "#31572f"
+
+[[t_passes]]
+name = "sun_glints"
+mask = "t_sun_glints.png"
+gel = { srgb = "#FFFFFF" }
+exposure_ratio = 16.0
+defocus_frame = 0.0

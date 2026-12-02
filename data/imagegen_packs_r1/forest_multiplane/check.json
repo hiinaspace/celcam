@@ -1,0 +1,31 @@
+{
+ "scene": "forest_multiplane",
+ "size": [
+  1536,
+  1024
+ ],
+ "layers": {
+  "cel_girl.png": {
+   "has_alpha": true,
+   "coverage": 0.0481,
+   "soft_alpha_frac": 0.0036,
+   "dE_vs_finished_inside": 4.88
+  },
+  "cel_foreground_leaves.png": {
+   "has_alpha": true,
+   "coverage": 0.2676,
+   "soft_alpha_frac": 0.0249,
+   "dE_vs_finished_inside": 6.03
+  }
+ },
+ "mean_dE": 6.88,
+ "frac_dE_gt_20": 0.034,
+ "ssim_quarter_res": 0.886,
+ "tlight": {
+  "open_frac": 0.00012,
+  "grey_frac": 0.0001,
+  "finished_luma_at_open": 0.492,
+  "finished_luma_overall": 0.358
+ },
+ "verdict": "PASS"
+}

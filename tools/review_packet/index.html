@@ -1,0 +1,1135 @@
+<title>Rostrum Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#dfe3e2; --panel:#eceeed; --panel2:#f5f6f5; --ink:#1b2221; --muted:#56605e; --line:#bcc5c3;
+  --accent:#1e5f7a; --accent-ink:#ffffff; --ok:#1d6b3a; --bad:#a3262a; --warn:#7d5300;
+  --stage:#2a2a2a; --stage-ink:#ececec; --chip-bg:rgba(18,18,18,.82); --chip-ink:#f2f2f2;
+  --rl-red:#e5352b; --rl-blue:#2f6fe0; --rl-yellow:#f2c230; --focus:#0a6cff;
+  --banner-bg:#f1d98a; --banner-ink:#3a2c00; --shadow:rgba(0,0,0,.18);
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141716; --panel:#1c201f; --panel2:#232827; --ink:#dde3e1; --muted:#98a3a0; --line:#343b39;
+  --accent:#6bb4d0; --accent-ink:#0c1417; --ok:#5cc17f; --bad:#f0757a; --warn:#e0b050;
+  --stage:#1a1a1a; --stage-ink:#e6e6e6; --chip-bg:rgba(0,0,0,.78); --chip-ink:#f2f2f2;
+  --focus:#7fb2ff; --banner-bg:#4a3d10; --banner-ink:#f5e3a0; --shadow:rgba(0,0,0,.5);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141716; --panel:#1c201f; --panel2:#232827; --ink:#dde3e1; --muted:#98a3a0; --line:#343b39;
+  --accent:#6bb4d0; --accent-ink:#0c1417; --ok:#5cc17f; --bad:#f0757a; --warn:#e0b050;
+  --stage:#1a1a1a; --stage-ink:#e6e6e6; --chip-bg:rgba(0,0,0,.78); --chip-ink:#f2f2f2;
+  --focus:#7fb2ff; --banner-bg:#4a3d10; --banner-ink:#f5e3a0; --shadow:rgba(0,0,0,.5);
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font);
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));overflow-x:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:12px}
+.muted{color:var(--muted)}
+h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.01em}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;margin:0 0 10px;color:var(--muted);font-weight:600}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 10px}
+header.top .sp{flex:1}
+#status{font-size:12px;color:var(--muted)}
+.banner{background:var(--banner-bg);color:var(--banner-ink);padding:8px 12px;border-radius:4px;margin-bottom:12px;font-weight:500}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 11px;min-height:34px}
+.btn:hover{border-color:var(--muted)}
+.btn[aria-pressed="true"],.btn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.quiet{background:none;border-color:transparent;color:var(--muted);padding:2px 6px;min-height:0;font-size:12px;text-decoration:underline}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1100px){
+  .layout{grid-template-columns:200px minmax(0,1fr) minmax(340px,400px);gap:0 16px}
+  .layout>aside{grid-column:1;grid-row:1 / span 24}
+  .layout>main{display:contents}
+  .layout>main>section{grid-column:2;min-width:0}
+  .layout>main>#qpanel{grid-column:3;grid-row:1 / span 24;align-self:start;position:sticky;top:env(safe-area-inset-top,0px);
+    max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;margin-bottom:0}
+  .qpanel>summary{pointer-events:none}
+  .qpanel>summary::after{content:none!important}
+}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:14px;min-width:0}
+#itemlist{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+#itemlist button{width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+#itemlist button[aria-current="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+#itemlist .t{display:block;font-weight:500}
+#itemlist .c{display:block;font-size:12px;color:var(--muted)}
+.pickers{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:10px}
+.pickers label{display:flex;align-items:center;gap:6px;font-weight:500;flex:1 1 150px;min-width:0}
+.pickers select{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:5px 6px;min-height:34px;min-width:0;flex:1;width:100%}
+.seg{display:inline-flex}
+.seg .btn{border-radius:0;margin-left:-1px}
+.seg .btn:first-child{border-radius:4px 0 0 4px;margin-left:0}
+.seg .btn:last-child{border-radius:0 4px 4px 0}
+#stagewrap{position:relative;background:var(--stage);border-radius:4px;overflow:hidden;width:100%;max-height:74vh;min-height:240px}
+#stage,#overlay{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage{touch-action:none;cursor:grab}
+#stage.dragging{cursor:grabbing}
+#overlay{pointer-events:none}
+#overlay.active{pointer-events:auto;cursor:crosshair;touch-action:none}
+#stagewrap.redline{outline:2px solid var(--rl-red);outline-offset:-2px}
+.chip{position:absolute;left:8px;top:8px;background:var(--chip-bg);color:var(--chip-ink);padding:4px 8px;border-radius:3px;font-size:12px;max-width:calc(100% - 16px);pointer-events:none;display:flex;gap:8px;align-items:baseline}
+.chip .side{font-weight:600;font-size:15px;font-family:var(--mono)}
+.chip.isb .side{color:var(--rl-yellow)}
+.chip2{position:absolute;left:8px;bottom:8px;background:var(--chip-bg);color:var(--chip-ink);padding:4px 8px;border-radius:3px;font-size:12px;display:flex;gap:8px;align-items:center;max-width:calc(100% - 16px)}
+.chip2[hidden]{display:none}
+.chip2 button{background:none;border:1px solid var(--chip-ink);color:var(--chip-ink);border-radius:3px;padding:1px 6px;font-size:12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:10px}
+#swap{min-width:150px;min-height:44px;font-weight:600;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#swap.held{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hint{font-size:12px;color:var(--muted)}
+.info{margin-top:8px;font-size:12px;color:var(--muted)}
+.info b{color:var(--ink);font-weight:500}
+#draft{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+#draft[hidden]{display:none}
+.swatch{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);padding:0;min-height:0}
+.swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.swatch.red{background:var(--rl-red)}.swatch.blue{background:var(--rl-blue)}.swatch.yellow{background:var(--rl-yellow)}
+textarea,input[type=text]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+textarea{min-height:56px;resize:vertical}
+.err{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.mt{margin-top:8px}
+#crops{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;align-items:flex-start}
+.tile{flex:0 0 auto;max-width:100%}
+.tile .box{position:relative;background:var(--stage);border-radius:3px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;-webkit-touch-callout:none}
+.tile img{display:block;image-rendering:pixelated;max-width:none}
+.tile img.second{position:absolute;left:0;top:0;visibility:hidden}
+.tile.isb img.second{visibility:visible}
+.tile .cap{font-size:12px;margin-top:4px;color:var(--muted)}
+.tile .cap b{font-family:var(--mono);color:var(--ink)}
+.qcard{border-top:1px solid var(--line);padding:10px 0}
+.qcard:first-of-type{border-top:0;padding-top:0}
+.qcard.cur{box-shadow:-3px 0 0 var(--accent);padding-left:8px}
+.qhead{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin-top:6px}
+.qpanel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:30px}
+.qpanel>summary::-webkit-details-marker{display:none}
+.qpanel>summary h2{margin:0}
+.qpanel>summary::after{content:"\25BE";color:var(--muted);margin-left:auto}
+.qpanel:not([open])>summary::after{content:"\25B8"}
+.qpanel[open]>summary{margin-bottom:10px}
+.qbody{min-width:0}
+.iv{margin-top:8px;min-width:0}
+.iv .ivbox{position:relative;background:var(--stage);border-radius:3px;overflow:auto;max-width:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.iv .ivbox canvas{display:block}
+.iv .ivchip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:absolute;left:6px;top:6px;background:var(--chip-bg);color:var(--chip-ink);padding:2px 6px;border-radius:3px;font-size:11px;pointer-events:none;max-width:calc(100% - 12px)}
+.iv .ivchip b{font-family:var(--mono);font-size:13px;margin-right:6px}
+.iv .ivchip.isb b{color:var(--rl-yellow)}
+.iv .ivchip.isd b{color:#ff6a6a}
+.iv .ivtools{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:12px}
+.iv .ivtools .btn{min-height:30px;padding:3px 9px;font-size:12px}
+.iv .ivstat,.dstat{font-family:var(--mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.dctl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12px}
+.dctl label{display:flex;align-items:center;gap:6px}
+.dctl input[type=range]{width:110px;min-width:0}
+.dctl input[type=checkbox]{width:16px;height:16px}
+.dstat{margin-top:6px}
+
+.qtext{font-weight:500;margin-bottom:6px}
+.model{margin-top:8px;padding:8px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;font-size:13px}
+.model div+div{margin-top:4px}
+.ans{font-family:var(--mono);font-weight:600}
+.clist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.cm{display:flex;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:8px}
+.cm.active{border-color:var(--accent)}
+.cm.resolved{opacity:.6}
+.cm .thumb{flex:0 0 96px;width:96px;height:72px;background:var(--stage);border-radius:3px;object-fit:cover;display:block}
+.cm .thumb.empty{display:flex;align-items:center;justify-content:center;color:var(--stage-ink);font-size:11px}
+.cm .body{flex:1;min-width:0}
+.cm .go{display:block;width:100%;text-align:left;background:none;border:0;padding:0;min-height:0}
+.cm .go:hover .txt{text-decoration:underline}
+.cm .txt{overflow-wrap:anywhere}
+.cm .meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.cm .acts{margin-top:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:11px;font-family:var(--mono);border:1px solid var(--line);border-radius:3px;padding:0 5px;color:var(--muted)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}
+.tag.bad{color:var(--bad);border-color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);width:44%}
+td{font-family:var(--mono);font-size:12px}
+.sheetwrap{overflow:auto;max-height:70vh;background:var(--stage);border-radius:4px;margin-bottom:10px}
+.sheetwrap img{display:block;max-width:100%;height:auto;image-rendering:auto}
+.sheetwrap.native img{max-width:none}
+.calgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media (max-width:860px){.calgrid{grid-template-columns:minmax(0,1fr)}}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <h1>Rostrum Review</h1>
+  <span id="status" role="status">connecting…</span>
+  <span class="sp"></span>
+  <button class="btn" id="theme" type="button" aria-label="Theme">Theme: auto</button>
+</header>
+<div id="banner" class="banner" hidden>PLACEHOLDER DATA: smoke renders at 384x280, not the real stills. Calibration numbers are invented. Do not judge the film look from this.</div>
+
+<div class="layout">
+  <aside>
+    <div class="panel">
+      <h2>Stills</h2>
+      <ul id="itemlist"></ul>
+    </div>
+  </aside>
+  <main style="min-width:0">
+    <section class="panel" aria-label="Viewer">
+      <div class="pickers">
+        <label>A <select id="selA"></select></label>
+        <label>B <select id="selB"></select></label>
+        <span class="seg" role="group" aria-label="Zoom">
+          <button class="btn" type="button" data-zoom="fit" aria-pressed="true">Fit</button>
+          <button class="btn" type="button" data-zoom="1:1" aria-pressed="false">1:1</button>
+          <button class="btn" type="button" data-zoom="2:1" aria-pressed="false">2:1</button>
+        </span>
+        <button class="btn" type="button" id="redlineBtn" aria-pressed="false">Redline (C)</button>
+      </div>
+      <div id="stagewrap">
+        <canvas id="stage" aria-label="Image stage"></canvas>
+        <canvas id="overlay" aria-label="Redline drawing layer"></canvas>
+        <div class="chip" id="chip"><span class="side" id="chipSide">A</span><span id="chipLabel"></span></div>
+        <div class="chip2" id="shownChip" hidden><span id="shownText"></span><button type="button" id="shownHide">Hide</button></div>
+      </div>
+      <div class="controls">
+        <button class="btn" type="button" id="swap" aria-label="Hold to swap to B">Hold to swap</button>
+        <span class="hint">Hold <b>Space</b> or the button to see B in place; release for A. <b>D</b> toggles the diff (holding still shows B). Drag to pan; 0 / 1 / 2 set zoom. Zoom and pan are shared.</span>
+      </div>
+      <div class="row mt">
+        <button class="btn" type="button" id="diffBtn" aria-pressed="false">Diff (D)</button>
+        <span id="mainDctl"></span>
+      </div>
+      <div class="dstat" id="mainDstat" role="status" aria-live="polite"></div>
+      <div class="info" id="info"></div>
+      <div id="draft" hidden>
+        <div class="row">
+          <span class="row" role="group" aria-label="Pen colour">
+            <button class="btn swatch red" type="button" data-col="#e5352b" aria-pressed="true" aria-label="Red"></button>
+            <button class="btn swatch blue" type="button" data-col="#2f6fe0" aria-pressed="false" aria-label="Blue"></button>
+            <button class="btn swatch yellow" type="button" data-col="#f2c230" aria-pressed="false" aria-label="Yellow"></button>
+          </span>
+          <button class="btn" type="button" id="undo">Undo stroke</button>
+          <button class="btn" type="button" id="clearStrokes">Clear</button>
+          <span class="hint" id="draftHint">Draw on the image, then write a sentence.</span>
+        </div>
+        <textarea id="cmText" aria-label="Comment text" placeholder="What is wrong or right here?"></textarea>
+        <div class="row mt">
+          <button class="btn primary" type="button" id="cmSave">Save comment</button>
+          <button class="btn" type="button" id="cmCancel">Cancel</button>
+          <span id="cmMsg" class="hint" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <details class="panel qpanel" id="qpanel" open aria-label="Questions">
+      <summary><h2>Questions</h2></summary>
+      <div class="qbody" id="questions"></div>
+    </details>
+
+    <section class="panel" aria-label="Owner crops">
+      <h2>Owner crops, 1:1 <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:400">· press and hold a crop (or Space) to see B</span></h2>
+      <div id="crops"></div>
+    </section>
+
+    <section class="panel" aria-label="Agent flags" id="agentPanel" hidden>
+      <h2>Agent flags</h2>
+      <ul class="clist" id="agentList"></ul>
+    </section>
+
+    <section class="panel" aria-label="Comments">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h2 style="margin:0">Comments</h2>
+        <span class="seg" role="group" aria-label="Filter">
+          <button class="btn" type="button" id="fOpen" aria-pressed="true">Open</button>
+          <button class="btn" type="button" id="fAll" aria-pressed="false">All</button>
+        </span>
+      </div>
+      <ul class="clist" id="cmList"></ul>
+      <p class="hint" id="cmEmpty" hidden>No comments yet. Press C to start a redline.</p>
+    </section>
+
+    <section class="panel" aria-label="Calibration">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h2 style="margin:0">Calibration</h2>
+        <span class="seg" id="calTabs" role="group" aria-label="Format"></span>
+      </div>
+      <div id="cal"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+"use strict";
+// ---------- helpers ----------
+const $ = (id) => document.getElementById(id);
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const k in props) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const r5 = (x) => Math.round(x * 1e5) / 1e5;
+const dpr = () => Math.max(1, window.devicePixelRatio || 1);
+const uid8 = () => Math.random().toString(36).slice(2, 10);
+const isTyping = (t) => t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+
+// ---------- app state ----------
+const S = {
+  m: null, item: null, a: null, b: null, zoom: "fit", pan: { x: .5, y: .5 },
+  holdKey: false, holdBtn: false, sticky: false, holdTile: null, diff: false,
+  imgs: new Map(), imgP: new Map(),
+  db: null, user: null, uid: null, canWrite: null, names: {},
+  comments: [], local: [], agent: [], answers: {}, modelAns: {}, modelAsked: new Set(),
+  snaps: new Map(), snapAsked: new Set(), snapQueue: [], snapBusy: false,
+  filter: "open", shown: null,
+  rl: { active: false, color: "#e5352b", strokes: [], cur: null },
+  calFmt: null, calNative: false,
+};
+const showB = () => S.sticky || S.holdKey || S.holdBtn;
+const dbWritable = () => !!(S.db && S.uid && S.canWrite !== false);
+const variantOf = (key) => S.item && S.item.variants.find((v) => v.key === key);
+const fmtPitch = (v) => (v && v.pitch_um != null ? `${(+v.pitch_um).toFixed(2)} µm/px` : "pitch n/a");
+
+function loadImg(src) {
+  if (S.imgP.has(src)) return S.imgP.get(src);
+  const p = new Promise((res) => {
+    const im = new Image();
+    im.onload = () => { S.imgs.set(src, im); res(im); };
+    im.onerror = () => res(null);
+    im.src = src;
+  });
+  S.imgP.set(src, p);
+  return p;
+}
+const imgNow = (src) => S.imgs.get(src) || null;
+
+
+// ---------- perceptual diff (odiff / pixelmatch semantics) ----------
+// The colour-delta and antialiasing-detection logic below follows pixelmatch
+// (https://github.com/mapbox/pixelmatch, ISC licence, (c) 2019 Mapbox): YIQ
+// delta with the same coefficients, max delta = 35215 * t^2, and the Vysniauskas
+// 2009 AA heuristic. Written out here independently; odiff uses the same scheme.
+// packet_tools/odiff_like.py implements the identical algorithm for agents.
+const DIFF = { t: 0.1, aa: true }; // aa: true = ignore antialiased pixels (pixelmatch includeAA=false)
+const MAXD = 35215;
+function pmDelta(i1, i2, k, m, yOnly) {
+  let r1 = i1[k], g1 = i1[k + 1], b1 = i1[k + 2], a1 = i1[k + 3];
+  let r2 = i2[m], g2 = i2[m + 1], b2 = i2[m + 2], a2 = i2[m + 3];
+  if (a1 === a2 && r1 === r2 && g1 === g2 && b1 === b2) return 0;
+  if (a1 < 255) { a1 /= 255; r1 = 255 + (r1 - 255) * a1; g1 = 255 + (g1 - 255) * a1; b1 = 255 + (b1 - 255) * a1; }
+  if (a2 < 255) { a2 /= 255; r2 = 255 + (r2 - 255) * a2; g2 = 255 + (g2 - 255) * a2; b2 = 255 + (b2 - 255) * a2; }
+  const y1 = r1 * 0.29889531 + g1 * 0.58662247 + b1 * 0.11448223;
+  const y2 = r2 * 0.29889531 + g2 * 0.58662247 + b2 * 0.11448223;
+  const y = y1 - y2;
+  if (yOnly) return y;
+  const i = (r1 * 0.59597799 - g1 * 0.2741761 - b1 * 0.32180189) - (r2 * 0.59597799 - g2 * 0.2741761 - b2 * 0.32180189);
+  const q = (r1 * 0.21147017 - g1 * 0.52261711 + b1 * 0.31114694) - (r2 * 0.21147017 - g2 * 0.52261711 + b2 * 0.31114694);
+  const d = 0.5053 * y * y + 0.299 * i * i + 0.1957 * q * q;
+  return y1 > y2 ? -d : d;
+}
+function hasManySiblings(img, x1, y1, w, h) {
+  const x0 = Math.max(x1 - 1, 0), yy0 = Math.max(y1 - 1, 0), x2 = Math.min(x1 + 1, w - 1), yy2 = Math.min(y1 + 1, h - 1);
+  const p = (y1 * w + x1) * 4;
+  let z = (x1 === x0 || x1 === x2 || yy0 === y1 || yy2 === y1) ? 1 : 0;
+  for (let x = x0; x <= x2; x++) for (let y = yy0; y <= yy2; y++) {
+    if (x === x1 && y === y1) continue;
+    const q = (y * w + x) * 4;
+    if (img[p] === img[q] && img[p + 1] === img[q + 1] && img[p + 2] === img[q + 2] && img[p + 3] === img[q + 3]) z++;
+    if (z > 2) return true;
+  }
+  return false;
+}
+function isAntialiased(img, x1, y1, w, h, img2) {
+  const x0 = Math.max(x1 - 1, 0), yy0 = Math.max(y1 - 1, 0), x2 = Math.min(x1 + 1, w - 1), yy2 = Math.min(y1 + 1, h - 1);
+  const p = (y1 * w + x1) * 4;
+  let z = (x1 === x0 || x1 === x2 || yy0 === y1 || yy2 === y1) ? 1 : 0;
+  let mn = 0, mx = 0, minX = 0, minY = 0, maxX = 0, maxY = 0;
+  for (let x = x0; x <= x2; x++) for (let y = yy0; y <= yy2; y++) {
+    if (x === x1 && y === y1) continue;
+    const d = pmDelta(img, img, p, (y * w + x) * 4, true);
+    if (d === 0) { if (++z > 2) return false; }
+    else if (d < mn) { mn = d; minX = x; minY = y; }
+    else if (d > mx) { mx = d; maxX = x; maxY = y; }
+  }
+  if (mn === 0 || mx === 0) return false;
+  return (hasManySiblings(img, minX, minY, w, h) && hasManySiblings(img2, minX, minY, w, h)) ||
+         (hasManySiblings(img, maxX, maxY, w, h) && hasManySiblings(img2, maxX, maxY, w, h));
+}
+function diffPixels(da, db, w, h, t, ignoreAA) {
+  const out = new Uint8ClampedArray(w * h * 4), maxDelta = MAXD * t * t;
+  let count = 0, aaN = 0, mxd = 0;
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+    const k = i * 4, delta = pmDelta(da, db, k, k, false), ad = Math.abs(delta);
+    if (ad > mxd) mxd = ad;
+    if (ad > maxDelta) {
+      if (ignoreAA && (isAntialiased(da, x, y, w, h, db) || isAntialiased(db, x, y, w, h, da))) {
+        aaN++; out[k] = 255; out[k + 1] = 255; out[k + 2] = 0; out[k + 3] = 255;
+      } else {
+        count++; out[k] = 255; out[k + 1] = 0; out[k + 2] = 0; out[k + 3] = 255;
+      }
+    } else {
+      // faded greyscale of A: 255 + (luma - 255) * 0.1, alpha-blended on white
+      const a = da[k + 3] / 255;
+      const r = 255 + (da[k] - 255) * a, g = 255 + (da[k + 1] - 255) * a, b = 255 + (da[k + 2] - 255) * a;
+      const v = 255 + (r * 0.29889531 + g * 0.58662247 + b * 0.11448223 - 255) * 0.1;
+      out[k] = out[k + 1] = out[k + 2] = v; out[k + 3] = 255;
+    }
+  }
+  return { out, count, aaN, maxd: Math.sqrt(mxd / MAXD) };
+}
+const PIXC = new Map();
+function pixelsOf(src, im) {
+  if (PIXC.has(src)) return PIXC.get(src);
+  const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height).data;
+  PIXC.set(src, d);
+  while (PIXC.size > 4) PIXC.delete(PIXC.keys().next().value);
+  return d;
+}
+function runDiff(sa, sb, a, b, t, aa) {
+  const base = { t, aa };
+  if (!a || !b) return { ...base, err: "An image failed to load, so there is nothing to diff." };
+  if (a.naturalWidth !== b.naturalWidth || a.naturalHeight !== b.naturalHeight)
+    return { ...base, err: `Diff needs same-size images: A is ${a.naturalWidth}×${a.naturalHeight}, B is ${b.naturalWidth}×${b.naturalHeight}.` };
+  const w = a.naturalWidth, hh = a.naturalHeight;
+  const r = diffPixels(pixelsOf(sa, a), pixelsOf(sb, b), w, hh, t, aa);
+  const c = document.createElement("canvas"); c.width = w; c.height = hh;
+  c.getContext("2d").putImageData(new ImageData(r.out, w, hh), 0, 0);
+  return { ...base, canvas: c, w, h: hh, count: r.count, aaN: r.aaN, pct: 100 * r.count / (w * hh), maxd: r.maxd };
+}
+const DCACHE = new Map(), DLAST = new Map(), DPEND = new Set();
+// Returns the diff result for (srcA, srcB) at the current settings, or the last
+// result for the pair (marked stale) while a new one computes, or null.
+function diffNow(sa, sb) {
+  const key = `${sa}|${sb}|${DIFF.t}|${DIFF.aa}`, pk = sa + "|" + sb;
+  if (DCACHE.has(key)) return DCACHE.get(key);
+  if (!DPEND.has(key)) {
+    DPEND.add(key);
+    const t = DIFF.t, aa = DIFF.aa;
+    Promise.all([loadImg(sa), loadImg(sb)]).then(([a, b]) => setTimeout(() => {
+      DPEND.delete(key);
+      let r; try { r = runDiff(sa, sb, a, b, t, aa); } catch (e) { r = { t, aa, err: "Couldn't read pixels: " + (e && e.message) }; }
+      DCACHE.set(key, r); DLAST.set(pk, r);
+      while (DCACHE.size > 6) DCACHE.delete(DCACHE.keys().next().value);
+      while (DLAST.size > 6) DLAST.delete(DLAST.keys().next().value);
+      refreshAll();
+    }, 0));
+  }
+  return DLAST.get(pk) || null;
+}
+function diffStatText(r) {
+  if (!r) return "computing diff…";
+  if (r.err) return r.err;
+  const stale = r.t !== DIFF.t || r.aa !== DIFF.aa;
+  return `${r.count.toLocaleString()} px differ (${r.pct.toFixed(2)}%) · max Δ ${r.maxd.toFixed(3)} · t ${r.t.toFixed(2)}` +
+    (r.aa ? ` · ${r.aaN.toLocaleString()} AA px ignored (yellow)` : " · AA counted") + (stale ? " · updating…" : "");
+}
+const IVS = [], DSYNC = new Set();
+function refreshAll() { requestRender(); IVS.forEach((v) => v.draw()); }
+let dTimer = 0;
+function makeDctl() {
+  const range = h("input", { type: "range", min: "0", max: "0.5", step: "0.01", "aria-label": "Diff threshold" });
+  const val = h("span", { class: "mono" });
+  const cb = h("input", { type: "checkbox", "aria-label": "Ignore antialiased pixels" });
+  const sync = () => { range.value = String(DIFF.t); val.textContent = DIFF.t.toFixed(2); cb.checked = DIFF.aa; };
+  range.addEventListener("input", () => { DIFF.t = +range.value; DSYNC.forEach((f) => f()); clearTimeout(dTimer); dTimer = setTimeout(refreshAll, 90); });
+  cb.addEventListener("change", () => { DIFF.aa = cb.checked; DSYNC.forEach((f) => f()); refreshAll(); });
+  DSYNC.add(sync); sync();
+  const el = h("span", { class: "dctl" }, h("label", null, "Threshold", range, val), h("label", null, cb, "Ignore AA"));
+  el._sync = sync; return el;
+}
+function toggleDiff() {
+  S.diff = !S.diff; $("diffBtn").setAttribute("aria-pressed", String(S.diff)); requestRender();
+}
+
+// ---------- theme ----------
+const themeBtn = $("theme");
+function applyTheme(t) {
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  else document.documentElement.removeAttribute("data-theme");
+  themeBtn.textContent = "Theme: " + (t || "auto");
+  themeBtn.dataset.t = t || "auto";
+}
+(function () {
+  let t = null; try { t = localStorage.getItem("rr-theme"); } catch (e) {}
+  applyTheme(t === "light" || t === "dark" ? t : null);
+})();
+themeBtn.addEventListener("click", () => {
+  const next = { auto: "light", light: "dark", dark: null }[themeBtn.dataset.t];
+  applyTheme(next);
+  try { if (next) localStorage.setItem("rr-theme", next); else localStorage.removeItem("rr-theme"); } catch (e) {}
+});
+
+// ---------- stage ----------
+const stage = $("stage"), sctx = stage.getContext("2d");
+const overlay = $("overlay"), octx = overlay.getContext("2d");
+const wrap = $("stagewrap");
+
+function geom() {
+  const cw = wrap.clientWidth, ch = wrap.clientHeight;
+  const A = imgNow(variantOf(S.a)?.src);
+  if (!A || !cw || !ch) return null;
+  const d = dpr();
+  const fit = Math.min(cw / A.naturalWidth, ch / A.naturalHeight);
+  const scale = S.zoom === "fit" ? fit : (S.zoom === "1:1" ? 1 : 2) / d; // css px per image px
+  const dw = A.naturalWidth * scale, dh = A.naturalHeight * scale;
+  const px = S.zoom === "fit" ? .5 : S.pan.x, py = S.zoom === "fit" ? .5 : S.pan.y;
+  return { cw, ch, d, scale, dw, dh, x0: cw / 2 - px * dw, y0: ch / 2 - py * dh, device: scale * d };
+}
+
+function render() {
+  const cw = wrap.clientWidth, ch = wrap.clientHeight, d = dpr();
+  for (const c of [stage, overlay]) {
+    if (c.width !== Math.round(cw * d) || c.height !== Math.round(ch * d)) { c.width = Math.round(cw * d); c.height = Math.round(ch * d); }
+  }
+  sctx.setTransform(1, 0, 0, 1, 0, 0);
+  sctx.clearRect(0, 0, stage.width, stage.height);
+  const g = geom();
+  const key = showB() ? S.b : S.a;
+  const v = variantOf(key);
+  const showD = S.diff && !showB();
+  let dres = null;
+  if (S.diff) { const va = variantOf(S.a), vb = variantOf(S.b); dres = va && vb ? diffNow(va.src, vb.src) : null; }
+  $("mainDstat").textContent = S.diff ? diffStatText(dres) : "";
+  updateChip(v, showD);
+  if (g && v) {
+    const im = showD ? (dres && dres.canvas) : imgNow(v.src);
+    if (showD && !im) {
+      sctx.setTransform(d, 0, 0, d, 0, 0); sctx.fillStyle = "#aaa"; sctx.font = "13px sans-serif";
+      sctx.fillText(dres && dres.err ? "Diff unavailable (see message below the stage)." : "computing diff…", 12, 60);
+    } else if (im) {
+      sctx.setTransform(d, 0, 0, d, 0, 0);
+      sctx.imageSmoothingEnabled = g.device < 1.99;
+      sctx.imageSmoothingQuality = "high";
+      sctx.drawImage(im, g.x0, g.y0, g.dw, g.dh);
+    }
+  } else if (v) {
+    sctx.fillStyle = "#888"; sctx.font = "13px sans-serif"; sctx.setTransform(d, 0, 0, d, 0, 0);
+    sctx.fillText("loading…", 12, 60);
+  }
+  drawOverlay();
+  document.querySelectorAll("#swap").forEach((b) => b.classList.toggle("held", showB()));
+  updateTiles();
+}
+let raf = 0;
+const requestRender = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
+
+function updateChip(v, showD) {
+  const b = showB();
+  $("chip").classList.toggle("isb", b);
+  $("chipSide").textContent = b ? "B" : (showD ? "Δ" : "A");
+  $("chipLabel").textContent = showD ? "Diff, A vs B (highlight = differing)" : (v ? `${v.label} · ${fmtPitch(v)}` : "");
+  const A = variantOf(S.a), B = variantOf(S.b);
+  const sz = (x) => x ? `${x.w}×${x.h}` : "";
+  $("info").replaceChildren(
+    h("span", null, h("b", null, "A "), A ? `${A.label} (${A.format || ""}, ${sz(A)}, ${fmtPitch(A)})` : ""),
+    document.createElement("br"),
+    h("span", null, h("b", null, "B "), B ? `${B.label} (${B.format || ""}, ${sz(B)}, ${fmtPitch(B)})` : ""),
+    (A && A.notes) || (B && B.notes) ? h("div", null, [A && A.notes ? `A: ${A.notes}` : "", B && B.notes ? `  B: ${B.notes}` : ""].join("")) : null,
+    S.item && S.item.caption ? h("div", null, S.item.caption) : null
+  );
+}
+
+function setZoom(z) {
+  if (z === S.zoom) return;
+  S.zoom = z; S.shown = null; refreshShown();
+  document.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.zoom === z)));
+  requestRender();
+}
+document.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => setZoom(b.dataset.zoom)));
+
+// drag to pan
+let drag = null;
+stage.addEventListener("pointerdown", (e) => {
+  if (S.rl.active) return;
+  const g = geom(); if (!g) return;
+  if (S.zoom === "fit") return;
+  drag = { x: e.clientX, y: e.clientY, px: S.pan.x, py: S.pan.y, g };
+  stage.setPointerCapture(e.pointerId); stage.classList.add("dragging");
+});
+stage.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  S.pan.x = clamp(drag.px - (e.clientX - drag.x) / drag.g.dw, 0, 1);
+  S.pan.y = clamp(drag.py - (e.clientY - drag.y) / drag.g.dh, 0, 1);
+  if (S.shown) { S.shown = null; refreshShown(); }
+  requestRender();
+});
+const endDrag = () => { drag = null; stage.classList.remove("dragging"); };
+stage.addEventListener("pointerup", endDrag);
+stage.addEventListener("pointercancel", endDrag);
+
+// hold to swap
+const swap = $("swap");
+swap.addEventListener("pointerdown", (e) => { e.preventDefault(); swap.setPointerCapture(e.pointerId); S.sticky = false; S.holdBtn = true; requestRender(); });
+const swapUp = () => { if (S.holdBtn) { S.holdBtn = false; requestRender(); } };
+swap.addEventListener("pointerup", swapUp);
+swap.addEventListener("pointercancel", swapUp);
+swap.addEventListener("lostpointercapture", swapUp);
+swap.addEventListener("contextmenu", (e) => e.preventDefault());
+swap.addEventListener("keydown", (e) => { if (e.key === "Enter") { S.sticky = false; S.holdBtn = true; requestRender(); } });
+swap.addEventListener("keyup", (e) => { if (e.key === "Enter") swapUp(); });
+window.addEventListener("blur", () => { S.holdKey = false; S.holdBtn = false; S.holdTile = null; IVS.forEach((v) => v.release()); requestRender(); });
+$("diffBtn").addEventListener("click", toggleDiff);
+$("mainDctl").append(makeDctl());
+
+window.addEventListener("keydown", (e) => {
+  if (isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest && e.target.closest(".ivbox")) return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    if (!S.holdKey) { S.sticky = false; S.holdKey = true; requestRender(); }
+  } else if (e.key === "c" || e.key === "C") { e.preventDefault(); toggleRedline(); }
+  else if (e.key === "d" || e.key === "D") toggleDiff();
+  else if (e.key === "0") setZoom("fit");
+  else if (e.key === "1") setZoom("1:1");
+  else if (e.key === "2") setZoom("2:1");
+  else if (e.key === "Escape" && S.rl.active) cancelRedline();
+});
+window.addEventListener("keyup", (e) => {
+  if (e.code === "Space" && !isTyping(e.target) && !(e.target.closest && e.target.closest(".ivbox"))) { e.preventDefault(); S.holdKey = false; requestRender(); }
+});
+new ResizeObserver(requestRender).observe(wrap);
+
+// ---------- items, pickers ----------
+function renderItemList() {
+  const list = $("itemlist"); list.replaceChildren();
+  S.m.items.forEach((it) => {
+    const open = allComments().filter((c) => c.item === it.id && !c.resolved).length;
+    const btn = h("button", { type: "button", "aria-current": String(S.item && S.item.id === it.id), onclick: () => selectItem(it.id) },
+      h("span", { class: "t", text: it.title }),
+      h("span", { class: "c", text: open ? `${open} open comment${open > 1 ? "s" : ""}` : (it.variants.length + " variants") }));
+    list.append(h("li", null, btn));
+  });
+}
+function fillPicker(sel, val) {
+  sel.replaceChildren(...S.item.variants.map((v) => h("option", { value: v.key, text: v.label })));
+  sel.value = val;
+}
+function selectItem(id, opts) {
+  const it = S.m.items.find((x) => x.id === id) || S.m.items[0];
+  const changed = !S.item || S.item.id !== it.id;
+  S.item = it;
+  if (changed || !(opts && opts.keep)) {
+    const [da, db_] = it.default_ab || [it.variants[0].key, (it.variants[1] || it.variants[0]).key];
+    S.a = (opts && opts.a) || da; S.b = (opts && opts.b) || db_;
+  }
+  if (opts && opts.a) S.a = opts.a;
+  if (opts && opts.b) S.b = opts.b;
+  if (changed) { S.zoom = "fit"; S.pan = { x: .5, y: .5 }; S.sticky = false; S.shown = null; refreshShown(); cancelRedline(); document.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.zoom === "fit"))); }
+  fillPicker($("selA"), S.a); fillPicker($("selB"), S.b);
+  const A = it.variants.find((v) => v.key === S.a);
+  if (A) wrap.style.aspectRatio = `${A.w} / ${A.h}`;
+  it.variants.forEach((v) => loadImg(v.src).then(requestRender));
+  renderItemList(); buildCrops(); renderComments(); renderAgent();
+  const f = A && A.format; if (f && S.m.calibration && S.m.calibration.some((c) => c.format === f)) { S.calFmt = f; renderCal(); }
+  requestRender();
+}
+$("selA").addEventListener("change", (e) => { S.a = e.target.value; S.shown = null; refreshShown(); const A = variantOf(S.a); if (A) wrap.style.aspectRatio = `${A.w} / ${A.h}`; buildCrops(); requestRender(); });
+$("selB").addEventListener("change", (e) => { S.b = e.target.value; S.shown = null; refreshShown(); buildCrops(); requestRender(); });
+
+// ---------- crops ----------
+function buildCrops() {
+  const box = $("crops"); box.replaceChildren();
+  const it = S.item;
+  if (!it.crops || !it.crops.length) { box.append(h("span", { class: "hint", text: "No crops for this still." })); return; }
+  const d = dpr();
+  it.crops.forEach((c) => {
+    const pick = (k) => (c.variants[k] ? [k, c.variants[k]] : (Object.entries(c.variants)[0] || [k, null]));
+    const [ka, sa] = pick(S.a), [kb, sb] = pick(S.b);
+    const imA = h("img", { src: sa, alt: `${c.label} A`, draggable: "false" });
+    const imB = h("img", { class: "second", src: sb, alt: `${c.label} B`, draggable: "false" });
+    [imA, imB].forEach((im) => im.addEventListener("load", () => { im.style.width = im.naturalWidth / d + "px"; im.style.height = im.naturalHeight / d + "px"; }));
+    const cap = h("div", { class: "cap" });
+    const tile = h("div", { class: "tile" }, h("div", { class: "box" }, imA, imB), cap);
+    tile._ka = ka; tile._kb = kb; tile._cap = cap; tile._c = c;
+    const boxEl = tile.firstChild;
+    boxEl.addEventListener("pointerdown", (e) => { e.preventDefault(); boxEl.setPointerCapture(e.pointerId); S.sticky = false; S.holdTile = tile; requestRender(); });
+    const up = () => { if (S.holdTile) { S.holdTile = null; requestRender(); } };
+    boxEl.addEventListener("pointerup", up); boxEl.addEventListener("pointercancel", up);
+    boxEl.addEventListener("contextmenu", (e) => e.preventDefault());
+    box.append(tile);
+  });
+  updateTiles();
+}
+function updateTiles() {
+  document.querySelectorAll("#crops .tile").forEach((t) => {
+    const on = showB() || S.holdTile === t;
+    t.classList.toggle("isb", on);
+    const k = on ? t._kb : t._ka, v = variantOf(k);
+    t._cap.replaceChildren(h("b", { text: on ? "B" : "A" }), ` ${t._c.label} · ${v ? v.label : k} · ${fmtPitch(v)}`);
+  });
+}
+
+// ---------- redline ----------
+const COLS = ["#e5352b", "#2f6fe0", "#f2c230"];
+function viewState() {
+  return { item: S.item.id, a: S.a, b: S.b, side: showB() ? "B" : "A", zoom: S.zoom, pan: { x: r5(S.pan.x), y: r5(S.pan.y) } };
+}
+function toggleRedline() { S.rl.active ? cancelRedline() : startRedline(); }
+function startRedline() {
+  S.rl = { active: true, color: S.rl.color || COLS[0], strokes: [], cur: null };
+  S.shown = null; refreshShown();
+  $("redlineBtn").setAttribute("aria-pressed", "true"); $("draft").hidden = false;
+  overlay.classList.add("active"); wrap.classList.add("redline");
+  $("cmText").value = ""; $("cmMsg").textContent = "";
+  $("draftHint").textContent = dbWritable() ? "Draw on the image, then write a sentence." : "Saving is local only: " + saveBlockReason();
+  requestRender();
+  $("draft").scrollIntoView({ block: "nearest" });
+}
+function cancelRedline() {
+  if (!S.rl.active) return;
+  S.rl.active = false; S.rl.strokes = []; S.rl.cur = null;
+  $("redlineBtn").setAttribute("aria-pressed", "false"); $("draft").hidden = true;
+  overlay.classList.remove("active"); wrap.classList.remove("redline");
+  requestRender();
+}
+$("redlineBtn").addEventListener("click", toggleRedline);
+$("cmCancel").addEventListener("click", cancelRedline);
+$("undo").addEventListener("click", () => { S.rl.strokes.pop(); drawOverlay(); });
+$("clearStrokes").addEventListener("click", () => { S.rl.strokes = []; drawOverlay(); });
+document.querySelectorAll("[data-col]").forEach((b) => b.addEventListener("click", () => {
+  S.rl.color = b.dataset.col;
+  document.querySelectorAll("[data-col]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+}));
+function npt(e) {
+  const r = overlay.getBoundingClientRect();
+  return [r5(clamp((e.clientX - r.left) / r.width, 0, 1)), r5(clamp((e.clientY - r.top) / r.height, 0, 1))];
+}
+overlay.addEventListener("pointerdown", (e) => {
+  if (!S.rl.active) return;
+  overlay.setPointerCapture(e.pointerId);
+  S.rl.cur = { c: S.rl.color, p: [npt(e)] };
+  S.rl.strokes.push(S.rl.cur); drawOverlay();
+});
+overlay.addEventListener("pointermove", (e) => {
+  if (!S.rl.cur) return;
+  const p = npt(e), l = S.rl.cur.p[S.rl.cur.p.length - 1];
+  if (Math.abs(p[0] - l[0]) + Math.abs(p[1] - l[1]) > .0015) { S.rl.cur.p.push(p); drawOverlay(); }
+});
+const endStroke = () => { S.rl.cur = null; };
+overlay.addEventListener("pointerup", endStroke); overlay.addEventListener("pointercancel", endStroke);
+
+function paintStrokes(ctx, strokes, w, h_, lw) {
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = lw;
+  for (const s of strokes) {
+    ctx.strokeStyle = s.c; ctx.fillStyle = s.c;
+    ctx.beginPath();
+    s.p.forEach((p, i) => (i ? ctx.lineTo(p[0] * w, p[1] * h_) : ctx.moveTo(p[0] * w, p[1] * h_)));
+    if (s.p.length === 1) { ctx.arc(s.p[0][0] * w, s.p[0][1] * h_, lw / 2, 0, 7); ctx.fill(); } else ctx.stroke();
+  }
+}
+function drawOverlay() {
+  octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, overlay.width, overlay.height);
+  const strokes = S.rl.active ? S.rl.strokes : (S.shown ? S.shown.strokes || [] : []);
+  if (strokes.length) paintStrokes(octx, strokes, overlay.width, overlay.height, 3 * dpr());
+}
+function refreshShown() {
+  $("shownChip").hidden = !S.shown;
+  if (S.shown) $("shownText").textContent = "Showing: " + (S.shown.text || "").slice(0, 60);
+  drawOverlay(); renderComments(); renderAgent();
+}
+$("shownHide").addEventListener("click", () => { S.shown = null; refreshShown(); });
+
+function takeSnapshot(strokes) {
+  const maxW = 640, w = Math.min(maxW, stage.width), sc = w / stage.width, hh = Math.round(stage.height * sc);
+  const c = document.createElement("canvas"); c.width = w; c.height = hh;
+  const x = c.getContext("2d");
+  x.fillStyle = "#222"; x.fillRect(0, 0, w, hh);
+  x.imageSmoothingEnabled = true; x.drawImage(stage, 0, 0, w, hh);
+  paintStrokes(x, strokes, w, hh, Math.max(2, 3 * sc * dpr()));
+  for (const q of [0.72, 0.6, 0.5, 0.4, 0.3]) {
+    const url = c.toDataURL("image/jpeg", q);
+    if (url.length < 190000) return url; // ~140 KB decoded
+  }
+  return c.toDataURL("image/jpeg", 0.2);
+}
+function saveBlockReason() {
+  if (!S.db) return "no database in this view";
+  if (!S.uid) return "not signed in";
+  if (S.canWrite === false) return "this account can't write";
+  return "";
+}
+$("cmSave").addEventListener("click", async () => {
+  const text = $("cmText").value.trim();
+  const msg = $("cmMsg"); msg.className = "hint";
+  if (!text && !S.rl.strokes.length) { msg.textContent = "Add a stroke or a sentence."; return; }
+  const strokes = S.rl.strokes.map((s) => ({ c: s.c, p: s.p }));
+  const id = "c_" + Date.now().toString(36) + uid8();
+  const now = Date.now();
+  const doc = { id, v: 1, item: S.item.id, text, author: S.uid || null, created: new Date(now).toISOString(), createdMs: now,
+    resolved: false, view: viewState(), strokes, vp: { w: wrap.clientWidth, h: wrap.clientHeight }, hasSnapshot: false };
+  let jpeg = null; try { jpeg = takeSnapshot(strokes); } catch (e) { jpeg = null; }
+  doc.hasSnapshot = !!jpeg;
+  $("cmSave").disabled = true;
+  let note = "";
+  try {
+    if (!dbWritable()) throw { code: "local", message: saveBlockReason() };
+    await S.db.doc("comments/" + id).set(doc);
+    if (jpeg) { try { await S.db.doc("snapshots/" + id).set({ commentId: id, jpeg }); S.snaps.set(id, jpeg); } catch (e) { note = " (snapshot not stored)"; doc.hasSnapshot = false; try { await S.db.doc("comments/" + id).update({ hasSnapshot: false }); } catch (e2) {} } }
+    note = "Saved." + note;
+  } catch (e) {
+    S.local.unshift(doc); if (jpeg) S.snaps.set(id, jpeg);
+    note = `Kept locally only (${e && e.message ? e.message : "save failed"}).`;
+  }
+  $("cmSave").disabled = false;
+  cancelRedline(); renderComments(); renderItemList();
+  setStatus(note);
+});
+
+// ---------- comments ----------
+const allComments = () => {
+  const ids = new Set(S.comments.map((c) => c.id));
+  return [...S.comments, ...S.local.filter((c) => !ids.has(c.id)).map((c) => ({ ...c, _local: true }))];
+};
+async function nameOf(id) {
+  if (!id) return "reviewer";
+  if (id === S.uid) return "you";
+  if (S.names[id]) return S.names[id];
+  S.names[id] = "reviewer";
+  if (S.user) { try { const p = await S.user.profiles([id]); if (p && p[id] && p[id].name) { S.names[id] = p[id].name; renderComments(); renderAgent(); } } catch (e) {} }
+  return S.names[id];
+}
+function restoreView(v, strokes, text) {
+  if (!v) return;
+  const it = S.m.items.find((x) => x.id === v.item) || S.item;
+  S.item = null; // force item-change path so state resets cleanly, then apply
+  selectItem(it.id, { a: v.a, b: v.b });
+  S.zoom = v.zoom || "fit"; S.pan = v.pan ? { x: v.pan.x, y: v.pan.y } : { x: .5, y: .5 };
+  document.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.zoom === S.zoom)));
+  S.sticky = v.side === "B";
+  S.shown = strokes && strokes.length ? { strokes, text } : { strokes: [], text };
+  refreshShown(); requestRender();
+  wrap.scrollIntoView({ block: "nearest" });
+}
+function pumpSnaps() {
+  if (S.snapBusy || !S.db) return;
+  const id = S.snapQueue.shift(); if (!id) return;
+  S.snapBusy = true;
+  S.db.doc("snapshots/" + id).get().then((s) => {
+    const d = s.exists && s.data();
+    if (d && typeof d.jpeg === "string") S.snaps.set(id, d.jpeg); else S.snaps.set(id, "");
+  }).catch(() => S.snaps.set(id, "")).then(() => new Promise((r) => setTimeout(r, 150))).then(() => { S.snapBusy = false; renderComments(); renderAgent(); pumpSnaps(); });
+}
+function thumbFor(c) {
+  if (!c.hasSnapshot) return h("div", { class: "thumb empty", text: "no image" });
+  const u = S.snaps.get(c.id);
+  if (u) return h("img", { class: "thumb", src: u, alt: "Snapshot of the commented view" });
+  if (u === undefined && !S.snapAsked.has(c.id) && S.db) { S.snapAsked.add(c.id); S.snapQueue.push(c.id); setTimeout(pumpSnaps, 0); }
+  return h("div", { class: "thumb empty", text: u === "" ? "no image" : "…" });
+}
+function summarize(v) {
+  if (!v) return "";
+  const it = S.m.items.find((x) => x.id === v.item);
+  return `${it ? it.title : v.item} · A ${v.a} / B ${v.b} · showing ${v.side} · ${v.zoom}`;
+}
+function renderComments() {
+  const list = $("cmList");
+  const items = allComments().filter((c) => S.filter === "all" || !c.resolved)
+    .sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0));
+  list.replaceChildren();
+  $("cmEmpty").hidden = items.length > 0;
+  for (const c of items) {
+    const active = S.shown && S.shown.id === c.id;
+    const who = h("span", { text: "…" });
+    nameOf(c.author).then((n) => { who.textContent = n; });
+    const body = h("div", { class: "body" },
+      h("button", { type: "button", class: "go", "aria-label": "Restore this view", onclick: () => { restoreView(c.view, c.strokes, c.text); S.shown && (S.shown.id = c.id); renderComments(); } },
+        h("div", { class: "txt", text: c.text || "(strokes only)" }),
+        h("div", { class: "meta" }, who, " · ", new Date(c.createdMs || Date.parse(c.created) || 0).toLocaleString(), " · ", summarize(c.view))),
+      h("div", { class: "acts" },
+        c.resolved ? h("span", { class: "tag", text: "resolved" }) : null,
+        c._local ? h("span", { class: "tag bad", text: "local only" }) : null,
+        h("button", { type: "button", class: "btn quiet", text: c.resolved ? "reopen" : "resolve", disabled: c._local || !dbWritable(),
+          onclick: () => setResolved(c, !c.resolved) })));
+    list.append(h("li", { class: "cm" + (active ? " active" : "") + (c.resolved ? " resolved" : "") }, thumbFor(c), body));
+  }
+}
+async function setResolved(c, val) {
+  try { await S.db.doc("comments/" + c.id).update({ resolved: val }); } catch (e) { setStatus("Couldn't update: " + (e && e.message)); }
+}
+$("fOpen").addEventListener("click", () => { S.filter = "open"; $("fOpen").setAttribute("aria-pressed", "true"); $("fAll").setAttribute("aria-pressed", "false"); renderComments(); });
+$("fAll").addEventListener("click", () => { S.filter = "all"; $("fAll").setAttribute("aria-pressed", "true"); $("fOpen").setAttribute("aria-pressed", "false"); renderComments(); });
+
+// ---------- agent review items ----------
+function renderAgent() {
+  $("agentPanel").hidden = !S.agent.length;
+  const list = $("agentList"); list.replaceChildren();
+  for (const r of [...S.agent].sort((a, b) => (a.createdMs || 0) - (b.createdMs || 0))) {
+    const it = S.m.items.find((x) => x.id === (r.view ? r.view.item : r.item));
+    const go = () => { if (r.view) { restoreView(r.view, r.strokes || [], r.text); S.shown && (S.shown.id = r.id); renderAgent(); } else if (it) selectItem(it.id); };
+    const body = h("div", { class: "body" },
+      h("button", { type: "button", class: "go", "aria-label": "Restore this view", onclick: go },
+        h("div", { class: "txt", text: r.text || "" }),
+        h("div", { class: "meta", text: [r.author || "agent", it ? it.title : "", r.view ? summarize(r.view) : ""].filter(Boolean).join(" · ") })),
+      h("div", { class: "acts" },
+        r.approved ? h("span", { class: "tag ok", text: "approved" }) : h("button", { type: "button", class: "btn", text: "Approve", disabled: !dbWritable(), onclick: () => approve(r) })));
+    list.append(h("li", { class: "cm" + (S.shown && S.shown.id === r.id ? " active" : "") }, thumbFor(r), body));
+  }
+}
+async function approve(r) {
+  try { await S.db.doc("review_items/" + r.id).update({ approved: true, approvedBy: S.uid }); } catch (e) { setStatus("Couldn't approve: " + (e && e.message)); }
+}
+
+// ---------- questions ----------
+const qDraft = {};
+const selRegion = (it, region) => region && it && (it.crops || []).find((c) => c.region === region);
+function showCompare(c, card) {
+  selectItem(c.item, { a: c.a, b: c.b });
+  S.sticky = false; S.shown = null; refreshShown();
+  const z = c.zoom || (c.region ? "1:1" : "fit");
+  setZoom(z);
+  if (z !== "fit") {
+    const crop = selRegion(S.item, c.region), bb = crop && crop.bbox, A = variantOf(S.a);
+    S.pan = bb && A ? { x: clamp((bb.x + bb.w / 2) / A.w, 0, 1), y: clamp((bb.y + bb.h / 2) / A.h, 0, 1) } : { x: .5, y: .5 };
+  }
+  document.querySelectorAll(".qcard.cur").forEach((x) => x.classList.remove("cur"));
+  if (card) card.classList.add("cur");
+  requestRender();
+  wrap.scrollIntoView({ block: "nearest" });
+}
+// Compact A / B(hold) / Diff(toggle) view bound to one comparison.
+function makeInline(cmp, onMain) {
+  const it = S.m.items.find((x) => x.id === cmp.item);
+  const va = it && it.variants.find((v) => v.key === cmp.a), vb = it && it.variants.find((v) => v.key === cmp.b);
+  if (!va || !vb) return null;
+  const crop = selRegion(it, cmp.region);
+  const native = !!(crop && crop.variants[cmp.a] && crop.variants[cmp.b]);
+  const sa = native ? crop.variants[cmp.a] : va.src, sb = native ? crop.variants[cmp.b] : vb.src;
+  const cv = document.createElement("canvas"), cx = cv.getContext("2d");
+  const chip = h("div", { class: "ivchip" }, h("b", { text: "A" }), h("span"));
+  const box = h("div", { class: "ivbox", tabindex: "0", role: "group",
+    "aria-label": `Comparison: A ${va.label}, B ${vb.label}. Press and hold, or press Space while focused, to see B.` }, cv, chip);
+  const stat = h("span", { class: "ivstat", role: "status" });
+  const dc = makeDctl(); dc.hidden = true;
+  const dbtn = h("button", { type: "button", class: "btn", "aria-pressed": "false", text: "Diff" });
+  const hint = h("div", { class: "hint", text: `${native ? "Crop " + crop.label + ", 1:1 device pixels" : "Full frame, fit width"} · A ${va.label} · B ${vb.label}` });
+  const v = { held: false, diff: false };
+  v.release = () => { if (v.held) { v.held = false; v.draw(); } };
+  v.draw = () => {
+    const A = imgNow(sa), B = imgNow(sb), d = dpr();
+    const side = v.held ? "B" : (v.diff ? "D" : "A");
+    chip.className = "ivchip" + (side === "B" ? " isb" : side === "D" ? " isd" : "");
+    chip.firstChild.textContent = side === "D" ? "Δ" : side;
+    chip.lastChild.textContent = side === "D" ? "diff" : (side === "B" ? vb.label : va.label);
+    if (!A || !B) { cv.width = 8; cv.height = 8; cv.style.width = "100%"; cv.style.height = "80px"; stat.textContent = "loading…"; return; }
+    const cssW = native ? A.naturalWidth / d : (box.clientWidth || 300);
+    const cssH = cssW * A.naturalHeight / A.naturalWidth;
+    const pw = Math.round(cssW * d), ph = Math.round(cssH * d);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    cv.style.width = cssW + "px"; cv.style.height = cssH + "px";
+    cx.imageSmoothingEnabled = !native; cx.imageSmoothingQuality = "high";
+    cx.clearRect(0, 0, pw, ph);
+    if (v.diff) {
+      const r = diffNow(sa, sb); stat.textContent = diffStatText(r);
+      if (side === "D" && r && r.canvas) cx.drawImage(r.canvas, 0, 0, pw, ph);
+      else if (side === "D") { cx.fillStyle = "#aaa"; cx.font = "13px sans-serif"; cx.fillText(r && r.err ? "Diff unavailable." : "computing diff…", 10, 50); }
+    } else stat.textContent = "";
+    if (side !== "D") cx.drawImage(side === "B" ? B : A, 0, 0, pw, ph);
+  };
+  const press = (e) => { if (e.button > 0) return; e.preventDefault(); box.focus({ preventScroll: true }); try { box.setPointerCapture(e.pointerId); } catch (x) {} v.held = true; v.draw(); };
+  box.addEventListener("pointerdown", press);
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => box.addEventListener(n, v.release));
+  box.addEventListener("contextmenu", (e) => e.preventDefault());
+  box.addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); e.stopPropagation(); if (!v.held) { v.held = true; v.draw(); } } });
+  box.addEventListener("keyup", (e) => { if (e.code === "Space") { e.preventDefault(); e.stopPropagation(); v.release(); } });
+  box.addEventListener("blur", v.release);
+  dbtn.addEventListener("click", () => { v.diff = !v.diff; dbtn.setAttribute("aria-pressed", String(v.diff)); dc.hidden = !v.diff; v.draw(); });
+  v.ro = new ResizeObserver(() => { if (!native) v.draw(); }); v.ro.observe(box);
+  v.sync = dc._sync;
+  IVS.push(v);
+  Promise.all([loadImg(sa), loadImg(sb)]).then(v.draw);
+  v.el = h("div", { class: "iv" }, hint, box, h("div", { class: "ivtools" }, onMain, dbtn, dc), h("div", null, stat));
+  v.draw();
+  return v;
+}
+function buildQuestions() {
+  const box = $("questions"); box.replaceChildren();
+  IVS.forEach((v) => { DSYNC.delete(v.sync); v.ro.disconnect(); }); IVS.length = 0;
+  const qs = S.m.questions || [];
+  if (!qs.length) { box.append(h("span", { class: "hint", text: "No questions." })); return; }
+  qs.forEach((q) => {
+    const d = qDraft[q.id] = { answer: null, note: "", dirty: false };
+    const seg = h("span", { class: "seg", role: "group", "aria-label": "Answer" });
+    const btns = ["yes", "no", "unsure"].map((a) => {
+      const b = h("button", { type: "button", class: "btn", text: a, "aria-pressed": "false", onclick: () => { d.answer = a; d.dirty = true; syncQ(q.id); } });
+      seg.append(b); return b;
+    });
+    const note = h("textarea", { "aria-label": "Note for: " + q.text, placeholder: "Optional note", oninput: (e) => { d.note = e.target.value; d.dirty = true; syncQ(q.id, true); } });
+    const save = h("button", { type: "button", class: "btn primary", text: "Save answer", onclick: () => saveAnswer(q.id) });
+    const state = h("span", { class: "hint", role: "status" });
+    const goItem = !q.compare && q.item && S.m.items.some((i) => i.id === q.item) ? h("button", { type: "button", class: "btn quiet", text: "show still", onclick: () => selectItem(q.item) }) : null;
+    const model = h("div", { class: "model", hidden: true });
+    const card = h("div", { class: "qcard", id: "q-" + q.id }, h("div", { class: "qtext" }, q.text, " ", goItem));
+    if (q.compare) {
+      const c = q.compare, crop = selRegion(S.m.items.find((i) => i.id === c.item), c.region);
+      const mainBtn = h("button", { type: "button", class: "btn", text: "Show in main view", onclick: () => showCompare(c, card) });
+      const iv = makeInline(c, mainBtn);
+      if (iv) {
+        card.append(iv.el);
+        if (c.region && crop && !crop.bbox) card.append(h("div", { class: "hint", text: "Main view: this patch's position in the frame isn't mapped, so it opens centred." }));
+      } else card.append(mainBtn);
+    }
+    card.append(h("div", { class: "qhead" }, seg), h("div", { style: "margin-top:6px" }, note), h("div", { class: "row mt" }, save, state), model);
+    card._parts = { btns, note, save, state, model };
+    box.append(card);
+    syncQ(q.id);
+  });
+}
+function syncQ(qid, keepNote) {
+  const card = $("q-" + qid); if (!card) return;
+  const P = card._parts, d = qDraft[qid], saved = S.answers[qid];
+  if (!d.dirty && saved) { d.answer = saved.answer; d.note = saved.note || ""; }
+  P.btns.forEach((b) => b.setAttribute("aria-pressed", String(d.answer === b.textContent)));
+  if (!keepNote && P.note.value !== d.note && document.activeElement !== P.note) P.note.value = d.note;
+  P.save.disabled = !d.answer || !d.dirty;
+  P.state.textContent = saved && !d.dirty ? "Saved." : (dbWritable() ? "" : "Not signed in / no database: answers are kept in this tab only.");
+  const m = S.modelAns[qid];
+  P.model.hidden = !(saved && m);
+  if (saved && m) {
+    P.model.replaceChildren(...m.map((x) => h("div", null, h("b", { text: `${x.model} said ` }), h("span", { class: "ans", text: x.answer || "?" }), x.note ? ` · ${x.note}` : "")));
+  }
+}
+async function saveAnswer(qid) {
+  const d = qDraft[qid];
+  const doc = { qid, answer: d.answer, note: d.note.trim(), author: S.uid || null, updated: new Date().toISOString() };
+  try {
+    if (!dbWritable()) throw { message: saveBlockReason() };
+    await S.db.doc("answers/" + qid).set(doc);
+    d.dirty = false;
+  } catch (e) {
+    $("q-" + qid)._parts.state.textContent = "Couldn't save: " + (e && e.message);
+    return;
+  }
+  syncQ(qid);
+}
+async function revealModel(qid) {
+  if (S.modelAsked.has(qid) || !S.db) return;
+  S.modelAsked.add(qid);
+  try {
+    const s = await S.db.doc("model_answers/" + qid).get();
+    const d = s.exists && s.data();
+    if (!d) return;
+    let list = Array.isArray(d.models) ? d.models : Object.entries(d).filter(([k, v]) => v && typeof v === "object" && !Array.isArray(v)).map(([k, v]) => ({ model: k, ...v }));
+    S.modelAns[qid] = list.map((x) => ({ model: x.model || x.name || "model", answer: x.answer, note: x.note || x.reason || "" }));
+    syncQ(qid);
+  } catch (e) { S.modelAsked.delete(qid); }
+}
+
+// questions panel: always open in the wide sidebar layout, collapsible when stacked
+(function () {
+  const mq = window.matchMedia("(min-width:1100px)"), qp = $("qpanel");
+  const fix = () => { if (mq.matches) qp.open = true; };
+  mq.addEventListener("change", fix); qp.addEventListener("toggle", fix); fix();
+})();
+
+// ---------- calibration ----------
+function renderCal() {
+  const cals = S.m.calibration || [];
+  const tabs = $("calTabs"); tabs.replaceChildren();
+  const root = $("cal"); root.replaceChildren();
+  if (!cals.length) { root.append(h("span", { class: "hint", text: "No calibration data." })); return; }
+  if (!S.calFmt || !cals.some((c) => c.format === S.calFmt)) S.calFmt = cals[0].format;
+  cals.forEach((c) => tabs.append(h("button", { type: "button", class: "btn", text: c.label || c.format, "aria-pressed": String(c.format === S.calFmt), onclick: () => { S.calFmt = c.format; renderCal(); } })));
+  const c = cals.find((x) => x.format === S.calFmt);
+  const n = (v, d = 2) => (v == null ? "n/a" : (+v).toFixed(d));
+  const delta = c.pitch_declared_um && c.pitch_measured_um != null ? ((c.pitch_measured_um - c.pitch_declared_um) / c.pitch_declared_um * 100) : null;
+  const rows = [
+    ["Pitch declared / measured", `${n(c.pitch_declared_um)} / ${n(c.pitch_measured_um)} µm/px` + (delta != null ? ` (${delta >= 0 ? "+" : ""}${delta.toFixed(1)}%)` : "")],
+    ["MTF @ 10 / 20 / 30 cyc/mm", c.mtf ? ["10", "20", "30"].map((k) => n(c.mtf[k])).join(" / ") : "n/a"],
+    ["Grain ×1000 R / G / B", c.grain_x1000 ? ["R", "G", "B"].map((k) => n(c.grain_x1000[k], 1)).join(" / ") : "n/a"],
+    ["Halo r50 / r90", c.halo ? `${n(c.halo.r50_um, 0)} / ${n(c.halo.r90_um, 0)} µm` : "n/a"],
+  ];
+  const tbl = h("table", null, h("tbody", null, rows.map((r) => h("tr", null, h("th", { text: r[0] }), h("td", { text: r[1] }))),
+    (c.oracles || []).map((o) => h("tr", null, h("th", { text: o.name }), h("td", { class: o.pass ? "pass" : "fail", text: (o.pass ? "PASS" : "FAIL") + (o.detail ? " · " + o.detail : "") })))));
+  const sheet = c.sheet ? h("div", null,
+    h("div", { class: "sheetwrap" + (S.calNative ? " native" : "") }, h("img", { src: c.sheet, alt: "Calibration contact sheet, " + (c.label || c.format) })),
+    h("button", { type: "button", class: "btn", text: S.calNative ? "Fit sheet" : "Sheet at 1:1", onclick: () => { S.calNative = !S.calNative; renderCal(); } })) : null;
+  root.append(h("div", { class: "calgrid" }, sheet, h("div", null, tbl, c.note ? h("p", { class: "hint", text: c.note }) : null)));
+}
+
+// ---------- status ----------
+function setStatus(extra) {
+  const bits = [];
+  bits.push(S.db ? "db on" : "read-only (no db)");
+  bits.push(S.uid ? "signed in" : "anonymous");
+  if (S.canWrite === false) bits.push("view only");
+  $("status").textContent = bits.join(" · ") + (extra ? " · " + extra : "");
+}
+
+// ---------- deep links ----------
+// A bare location.hash token (claude.ai artifacts pass only [A-Za-z0-9._~-]+): #<itemId> opens that still
+// (e.g. #r7_neon_ladder); #<questionId> (e.g. #q9) opens the question's comparison. Unknown tokens are ignored.
+function applyHash() {
+  if (!S.m) return;
+  let tok = ""; try { tok = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) { return; }
+  if (!/^[A-Za-z0-9._~-]+$/.test(tok)) return;
+  const q = (S.m.questions || []).find((x) => x.id === tok);
+  if (q && q.compare && $("q-" + q.id)) { $("qpanel").open = true; showCompare(q.compare, $("q-" + q.id)); $("q-" + q.id).scrollIntoView({ block: "nearest" }); wrap.scrollIntoView({ block: "start" }); return; }
+  const id = q ? q.item : tok;
+  if (!S.m.items.some((i) => i.id === id)) return;
+  selectItem(id);
+  wrap.scrollIntoView({ block: "start" });
+}
+window.addEventListener("hashchange", applyHash);
+
+// ---------- boot ----------
+async function boot() {
+  let m;
+  try { m = await (await fetch("manifest.json")).json(); }
+  catch (e) { document.body.prepend(h("p", { class: "err", text: "Couldn't load manifest.json: " + e.message })); return; }
+  S.m = m;
+  $("banner").hidden = !m.placeholder;
+  buildQuestions(); renderCal();
+  selectItem(m.items[0].id);
+  applyHash();
+  setStatus();
+
+  let db = null, user = null;
+  try { db = await window.claude.use("db"); } catch (e) { db = null; }
+  try { user = await window.claude.use("user"); } catch (e) { user = null; }
+  S.db = db; S.user = user;
+  if (user) {
+    try { S.uid = await user.id(); } catch (e) { S.uid = null; }
+    try { S.canWrite = await user.can("data.write"); } catch (e) { S.canWrite = null; }
+  }
+  setStatus();
+  buildQuestions(); renderComments(); renderAgent();
+  if (!db) return;
+  const onErr = (e) => setStatus("db error: " + (e && e.code));
+  db.collection("comments").onSnapshot((snap) => {
+    S.comments = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const ids = new Set(S.comments.map((c) => c.id));
+    S.local = S.local.filter((c) => !ids.has(c.id));
+    renderComments(); renderItemList();
+  }, onErr);
+  db.collection("review_items").onSnapshot((snap) => {
+    S.agent = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    renderAgent();
+  }, onErr);
+  db.collection("answers").onSnapshot((snap) => {
+    S.answers = {};
+    snap.docs.forEach((d) => { S.answers[d.id] = d.data(); });
+    (S.m.questions || []).forEach((q) => { syncQ(q.id); if (S.answers[q.id]) revealModel(q.id); });
+  }, onErr);
+}
+boot();
+</script>

@@ -1,0 +1,13 @@
+Use your image generation tool. Input: ./pack/finished.png and ./pack/bg.png (1536x1024): a 1990-style
+anime OP frame of a car on a coastal highway at sunset; bg.png is the same without the car and guardrail.
+
+Make ONE file ./pack/bg_calm.png as an EDIT of bg.png, same framing, same road strip at the bottom,
+same sky, same sun position and size, same horizon height. Change ONLY the sea: make it a CALM,
+glassy, distant sea painted as smooth soft horizontal gradients (deep violet-blue near the camera to
+pale lilac-orange near the horizon), with almost no wave texture: at most a few very thin, long,
+faint horizontal streaks. Keep a soft painted reflection of the sun as a narrow pale-orange column
+directly below the sun, but NO glitter, sparkles, dots or star shapes anywhere (the camera adds the
+glints optically later). No roadside grass, no guardrail, no car. Hand-painted poster-colour style,
+visible brushwork in the sky, no text, no watermark, no grain, no bloom.
+Then write ./pack/manifest_bg.json with {"prompt": "<exact prompt>", "notes": "..."}.
+No code post-processing except copying/renaming and converting to PNG.

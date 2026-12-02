@@ -1,0 +1,37 @@
+{
+ "scene": "harbor_fog",
+ "size": [
+  1536,
+  1024
+ ],
+ "layers": {
+  "shadow.png": {
+   "has_alpha": true,
+   "coverage": 0.0054,
+   "soft_alpha_frac": 0.0178,
+   "dE_vs_finished_inside": 11.26
+  },
+  "cel_fisherman.png": {
+   "has_alpha": true,
+   "coverage": 0.1179,
+   "soft_alpha_frac": 0.0038,
+   "dE_vs_finished_inside": 10.18
+  },
+  "cel_cat.png": {
+   "has_alpha": true,
+   "coverage": 0.0152,
+   "soft_alpha_frac": 0.0017,
+   "dE_vs_finished_inside": 6.1
+  }
+ },
+ "mean_dE": 3.97,
+ "frac_dE_gt_20": 0.0089,
+ "ssim_quarter_res": 0.922,
+ "tlight": {
+  "open_frac": 0.00088,
+  "grey_frac": 0.0001,
+  "finished_luma_at_open": 0.859,
+  "finished_luma_overall": 0.484
+ },
+ "verdict": "PASS"
+}

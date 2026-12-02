@@ -1,0 +1,12 @@
+1. PARTIAL — the car reads as driving, but the dense white starbursts make the sea's reflection look like a sparkling particle effect, weakening the calm coastal mood. Review based on all 48 extracted frames and boundary comparisons, not real-time playback.
+
+2. DRIVING: Yes. Rightward guardrail travel against the tracked car supplies the strongest cue; changing wheel drawings and restrained bounce support it. However, posts advance about 70 pixels/frame and repeat their positions every four frames (6 Hz), creating a strong strobing risk. The crisp wheel poses also repeat conspicuously. The road stripe and verge contribute little readable travel, making the rail carry too much of the motion.
+
+3. SEA: The level horizon and still water mass feel calm, but the surface is nearly featureless beneath heavy grain. The reflection is correctly located under the sun, yet its many round white points and long crossed rays resemble decorative glitter/sparklers more than horizontal reflections on water. It does not suggest falling snow as strongly as a glitter effect.
+
+4. SEAM: No exceptional discontinuity found at f47 -> f00. Guardrail progression and wheel cadence continue normally; grain-suppressed image differences are typical of interior transitions. The four-frame rail repetition is more concerning than the boundary. There is also a small global brightness dip at f22 -> f23 that will recur each loop.
+
+5. TOP THREE FIXES:
+- Replace most round glints with short, warm horizontal streaks; reserve large cross flares for a few isolated highlights.
+- Reduce rail strobing with exposure-integrated motion blur and less repetitive post detailing; retain a continuous wrap.
+- Reduce grain strength and frame-wide exposure fluctuation so the quiet sea and car silhouettes remain visually stable.

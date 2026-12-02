@@ -1,0 +1,19 @@
+{
+  "scene": "neon",
+  "cels": [],
+  "tlight": {
+    "A": "#ff4fa8",
+    "B": "#40e8ff",
+    "C": "#ffd040",
+    "windows": "#fff0d8"
+  },
+  "prompts": {
+    "finished": "1990 Japanese TV anime gouache background: narrow back alley at night, eye-level looking down the alley, dark sky strip, three unlit neon signs on the left at near/middle/far depth with A as rounded BAR letters on a vertical board, B as cocktail-glass outline, C as five-segment right arrow; photographed frame with tubes switched on, A pink, B cyan, C yellow, restrained local painted spill, warm-white plain windows high on right, air conditioner, door, bin, no people. Limited cool desaturated palette, broad flat opaque shapes, hard edges, no readable text except BAR, no rain, wet reflections, fog, bloom, glow beyond local spill, lens effects, film grain, clutter, wires, pipes, or extra signage.",
+    "bg": "Edit finished.png with exact framing and geometry preserved. Switch every neon sign and every window fully OFF; keep tube lines in place as pale grey-white glass lines on dark backing boards, windows dark, remove all colored spill and glow, change nothing else. Same hand-painted 1990 Japanese TV anime gouache style, landscape 1536x1024, binary-flat painted shapes, no effects or new details.",
+    "tlight_A": "Edit finished.png into a 1536x1024 pure binary mask. Pure black everywhere except pure white exactly on sign A's BAR tube lines, including every tube stroke; exclude board, supports, wall spill, and all other signs. Thin hard-edged lines, no grey, antialiasing, or glow.",
+    "tlight_B": "Edit finished.png into a 1536x1024 pure binary mask. Pure black everywhere except pure white exactly on sign B's cocktail-glass tube outline, including bowl, stem, and base; exclude board, support, wall spill, and all other signs. Thin hard-edged lines, no grey, antialiasing, or glow.",
+    "tlight_C": "Edit finished.png into a 1536x1024 pure binary mask. Pure black everywhere except pure white exactly on sign C's yellow right-pointing arrow tube segments: five separate short segments and arrowhead segments; exclude board, support, wall spill, and all other signs. Thin hard-edged lines, no grey, antialiasing, or glow.",
+    "tlight_windows": "Edit finished.png into a 1536x1024 pure binary mask. Pure black everywhere except pure white exactly on the small warm-white lit window rectangles high on the right wall; include only pane interiors, exclude frames, wall, air conditioner, door, and signs. Hard-edged pure white rectangles, no grey, antialiasing, or glow."
+  },
+  "notes": "Generated with one built-in image-generation request for finished.png and one separate edit request for each of bg.png, tlight_A.png, tlight_B.png, tlight_C.png, and tlight_windows.png. All outputs are landscape 1536x1024. Masks were generated as binary black/white image edits and visually inspected; no code post-processing was used beyond copying and renaming."
+}

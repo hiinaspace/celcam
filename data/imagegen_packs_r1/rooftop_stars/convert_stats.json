@@ -1,0 +1,16 @@
+{
+ "fence": {
+  "coverage": 0.11198189205877428,
+  "ink_frac_of_cel": 0.1150647044564446,
+  "colours": 8
+ },
+ "boy": {
+  "coverage": 0.14727296720633792,
+  "ink_frac_of_cel": 0.0017882076008538539,
+  "colours": 8
+ },
+ "tlight_open_frac": {
+  "white_points": 0.0015128379050150704,
+  "red_points": 0.00041461390133121234
+ }
+}

@@ -1,0 +1,77 @@
+# Imagegen test pack "neon_alley_v2" (gpt-image via Codex, 2026-11-03). Artwork is generated, palettes are
+# k-means of the generated cels: declared, not measured. Camera note: neon signs flicker/buzz/stutter; sharp + out-of-focus diffused passes per sign
+[shot]
+name = "neon_alley_v2_f00"
+description = "Imagegen test pack neon_alley_v2; reference shot is generated, not ground truth."
+asset_root = "."
+seed = 600
+[film]
+format = "academy_35"
+grain = true
+halation = true
+[stock]
+id = "kodak_vision3_500t"
+stand_in_for = "period EI 100T tungsten negative"
+[lens]
+f_number = 5.6
+focus_layer = "background"
+focus_offset_mm = 0.0
+
+[stand]
+field_width_mm = 304.8
+exposure_bias_stops = 0.5
+[stand.lamps]
+temperature_k = 3200.0
+angle_deg = 35.0
+height_m = 1.2
+[stand.platen]
+ior = 1.52
+thickness_mm = 6.0
+gap_mm = 0.2
+
+[[layers]]
+kind = "background"
+name = "background"
+image = "background.png"
+
+
+[[t_passes]]
+name = "A"
+mask = "t_A.png"
+gel = { srgb = "#ff4fa8" }
+exposure_ratio = 40.975
+defocus_frame = 0.0006
+
+[[t_passes]]
+name = "A_soft"
+mask = "t_A.png"
+gel = { srgb = "#ff4fa8" }
+exposure_ratio = 49.170
+defocus_frame = 0.02
+[t_passes.diffusion]
+spread_frame = 0.012
+distance_mm = 30.0
+
+[[t_passes]]
+name = "C"
+mask = "t_C_1.png"
+gel = { srgb = "#ffd040" }
+exposure_ratio = 30.000
+defocus_frame = 0.0006
+
+[[t_passes]]
+name = "C_soft"
+mask = "t_C_1.png"
+gel = { srgb = "#ffd040" }
+exposure_ratio = 36.000
+defocus_frame = 0.02
+[t_passes.diffusion]
+spread_frame = 0.012
+distance_mm = 30.0
+
+[[t_passes]]
+name = "windows"
+mask = "t_windows.png"
+gel = { srgb = "#fff0d8" }
+exposure_ratio = 8.0
+defocus_frame = 0.001

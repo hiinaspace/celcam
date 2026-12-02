@@ -1,0 +1,15 @@
+{
+  "scene": "platform_pan",
+  "cels": ["cel_kids.png"],
+  "tlight": {
+    "vending": "#FFF4D6",
+    "lamps": "#FFF0B8"
+  },
+  "prompts": {
+    "finished": "Use case: illustration-story; wide 1536x1024 late-1980s / early-1990s Japanese TV cel anime frame of a rural Japanese train platform at dusk in summer, orange-violet sky, rice paddies, distant mountains, wooden station building, overhead railway wires, platform lamps just switched on, and a glowing vending machine front panel. A boy and girl in summer school uniforms stand side by side left of centre, both about 45% of frame height; the girl holds a bag. Hand-painted poster-colour background with visible brush texture; characters as cels with uniform black ink lines, flat paint fills and one hard-edged shadow tone. Neutral colour balance; no text, watermark, film grain, bloom or lens effects; no painted soft halos except minimal photographed-frame softness around actual lights.",
+    "bg": "Use case: background-extraction. Edit target: the supplied finished platform frame. Remove only the boy, girl, and girl's bag. Reconstruct those exact areas as background painting while preserving every other pixel's framing and perspective: same station, vending machine, rice paddies, mountains, sky, wires, platform and lamps. Output 1536x1024 RGB background-only image. No characters or cel objects. No glow halos, no text, watermark, grain, bloom or lens effects.",
+    "cel_kids": "Use case: background-extraction. Edit target: the supplied finished platform frame. Extract only the boy and girl together, including the girl's bag, at their exact original position, size and pose. Everything else must be fully transparent with a real alpha channel. Preserve flat paint fills, one hard-edged shadow tone and uniform black ink lines. Absolutely no halo, glow, background color, checkerboard, text, watermark, grain, bloom or lens effects. Output 1536x1024 RGBA.",
+    "tlight": "Use case: precise-object-edit. Edit target: the supplied finished platform frame. Create a registered 1536x1024 binary mask: pure black everywhere except pure white hard-edged shapes exactly covering the vending machine's lit front panel and every platform lamp bulb. No grey pixels, no antialiasing, no glow, no halo, no other windows or lights, no text or effects."
+  },
+  "notes": "Finished frame, background, cel and mask are 1536x1024. The cel edit was retried once with an explicit real-alpha request; it has an RGBA channel, but the generated preview still shows a faint residual halo around the characters, so inspect before using for strict optical compositing. The mask is a generated hard black/white PNG; no code post-processing was used."
+}

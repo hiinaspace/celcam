@@ -1,0 +1,112 @@
+# Imagegen test pack "car_loop" (gpt-image via Codex, 2026-11-03). Artwork is generated, palettes are
+# k-means of the generated cels: declared, not measured. Camera note: follow pan: strip repeat-panned on 1s, car on 2s (wheels x bounce), sun + すだれ-modulated pinhole glints
+[shot]
+name = "car_loop_f00"
+description = "Imagegen test pack car_loop; reference shot is generated, not ground truth."
+asset_root = "."
+seed = 1000
+[film]
+format = "academy_35"
+grain = true
+halation = true
+[stock]
+id = "kodak_vision3_500t"
+stand_in_for = "period EI 100T tungsten negative"
+[lens]
+f_number = 5.6
+focus_layer = "body"
+focus_offset_mm = 0.0
+
+[stand]
+field_width_mm = 304.8
+exposure_bias_stops = 1.0
+[stand.lamps]
+temperature_k = 3200.0
+angle_deg = 35.0
+height_m = 1.2
+[stand.platen]
+ior = 1.52
+thickness_mm = 6.0
+gap_mm = 0.2
+
+[[layers]]
+kind = "background"
+name = "background"
+image = "background.png"
+
+[[layers]]
+kind = "cel"
+name = "strip"
+ink = "strip_ink_f00.png"
+paint_id = "strip_paint_f00.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#f3f4f3"
+"2" = "#707d2b"
+"3" = "#755fa3"
+"4" = "#343b1c"
+"5" = "#ddc2e2"
+"6" = "#443662"
+"7" = "#bd7646"
+"8" = "#9d89a6"
+
+[[layers]]
+kind = "cel"
+name = "shadow"
+ink = "shadow_ink.png"
+paint_id = "shadow_paint.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#222120"
+"2" = "#090909"
+"3" = "#171716"
+"4" = "#0a0a09"
+"5" = "#0a0909"
+"6" = "#242222"
+"7" = "#090908"
+"8" = "#222121"
+
+[[layers]]
+kind = "cel"
+name = "body"
+ink = "body_ink_f00.png"
+paint_id = "body_paint_f00.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#0a0a09"
+"2" = "#be1617"
+"3" = "#cabebe"
+"4" = "#3f0304"
+"5" = "#232222"
+"6" = "#646a77"
+"7" = "#e19372"
+"8" = "#f1740b"
+
+[[t_passes]]
+name = "sun"
+mask = "t_sun.png"
+gel = { srgb = "#ffb060" }
+exposure_ratio = 6.0
+defocus_frame = 0.004
+
+[[t_passes]]
+name = "glint_lo"
+mask = "t_glint_lo_f00.png"
+gel = { srgb = "#fff0d0" }
+exposure_ratio = 40.0
+defocus_frame = 0.0015
+
+[[t_passes]]
+name = "glint_mid"
+mask = "t_glint_mid_f00.png"
+gel = { srgb = "#fff0d0" }
+exposure_ratio = 120.0
+defocus_frame = 0.0015
+
+[[t_passes]]
+name = "glint_star"
+mask = "t_glint_star_f00.png"
+gel = { srgb = "#fff0d0" }
+exposure_ratio = 6000.0
+defocus_frame = 0.0
+front_filters = [{ kind = "cross_screen", line_pitch_mm = 2.0, groove_width_um = 15.0, orientations_deg = [45.0, 135.0] }]

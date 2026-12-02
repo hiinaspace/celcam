@@ -1,0 +1,521 @@
+{
+  "benchmark": "shot_v1",
+  "shot": "rooftop_stars",
+  "stock": "kodak_vision3_500t - stand-in for period EI 100T tungsten negative",
+  "spec_hash": "b7fc0c85777183cc",
+  "spec_file": "/home/s/code/cel-camera-sim/runs/imagegen-r1/shots/rooftop_stars/rooftop_stars.toml",
+  "spec_file_sha256": "38b209b36b837409af99cdac5e8040185b22f9f154c759ef90096d815531edf4",
+  "source_image_sha256": {
+    "background": "76108de76ea637b98ffa5338d9f44db8587283f0c07a498b32e5a106c2273a49",
+    "fence": {
+      "ink": "994acc50b1ac70e7285a951e6aa9238e4c843bbe487a69da98a538bf91dd4518",
+      "paint_id": "5b725a70fd8c402eb69b11d9076493961a4ca994f243e5f20ff5f2f19ab96063"
+    },
+    "boy": {
+      "ink": "4a79aa5fca8337f8a6277eca3bc02c551ecf9f92cfebb3071968e77889d1e181",
+      "paint_id": "ef1593f1cdf51e476de68604d32e90637e9882739258affdc1a26b7a967330ee"
+    },
+    "white_points_mask": "b4793b75fb3d4f19cabd2336cd3f43cf8fdf61ef5b876b815f3a9d33806199dc",
+    "red_points_mask": "a2f743fdf425f6ea0da18f905721615860b00858ed464e7ce42fa9fa67dca429"
+  },
+  "format": {
+    "name": "academy_35",
+    "gate_mm": [
+      21.9456,
+      16.002
+    ],
+    "provenance": "SMPTE 59 35 mm Academy camera aperture, 0.864 x 0.630 in (21.95 x 16.00 mm)"
+  },
+  "render": {
+    "width": 1024,
+    "height": 747,
+    "spp": 4096,
+    "pass_spp": {},
+    "seed": 7,
+    "variant": "cuda_ad_spectral",
+    "film_pitch_um": 21.43125,
+    "authoring_shape_hw": [
+      2986,
+      4096
+    ],
+    "authoring_oversample": 4.0,
+    "framing_error_px": 0.5
+  },
+  "geometry": {
+    "object_distance_m": 0.7265414311532734,
+    "magnification": 0.07200000000000006,
+    "field_mm": [
+      304.8,
+      222.34921875000003
+    ],
+    "f_number": 5.6,
+    "aperture_diameter_mm": 8.992529813984582,
+    "stack_z_mm": {
+      "background": 0.0,
+      "fence": -0.155,
+      "boy": -0.31,
+      "platen": -0.51
+    }
+  },
+  "film_chain": {
+    "grain": true,
+    "grain_noise": "crn: fixed normal field per (seed, layer, pixel position)",
+    "grain_structure": "dye_cloud",
+    "grain_spec": {
+      "particle_area_um2": 0.2,
+      "particle_scale": [
+        1.6,
+        1.6,
+        3.2
+      ],
+      "uniformity": [
+        0.97,
+        0.99,
+        0.97
+      ],
+      "structure": "dye_cloud",
+      "dye_cloud_um": [
+        8.0,
+        8.0,
+        11.0
+      ]
+    },
+    "halation": true,
+    "print_mtf": "kodak_2383_datasheet",
+    "print_path": "contact_1to1",
+    "print_pitch_um": 21.43125
+  },
+  "exposure": {
+    "shutter_scale": 0.11568145119128147,
+    "exposure_bias_stops": 1.0,
+    "metered_card_layers": [
+      4.144359898939729,
+      4.75624015584588,
+      5.675199619680643
+    ],
+    "target_layers": [
+      0.5467182090219953,
+      0.5539146243808108,
+      0.5718566740680037
+    ],
+    "reference_scalar": 1.1149930049805399,
+    "passes": [
+      {
+        "name": "white_points",
+        "exposure_ratio": 24.0,
+        "defocus_mm": 0.0,
+        "declared_defocus_frame": 0.0,
+        "declared_defocus_mm": null,
+        "declared_spread_frame": null,
+        "resolved_defocus_mm": 0.0,
+        "resolved_blur_diameter_um": 0.0,
+        "resolved_diffusion_alpha": null,
+        "predicted_sheet_sigma_um": null,
+        "gate_width_mm": 21.9456,
+        "sheet_sigma_factor": 1.354,
+        "diffusion": null,
+        "gel": {
+          "srgb": "#FFFFFF",
+          "wavelengths_nm": null,
+          "transmission": null
+        },
+        "k_scale": 34.06399622010036,
+        "open_level_raw": 0.7855752433339754,
+        "scene_hash": "51687674d74d4347",
+        "plate_key": "5561b99dfac48672",
+        "mask_provenance": {
+          "sha256": "b4793b75fb3d4f19cabd2336cd3f43cf8fdf61ef5b876b815f3a9d33806199dc",
+          "soft_pixels": 0,
+          "coverage": "binary"
+        },
+        "mask_open_fraction": 0.0015128379050150704,
+        "measured_blur_sigma_px": 0.38951673265494724,
+        "measured_blur_sigma_mm_field": 0.11594208995432415
+      },
+      {
+        "name": "red_points",
+        "exposure_ratio": 24.0,
+        "defocus_mm": 0.0,
+        "declared_defocus_frame": 0.0,
+        "declared_defocus_mm": null,
+        "declared_spread_frame": null,
+        "resolved_defocus_mm": 0.0,
+        "resolved_blur_diameter_um": 0.0,
+        "resolved_diffusion_alpha": null,
+        "predicted_sheet_sigma_um": null,
+        "gate_width_mm": 21.9456,
+        "sheet_sigma_factor": 1.354,
+        "diffusion": null,
+        "gel": {
+          "srgb": "#FF0000",
+          "wavelengths_nm": null,
+          "transmission": null
+        },
+        "k_scale": 108.91640188976552,
+        "open_level_raw": 0.24569148131258164,
+        "scene_hash": "9df36cb6272cab36",
+        "plate_key": "f9b8cfa384cee45b",
+        "mask_provenance": {
+          "sha256": "a2f743fdf425f6ea0da18f905721615860b00858ed464e7ce42fa9fa67dca429",
+          "soft_pixels": 0,
+          "coverage": "binary"
+        },
+        "mask_open_fraction": 0.00041461390133121234,
+        "measured_blur_sigma_px": 0.5307785248346852,
+        "measured_blur_sigma_mm_field": 0.15798954528282427
+      }
+    ],
+    "front_filters": {
+      "white_points": [
+        {
+          "filters": [
+            {
+              "kind": "cross_screen",
+              "distance_mm": 30.0,
+              "line_pitch_mm": 2.0,
+              "groove_width_um": 15.0,
+              "groove_transmission": 0.0,
+              "orientations_deg": [
+                45.0,
+                135.0
+              ],
+              "rotation_deg": 0.0,
+              "pitch_jitter_um": 0.0,
+              "jitter_seed": 0,
+              "absorb_groove_light": false
+            }
+          ],
+          "geometry": {
+            "image_distance_mm": 39.73169325954074,
+            "object_distance_mm": 726.5414311532734,
+            "pupil_diameter_mm": 8.992529813984582
+          },
+          "spectral_weights": "stock layer sensitivity x blackbody 3200 K x gel",
+          "pitch_um": 21.43125,
+          "kernels": [
+            {
+              "kind": "cross_screen",
+              "kernel_shape": [
+                387,
+                387
+              ],
+              "kernel_sum_per_layer": [
+                1.000000000000001,
+                1.0000000000000009,
+                1.0000000000000007
+              ],
+              "accounting": {
+                "coherent_fraction": 0.9840617833611202,
+                "groove_loss_fraction": 0.015938216638879843,
+                "spectrum_closure": 1.0005872190330376,
+                "kernel_sum": [
+                  1.000000000000001,
+                  1.0000000000000009,
+                  1.0000000000000007
+                ],
+                "film_scale_um": 38091.11125461064,
+                "footprint_mm": 8.621214589756681
+              }
+            }
+          ]
+        }
+      ],
+      "red_points": [
+        {
+          "filters": [
+            {
+              "kind": "cross_screen",
+              "distance_mm": 30.0,
+              "line_pitch_mm": 2.0,
+              "groove_width_um": 15.0,
+              "groove_transmission": 0.0,
+              "orientations_deg": [
+                45.0,
+                135.0
+              ],
+              "rotation_deg": 0.0,
+              "pitch_jitter_um": 0.0,
+              "jitter_seed": 0,
+              "absorb_groove_light": false
+            }
+          ],
+          "geometry": {
+            "image_distance_mm": 39.73169325954074,
+            "object_distance_mm": 726.5414311532734,
+            "pupil_diameter_mm": 8.992529813984582
+          },
+          "spectral_weights": "stock layer sensitivity x blackbody 3200 K x gel",
+          "pitch_um": 21.43125,
+          "kernels": [
+            {
+              "kind": "cross_screen",
+              "kernel_shape": [
+                387,
+                387
+              ],
+              "kernel_sum_per_layer": [
+                1.000000000000001,
+                1.0000000000000018,
+                1.0000000000000018
+              ],
+              "accounting": {
+                "coherent_fraction": 0.9840617833611202,
+                "groove_loss_fraction": 0.015938216638879843,
+                "spectrum_closure": 1.0005872190330376,
+                "kernel_sum": [
+                  1.000000000000001,
+                  1.0000000000000018,
+                  1.0000000000000018
+                ],
+                "film_scale_um": 38091.11125461064,
+                "footprint_mm": 8.621214589756681
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cache_dir": "runs/imagegen-r1/out/rooftop_stars/work/cache",
+    "cache_hits": {},
+    "mean_exposure_per_plate": {
+      "main": 0.2903964651221017,
+      "white_points": 0.040002518445877225,
+      "red_points": 0.010642261791507132
+    }
+  },
+  "cels": {
+    "fence": {
+      "name": "fence",
+      "authoring_shape_hw": [
+        2986,
+        4096
+      ],
+      "source_sha256": {
+        "ink": "994acc50b1ac70e7285a951e6aa9238e4c843bbe487a69da98a538bf91dd4518",
+        "paint_id": "5b725a70fd8c402eb69b11d9076493961a4ca994f243e5f20ff5f2f19ab96063"
+      },
+      "palette_srgb8": {
+        "1": [
+          143,
+          149,
+          165
+        ],
+        "2": [
+          78,
+          83,
+          94
+        ],
+        "3": [
+          129,
+          135,
+          147
+        ],
+        "4": [
+          95,
+          101,
+          112
+        ],
+        "5": [
+          6,
+          6,
+          7
+        ],
+        "6": [
+          62,
+          66,
+          78
+        ],
+        "7": [
+          113,
+          119,
+          131
+        ],
+        "8": [
+          133,
+          139,
+          158
+        ]
+      },
+      "palette_note": "declared, not measured; reflectance-lift convention of celcam.scene.artwork",
+      "coverage": "binary",
+      "alpha": "straight",
+      "soft_pixels_cut": 0,
+      "painted_fraction": 0.09909672874455794,
+      "ink_fraction": 0.012885163314216344,
+      "clear_acetate_fraction": 0.8880181079412257
+    },
+    "boy": {
+      "name": "boy",
+      "authoring_shape_hw": [
+        2986,
+        4096
+      ],
+      "source_sha256": {
+        "ink": "4a79aa5fca8337f8a6277eca3bc02c551ecf9f92cfebb3071968e77889d1e181",
+        "paint_id": "ef1593f1cdf51e476de68604d32e90637e9882739258affdc1a26b7a967330ee"
+      },
+      "palette_srgb8": {
+        "1": [
+          19,
+          18,
+          18
+        ],
+        "2": [
+          42,
+          39,
+          52
+        ],
+        "3": [
+          219,
+          175,
+          153
+        ],
+        "4": [
+          30,
+          29,
+          34
+        ],
+        "5": [
+          140,
+          110,
+          98
+        ],
+        "6": [
+          42,
+          40,
+          51
+        ],
+        "7": [
+          79,
+          66,
+          59
+        ],
+        "8": [
+          243,
+          241,
+          238
+        ]
+      },
+      "palette_note": "declared, not measured; reflectance-lift convention of celcam.scene.artwork",
+      "coverage": "binary",
+      "alpha": "straight",
+      "soft_pixels_cut": 0,
+      "painted_fraction": 0.14700961256697923,
+      "ink_fraction": 0.0002633546393586738,
+      "clear_acetate_fraction": 0.8527270327936621
+    }
+  },
+  "scene_hashes": {
+    "main": "7c250e40927c6c91"
+  },
+  "plate_keys": {
+    "main": "a2c6c98420b8341d"
+  },
+  "timings_s": {
+    "meter": 0.3072390989982523,
+    "main": 6.392127027909737,
+    "t_open_white_points": 0.24387595801090356,
+    "t_white_points": 1.9710631310299505,
+    "t_open_red_points": 0.0029028529970673844,
+    "t_red_points": 1.4341544960334431,
+    "film_chain": 2.7422594370000297,
+    "total_wall": 197.47613978100708
+  },
+  "outputs": {
+    "print": "runs/imagegen-r1/out/rooftop_stars/print_k75p.png",
+    "print_main_only": "runs/imagegen-r1/out/rooftop_stars/print_k75p_main_only.png",
+    "print_linear_exr": "runs/imagegen-r1/out/rooftop_stars/print_k75p_linear.exr",
+    "print_main_only_linear_exr": "runs/imagegen-r1/out/rooftop_stars/print_k75p_main_only_linear.exr",
+    "digital_comparator": "runs/imagegen-r1/out/rooftop_stars/DIGITAL_COMPARATOR_flat_composite.png",
+    "negative_exposure_plates": {
+      "main": "runs/imagegen-r1/out/rooftop_stars/negative_exposure_main.exr",
+      "white_points": "runs/imagegen-r1/out/rooftop_stars/negative_exposure_white_points.exr",
+      "red_points": "runs/imagegen-r1/out/rooftop_stars/negative_exposure_red_points.exr",
+      "sum": "runs/imagegen-r1/out/rooftop_stars/negative_exposure_sum.exr"
+    },
+    "viewer": "runs/imagegen-r1/out/rooftop_stars/compare.html"
+  },
+  "digital_comparator": {
+    "label": "DIGITAL COMPARATOR (flat composite, not a photograph)",
+    "glow_sigma_fraction_of_width": 0.012,
+    "glow_gain": 0.6,
+    "downsample": "area average in linear light"
+  },
+  "display": {
+    "display_gamut": "clip",
+    "clipped_fraction_before_mapping": {
+      "low_below_0": {
+        "R": 0.6831374979082999,
+        "G": 0.0,
+        "B": 0.0
+      },
+      "high_above_1": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      }
+    },
+    "clipped_fraction_after_mapping": {
+      "low_below_0": {
+        "R": 0.6831374979082999,
+        "G": 0.0,
+        "B": 0.0
+      },
+      "high_above_1": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0
+      }
+    },
+    "max_low_clip_fraction_threshold": 0.01,
+    "low_clip_within_bound": false
+  },
+  "checks": {
+    "t_light_brighter_than_background": true,
+    "ink_line_survives": true,
+    "finite_and_nonnegative": false,
+    "clip_fraction_within_bound": true,
+    "display_gamut_low_clip_within_bound": false
+  },
+  "check_values": {
+    "matte_background_median_luminance": 0.004575119753771999,
+    "matte_background_pixels": 441286,
+    "t_light_to_background_luminance_ratio": {
+      "white_points": 170.34698879113145,
+      "red_points": 112.19422048212657
+    },
+    "t_light_min_ratio_threshold": 2.0,
+    "ink_pixels": 9054,
+    "ink_ring_pixels": 18469,
+    "ink_mean_luminance": 0.040836218481163665,
+    "paint_ring_mean_luminance": 0.1322851987696419,
+    "ink_edge_michelson_contrast": 0.5282360885250476,
+    "ink_min_contrast_threshold": 0.15,
+    "clip_fraction_above_white": 0.0,
+    "clip_fraction_threshold": 0.05,
+    "print_luminance_percentiles_1_50_99": [
+      0.0006166334087616941,
+      0.004873599791932144,
+      0.35431869035616537
+    ]
+  },
+  "git": {
+    "commit": "51bc84b2bec405c56ac30360a6752143dfb80a7c",
+    "branch": "claude/rostrum-sprint",
+    "dirty": false,
+    "dirty_files": [],
+    "worktree": "/home/s/code/cel-camera-sim"
+  },
+  "environment": {
+    "host": "sayu",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.44",
+    "python": "3.13.13",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "numpy": "2.5.2",
+    "variant": "cuda_ad_spectral",
+    "llvm_backend": "19.1.7",
+    "thread_count": 16,
+    "uv_lock_sha256": "6de377786328c78c"
+  }
+}

@@ -1,0 +1,30 @@
+# Mono-eye loop v6 (cel-camera-sim): half-speed sweep, top key + cold rim tones as matte cels over a flat retraced
+# drawing, airbrushed eye light; layers and mattes from one Blender scene of the game mech. Palettes declared.
+[shot]
+name = "@NAME@"
+description = "Mono-eye sweep in darkness; airbrushed thrown light + soft colour super; pinhole/cross glint on axis."
+asset_root = "."
+seed = @SEED@
+[film]
+format = "academy_35"
+grain = true
+halation = true
+[stock]
+id = "kodak_vision3_500t"
+stand_in_for = "period EI 100T tungsten negative"
+[lens]
+f_number = 5.6
+focus_layer = "held"
+focus_offset_mm = 0.0
+[stand]
+field_width_mm = 304.8
+exposure_bias_stops = @BIAS@
+[stand.lamps]
+temperature_k = 3200.0
+angle_deg = 35.0
+height_m = 1.2
+[stand.platen]
+ior = 1.52
+thickness_mm = 6.0
+gap_mm = 0.2
+

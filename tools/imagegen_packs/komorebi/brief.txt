@@ -1,0 +1,35 @@
+You are making one TEST SCENE PACK for a physically modelled 1988-1992 anime camera stand (cels on a multiplane stand,
+filmed). Use your image generation tool; every image landscape 1536x1024; each image in its OWN request; images 2-7
+are edits of finished.png so the framing matches exactly. Make them IN THIS ORDER (the first four matter most).
+
+STYLE: a 1988-1992 OVA / film frame. Background: hand-painted poster-colour (gouache), detail level like
+./in/ref_detail.png (real structure painted in a few strokes; not bare, not fractal). The girl is a CEL: uniform thin
+dark ink lines, flat paint with ONE hard-edged shadow tone, no gradients, no airbrush. Natural summer daylight, neutral
+white balance, fresh greens; no warm sepia cast; no bloom, no lens flare, no film grain. Anatomy must be correct
+(check knees, hands, neck length); simple clean design.
+
+SCENE id: komorebi. High-angle shot from above (camera looking DOWN about 60 degrees): a girl (use the design in
+./in/girl_design.png: dark hair, straw hat with a red ribbon, white sundress) stands on a forest path beside a small
+shallow stream, and tilts her head up to look straight into the camera, one hand holding the hat brim. The girl fills
+about 55% of the frame height, centre. Around her: the path, roots, ferns, the stream on one side with a few stones.
+Midday sun from above-behind the camera. Leaf shadows dapple the ground AND the girl: a pattern of soft-edged
+irregular dark leaf-shaped shadow areas with round light patches between them.
+
+Files in ./pack/ (exact names):
+1. finished.png - the whole frame as photographed: girl, ground, stream, with the dappled leaf shadow over everything.
+2. bg.png - the background painting only: the girl REMOVED (paint the path where she stood), and NO leaf shadows at
+   all (evenly sunlit ground), stream without sparkles.
+3. cel_girl.png - the girl alone on a fully TRANSPARENT background (real alpha), same pose, position and size, flat cel
+   paint, evenly lit (her own one-tone cel shading only), NO leaf shadows on her.
+4. cel_shadow.png - ONLY the dappled leaf-shadow pattern as flat solid BLACK shapes on a fully TRANSPARENT background
+   (real alpha), covering the same area as in finished.png (over the ground and over the girl). Hard-edged irregular
+   leaf-cluster shapes with round holes (the light patches); no grey, no gradients.
+5. tlight_water.png - pure black except small pure white sparkle points and short horizontal glint strokes on the
+   stream surface only (where sun glints), as in finished.png. Hard edges, no grey.
+6. cel_leaves.png - a few large out-of-focus-to-be foreground leaf sprays at the frame edges (top corners), as flat
+   cel shapes (two greens, thin ink) on fully TRANSPARENT background; they will sit on a raised multiplane level.
+7. tlight_sun.png - pure black except 6-10 tiny white points in the gaps between the foreground leaf sprays of
+   cel_leaves.png (direct sun through the leaves).
+Then ./pack/manifest.json: {"scene": "komorebi", "cels": ["cel_girl.png", "cel_shadow.png", "cel_leaves.png"],
+"tlight": {"water": "#fffbe8", "sun": "#fff6d8"}, "prompts": {...exact prompts...}, "notes": "..."}. No code
+post-processing except copying, renaming and converting to PNG.

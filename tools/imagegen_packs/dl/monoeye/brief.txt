@@ -1,0 +1,20 @@
+You are a cel painter / tracer retracing a 3D layout into hand-drawn late-1980s Japanese OVA mecha cels (the look of
+Gundam 0080 / 0083, Patlabor OVA, Macross: hand-traced ink lines, flat cel paint). Use your image generation tool.
+Make TWO images, each in its OWN request, each an EDIT of the given input so framing and every shape stay exactly
+where they are. Landscape 1536x1024. No text, logos, grain, glow or lens effects. Do NOT write any code except
+copy/rename/PNG conversion.
+
+1. ./out/held_flat_cel.png - edit of ./in/held_flat_guide.png (a mech head-and-shoulders close-up plus a maintenance
+   gantry, at night, in ONE flat paint tone per part). Retrace every contour by hand with a dark ink pen as a 1980s
+   tracer would: visible but slight wobble, thicker outer silhouettes (about 2x the inner lines), thin inner panel
+   lines, slightly rounded corners, small CG facets simplified into clean drawn panel lines. Keep each part's single
+   flat colour exactly; add NO shading, highlights or shadows. Do not move/resize/rotate anything: outer silhouettes
+   and the visor slit must stay at the same pixel positions (other layers are laid on top). The visor slit stays an
+   empty dark interior, no eye. Background stays pure flat MAGENTA (#FF00FF) where it is magenta now, no purple halo.
+2. ./out/held_tones_cel.png - edit of ./in/held_tones_guide.png (same layout, with a top key light giving a normal tone
+   and a dark 影 shadow tone, plus a pale cold-blue rim highlight along the top edges). Retrace it the same way, and
+   redraw the shadow and highlight SHAPES as a cel painter would: simplified, confident, hard-edged areas following
+   the forms (no noisy CG shadow fragments, no gradients), keeping roughly the same areas and the same three colours.
+   Same position rules and magenta background as image 1.
+
+Then write ./out/manifest.json with {"prompts": {...exact prompts...}, "notes": "anything that went wrong"}.

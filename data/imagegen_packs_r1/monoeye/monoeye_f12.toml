@@ -1,0 +1,108 @@
+# Mono-eye dangerous-light loop (cel-camera-sim). Layers and masks from one Blender scene of the game mech
+# (p3.godot.glb, game-default meshes); held cel and bg retraced by imagegen. Palettes are declared, not measured.
+[shot]
+name = "monoeye_f12"
+description = "Mono-eye sweep in darkness; thrown light painted (照り返し) + colour super; pinhole/cross glint on axis."
+asset_root = "."
+seed = 2112
+[film]
+format = "academy_35"
+grain = true
+halation = true
+[stock]
+id = "kodak_vision3_500t"
+stand_in_for = "period EI 100T tungsten negative"
+[lens]
+f_number = 5.6
+focus_layer = "held"
+focus_offset_mm = 0.0
+[stand]
+field_width_mm = 304.8
+exposure_bias_stops = -1.2
+[stand.lamps]
+temperature_k = 3200.0
+angle_deg = 35.0
+height_m = 1.2
+[stand.platen]
+ior = 1.52
+thickness_mm = 6.0
+gap_mm = 0.2
+
+[[layers]]
+kind = "background"
+name = "background"
+image = "background.png"
+
+[[layers]]
+kind = "cel"
+name = "held"
+ink = "held_ink.png"
+paint_id = "held_paint_d04.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#5c6b9e"
+"2" = "#1d1f3f"
+"3" = "#0b0a0e"
+"4" = "#3c4463"
+"5" = "#3a457e"
+"6" = "#131428"
+"7" = "#303867"
+"8" = "#1e214c"
+"9" = "#976c80"
+"10" = "#6b363d"
+"11" = "#5e271a"
+"12" = "#815156"
+"13" = "#7f5169"
+"14" = "#642f2c"
+"15" = "#784859"
+"16" = "#6b3846"
+"17" = "#c56d69"
+"18" = "#a7483b"
+"19" = "#9e3e24"
+"20" = "#b65a4c"
+"21" = "#b55b59"
+"22" = "#a24330"
+"23" = "#b0544e"
+"24" = "#a74941"
+
+[[layers]]
+kind = "cel"
+name = "eye"
+ink = "eye_ink_d04.png"
+paint_id = "eye_paint_d04.png"
+gauge_mm = 0.125
+[layers.palette]
+"1" = "#4a5068"
+"2" = "#ff6a30"
+
+[[t_passes]]
+name = "eye_core"
+mask = "t_core_d04.png"
+gel = { srgb = "#ff5a28" }
+exposure_ratio = 83.43
+defocus_frame = 0.002
+[t_passes.diffusion]
+spread_frame = 0.01261
+distance_mm = 30.0
+
+[[t_passes]]
+name = "spill"
+mask = "t_spill_d04.png"
+gel = { srgb = "#ff6a3a" }
+exposure_ratio = 0.6
+defocus_frame = 0.0025
+
+[[t_passes]]
+name = "spill_hot"
+mask = "t_spill2_d04.png"
+gel = { srgb = "#ff6a3a" }
+exposure_ratio = 0.9
+defocus_frame = 0.0025
+
+[[t_passes]]
+name = "glint"
+mask = "t_pin_d04.png"
+gel = { srgb = "#fff2e0" }
+exposure_ratio = 29372.3
+defocus_frame = 0.0
+front_filters = [{ kind = "cross_screen", line_pitch_mm = 2.0, groove_width_um = 15.0, orientations_deg = [45.0, 135.0] }]
