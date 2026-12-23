@@ -113,7 +113,8 @@ def render_layers(
     done = 0
     while done < spp:
         n = min(chunk, spp - done)
-        plan.append((n, seed * 1_000_000 + len(plan)))
+        # Mitsuba seeds are 32-bit; wrapping leaves every seed that used to work unchanged.
+        plan.append((n, (seed * 1_000_000 + len(plan)) % 2**32))
         done += n
     names = [f"film_{c}" for c in ("red", "green", "blue")]
     if render_fn is None:

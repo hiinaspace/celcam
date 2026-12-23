@@ -1047,6 +1047,40 @@ def preview(
         typer.echo(json.dumps(report, indent=2))
 
 
+@app.command()
+def draft(
+    specs: list[Path] = typer.Argument(
+        ..., help="Shot TOMLs, one per film frame in order, or one exposure sheet (.json)."
+    ),
+    out: Path = typer.Option(..., "--out", "-o", help="Output directory."),
+    width: int = typer.Option(512, min=32, help="Render width in pixels."),
+    fps: int = typer.Option(24, min=1),
+    jobs: int = typer.Option(4, min=1, help="Worker processes, one core each."),
+) -> None:
+    """Draft a still or a whole loop on the CPU, for choosing before tracing.
+
+    The preview's look from cached layers and tables. Trust it for exposure, glow, colour and
+    timing; not for fine texture, where the trace adds its own noise.
+    """
+    import json
+
+    from celcam.shot.draft import read_sheet, render_loop
+
+    if len(specs) == 1 and specs[0].suffix == ".json":
+        rows = read_sheet(specs[0])
+    else:
+        rows: list[dict[str, Any]] = [
+            {"shot": str(p), "seed": None, "exposures": []} for p in specs
+        ]
+        if len(rows) > 1:
+            # Per-frame TOMLs already carry their own grain seeds.
+            from celcam.shot import load_shot
+
+            for row in rows:
+                row["seed"] = load_shot(Path(str(row["shot"]))).spec.seed
+    typer.echo(json.dumps(render_loop(rows, out, width=width, fps=fps, jobs=jobs), indent=2))
+
+
 @app.command("shot-pack")
 def shot_pack(
     root: Path = typer.Argument(

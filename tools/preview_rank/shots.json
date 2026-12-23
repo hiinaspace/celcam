@@ -1,0 +1,28 @@
+{
+ "shots": {
+  "harbor_fog": {
+   "toml": "imagegen-r1/shots/harbor_fog/harbor_fog.toml"
+  },
+  "car": {
+   "toml": "imagegen-car-r2/shots/car_loop/car_loop_f00.toml"
+  },
+  "island": {
+   "toml": "imagegen-r5b/shots/island_r5b_motion/island_r5b_motion_d00.toml"
+  },
+  "komorebi": {
+   "toml": "komorebi/shots/k2/komorebi2_A_f00.toml"
+  },
+  "monoeye": {
+   "toml": "monoeye/shot_v8p/monoeye_f12.toml"
+  },
+  "rooftop": {
+   "toml": "imagegen-r2/shots/rooftop_motion/rooftop_motion_d00.toml"
+  },
+  "platform": {
+   "toml": "imagegen-r2/shots/platform_pan/platform_pan.toml"
+  },
+  "forest": {
+   "toml": "imagegen-r2/shots/forest_multiplane/forest_multiplane.toml"
+  }
+ }
+}
