@@ -17,6 +17,10 @@ from celcam.optics.ghost import GhostPath
 from celcam.optics.paraxial import cardinal_results
 from celcam.optics.prescription import parse_pbrt_lens
 
+#: Real rays through the stop's rim miss its paraxial image by a little (pupil aberration);
+#: tests/test_lens_sensor.py checks that this much slack holds all of them.
+PUPIL_MARGIN = 1.12
+
 
 class CompoundLensSensor(mi.Sensor):
     """Direct-path spherical compound lens, sampled from film toward scene."""
@@ -145,7 +149,50 @@ class CompoundLensSensor(mi.Sensor):
             ]
         else:
             self.path_events = list(self.ghost_path.events(self.prescription))
-        self.rear_radius_m = self.prescription.surfaces[-1].aperture_diameter_m / 2.0
+        rear_radius_m = self.prescription.surfaces[-1].aperture_diameter_m / 2.0
+        # The disc that film rays are aimed at: (radius, distance from the film).
+        self.target_radius_m, self.target_distance_m = rear_radius_m, self.film_distance_m
+        if self.ghost_path is None and not props.get("sample_rear_element", False):
+            pupil = self._exit_pupil()
+            if pupil is not None:
+                radius, distance = pupil[0] * PUPIL_MARGIN, pupil[1]
+                if radius / distance < rear_radius_m / self.film_distance_m:
+                    self.target_radius_m, self.target_distance_m = radius, distance
+
+    def _exit_pupil(self) -> tuple[float, float] | None:
+        """Paraxial image of the stop through the glass behind it: (radius, film distance)."""
+        surfaces = self.prescription.surfaces
+        stops = [i for i, s in enumerate(surfaces) if s.is_stop]
+        if len(stops) != 1 or stops[0] == len(surfaces) - 1:
+            return None
+        i = stops[0]
+
+        def at_d(model: float | AbbeGlass) -> float:
+            return float(model.index(587.6)) if isinstance(model, AbbeGlass) else float(model)
+
+        # Two paraxial rays leave the stop in the medium around it: from its rim, parallel
+        # to the axis, and from its centre at unit slope.
+        n = at_d(next((m[4] for m in reversed(self.interfaces_by_index[:i]) if m[4]), 1.0))
+        rays = [[1.0, 0.0], [0.0, 1.0]]
+        for ray in rays:
+            ray[0] += surfaces[i].spacing_m * ray[1]
+        for j in range(i + 1, len(surfaces)):
+            n_after = at_d(self.interfaces_by_index[j][4])
+            for ray in rays:
+                power = (n_after - n) / surfaces[j].radius_m
+                ray[1] = (n * ray[1] - power * ray[0]) / n_after
+                if j < len(surfaces) - 1:
+                    ray[0] += surfaces[j].spacing_m * ray[1]
+            n = n_after
+        (rim_y, rim_u), (centre_y, centre_u) = rays
+        if abs(centre_u) < 1e-9:
+            return None  # telecentric: no pupil at a finite distance
+        image = -centre_y / centre_u  # from the last vertex, positive toward the film
+        distance = self.film_distance_m - image
+        if distance <= 0.0:
+            return None
+        radius = surfaces[i].aperture_diameter_m / 2.0
+        return abs(rim_y + image * rim_u) * radius, distance
 
     @staticmethod
     def _index(model: float | AbbeGlass, wavelength_nm):
@@ -246,9 +293,9 @@ class CompoundLensSensor(mi.Sensor):
         )
         disk = mi.warp.square_to_uniform_disk_concentric(sample3)
         pupil = mi.Point3f(
-            disk.x * self.rear_radius_m,
-            disk.y * self.rear_radius_m,
-            self.film_distance_m,
+            disk.x * self.target_radius_m,
+            disk.y * self.target_radius_m,
+            self.target_distance_m,
         )
         film_direction = dr.normalize(pupil - film)
         hero_wavelength = wavelengths[0]
@@ -256,14 +303,14 @@ class CompoundLensSensor(mi.Sensor):
             film, film_direction, hero_wavelength, active
         )
         cos_theta = film_direction.z
-        pupil_area = dr.pi * self.rear_radius_m**2
+        pupil_area = dr.pi * self.target_radius_m**2
         weight = (
             wavelength_weight
             * throughput
             * self.exposure_time
             * pupil_area
             * dr.power(cos_theta, 4)
-            / self.film_distance_m**2
+            / self.target_distance_m**2
         )
         if self.glasses is not None or self.coated_surfaces:
             # A geometric ray has one direction, while Mitsuba normally carries

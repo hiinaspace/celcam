@@ -32,6 +32,7 @@ def test_drjit_sensor_ray_matches_scalar_reverse_trace() -> None:
                 "type": "compound_lens",
                 "lens_file": str(lens_path),
                 "film_diagonal_mm": film_diagonal * 1000,
+                "sample_rear_element": True,
                 "film": {"type": "hdrfilm", "width": 10, "height": 10},
                 "sampler": {"type": "independent", "sample_count": 1},
             },
@@ -188,3 +189,77 @@ def test_translated_sensor_images_like_scene_moved() -> None:
     assert reference.max() > 0.0, "reference render is black; the test would be vacuous"
     assert shifted.max() > 0.0, "translated sensor rendered black"
     np.testing.assert_allclose(shifted, reference, rtol=2e-2, atol=2e-3 * reference.max())
+
+
+@pytest.mark.parametrize("film_mm", [37.5, 45.0])
+@pytest.mark.parametrize(("aperture_mm", "blades"), [(12.6, 6), (9.0, 0), (6.3, 0)])
+def test_aiming_at_the_exit_pupil_only_removes_wasted_rays(
+    aperture_mm, blades, film_mm
+) -> None:
+    """Same light as aiming at the whole rear element, no lost rays, far fewer misses."""
+    configure()
+    from celcam.optics.sensor import register_compound_lens_sensor
+
+    register_compound_lens_sensor()
+
+    def sensor(rear: bool):
+        return mi.load_dict(
+            {
+                "type": "compound_lens",
+                "lens_file": str(ROOT / "data/lenses/dgauss.50mm.dat"),
+                "film_diagonal_mm": 27.0,
+                "film_distance_mm": film_mm,
+                "aperture_diameter_mm": aperture_mm,
+                "aperture_blades": blades,
+                "sample_rear_element": rear,
+                "film": {"type": "hdrfilm", "width": 1024, "height": 747},
+            }
+        )
+
+    n = 1024
+    cells = np.stack(np.meshgrid(np.arange(n), np.arange(n))).reshape(2, -1)
+    jittered = (cells + np.random.default_rng(1).random(cells.shape)) / n
+    u, v = (mi.Float(a.astype(np.float32)) for a in jittered)
+    new, old = sensor(False), sensor(True)
+    # The rear glass bulges, so at the corners some rays enter it from outside its own disc.
+    # Aiming at exactly that disc lost up to 0.8 % of the corner light at wide stops.
+    old.target_radius_m *= 1.15
+    for film_x, film_y in ((0.5, 0.5), (1.0, 0.5), (0.0, 0.0)):
+        at = mi.Point2f(film_x, film_y)
+        light, hits = [], []
+        for s in (new, old):
+            _, weight = s.sample_ray(0.0, 0.5, at, mi.Point2f(u, v), True)
+            w = np.array(weight)[0]
+            light.append(w.mean())
+            hits.append((w > 0).mean())
+        assert light[0] == pytest.approx(light[1], rel=1e-3)
+        if aperture_mm < 12:
+            assert hits[0] > 0.7 and hits[0] > 2 * hits[1]
+
+        # Every ray that gets through from the rear element crosses the smaller target.
+        disk = np.array(mi.warp.square_to_uniform_disk_concentric(mi.Point2f(u, v)))
+        film = np.array([(0.5 - film_x) * old.film_width_m, (film_y - 0.5) * old.film_height_m])
+        rear = disk * old.target_radius_m
+        scale = new.target_distance_m / old.target_distance_m
+        crossing = film[:, None] + (rear - film[:, None]) * scale
+        passed = w > 0
+        assert np.hypot(*crossing[:, passed]).max() <= new.target_radius_m
+
+
+def test_wide_open_lens_still_aims_at_the_rear_element() -> None:
+    """There the exit pupil is no smaller than the glass, so aiming at it gains nothing."""
+    configure()
+    from celcam.optics.sensor import register_compound_lens_sensor
+
+    register_compound_lens_sensor()
+    sensor = mi.load_dict(
+        {
+            "type": "compound_lens",
+            "lens_file": str(ROOT / "data/lenses/dgauss.50mm.dat"),
+            "film_diagonal_mm": 27.0,
+            "film_distance_mm": 45.0,
+            "aperture_diameter_mm": 17.0,
+            "film": {"type": "hdrfilm", "width": 8, "height": 6},
+        }
+    )
+    assert sensor.target_distance_m == sensor.film_distance_m
