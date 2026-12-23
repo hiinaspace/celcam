@@ -85,6 +85,47 @@ def test_raised_layer_frames_and_blurs_like_the_tracer(tmp_path):
                 assert np.argmax(ea > level) == pytest.approx(np.argmax(eb > level), abs=1)
 
 
+def test_defocused_light_grows_like_the_tracer(tmp_path):
+    """Racking the film off focus enlarges the glow as well as softening it."""
+    from celcam.film import load_vision3_500t
+    from celcam.render import render
+    from celcam.scene.cel_import import write_png_rgba
+    from celcam.shot.run import Timings, render_layers
+    from celcam.shot.scene import t_scene, write_opacity_png
+    from celcam.shot.spec import GelDecl, TPass
+    from celcam.shot.tframe import resolve_tpass
+
+    mask = np.zeros((AUTH_H, AUTH_W), dtype=bool)
+    for frac in (0.12, 0.88):
+        at = round(AUTH_W * frac)
+        mask[AUTH_H // 3 : -(AUTH_H // 3), at - AUTH_W // 100 : at + AUTH_W // 100] = True
+    write_png_rgba(np.repeat(mask[..., None] * np.uint8(255), 3, axis=-1), tmp_path / "t.png")
+    tp = TPass(
+        name="t", mask="t.png", gel=GelDecl(srgb="#ffffff"), exposure_ratio=4.0,
+        defocus_frame=0.03,
+    )  # fmt: skip
+    loaded = make_loaded(tmp_path, {})
+    spec = loaded.spec.model_copy(update={"t_passes": [tp]})
+    loaded = loaded.model_copy(update={"spec": spec})
+    plates, geom = draft.draft_plates(loaded, WIDTH)
+    scene = t_scene(
+        spec, geom, load_vision3_500t().bands(), resolve_tpass(tp, geom)[0],
+        opacity_png=write_opacity_png(mask, tmp_path / "o.png"), spp=1024, seed=1,
+        sheet_hw=(geom.field_w_m / 2, geom.field_w_m / 2 * AUTH_H / AUTH_W), name="t",
+    )  # fmt: skip
+    traced = render_layers(scene, 1024, 1, render, Timings({}), "t").sum(axis=-1)
+
+    def separation(plate):
+        line = plate.sum(axis=0)
+        x, half = np.arange(WIDTH) + 0.5, WIDTH // 2
+        left, right = (np.average(x[s], weights=line[s]) for s in (np.s_[:half], np.s_[half:]))
+        return right - left
+
+    got, ref = separation(plates["t"].sum(axis=-1)), separation(traced)
+    assert ref > 0.76 * WIDTH + 1.0  # the effect is there to be matched
+    assert got == pytest.approx(ref, abs=0.25)
+
+
 def test_graded_light_mask_exposes_like_the_tracer(tmp_path):
     """A mask averaged over a move gives the average of the exposures at each position."""
     from celcam.film import load_vision3_500t

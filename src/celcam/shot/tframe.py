@@ -119,6 +119,15 @@ def blur_diameter_um(defocus_mm: float, geom: Geometry) -> float:
     return defocus_mm * exit_pupil(geom).ratio * 1e3
 
 
+def defocus_magnification(defocus_mm: float, geom: Geometry) -> float:
+    """Image size with the film racked ``defocus_mm`` off focus, relative to in focus.
+
+    Each blur circle is centred on the ray through the middle of the exit pupil, and those
+    rays keep spreading behind the focus: the soft image is also a larger one.
+    """
+    return 1.0 + defocus_mm / exit_pupil(geom).to_film_mm
+
+
 def _sheet_sigma_per_alpha_mm(d: DiffusionDecl, geom: Geometry) -> float:
     """Film-plane sigma (mm) per unit Beckmann alpha."""
     u = geom.object_distance_m * 1e3

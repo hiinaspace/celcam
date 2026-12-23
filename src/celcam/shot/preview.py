@@ -73,7 +73,13 @@ from celcam.shot.plates import combine_plates
 from celcam.shot.run import load_assets
 from celcam.shot.scene import METER_ALBEDO, Geometry, elevation_scale, solve_geometry, stack_z
 from celcam.shot.spec import LoadedShot, ShotSpec, TPass
-from celcam.shot.tframe import blur_diameter_um, exit_pupil, resolve_tpass, sheet_sigma_um
+from celcam.shot.tframe import (
+    blur_diameter_um,
+    defocus_magnification,
+    exit_pupil,
+    resolve_tpass,
+    sheet_sigma_um,
+)
 
 FloatArray = NDArray[np.float64]
 Float32Array = NDArray[np.float32]
@@ -173,6 +179,20 @@ def resize_bilinear(a: FloatArray, height: int, width: int) -> FloatArray:
     top = a[np.ix_(y0, x0)] * (1 - tx) + a[np.ix_(y0, x1)] * tx
     bottom = a[np.ix_(y1, x0)] * (1 - tx) + a[np.ix_(y1, x1)] * tx
     return top * (1 - ty) + bottom * ty
+
+
+def scale_about_centre(a: FloatArray, scale: float) -> FloatArray:
+    """``a`` enlarged by ``scale`` about the frame centre; zero beyond its edges (bilinear)."""
+    padded = np.pad(a, 1)
+
+    def axis(n: int) -> tuple[NDArray[np.intp], FloatArray]:
+        pos = np.clip((np.arange(n) - (n - 1) / 2) / scale + (n - 1) / 2 + 1, 0, n + 1)
+        lo = np.minimum(pos.astype(np.intp), n)
+        return lo, pos - lo
+
+    (y, fy), (x, fx) = axis(a.shape[0]), axis(a.shape[1])
+    rows = padded[y] * (1 - fy)[:, None] + padded[y + 1] * fy[:, None]
+    return rows[:, x] * (1 - fx) + rows[:, x + 1] * fx
 
 
 def _fast_len(n: int) -> int:
@@ -487,6 +507,9 @@ def t_plate_shape(
     gate) with the geometric blur circle and the sheet's Gaussian.
     """
     shape = box_downsample(mask.astype(np.float32), height, width).astype(np.float64)
+    scale = defocus_magnification(tp.defocus_mm, geom)
+    if abs(scale - 1.0) * width / 2 > 0.05:  # px at the frame edge
+        shape = scale_about_centre(shape, scale) / scale**2
     disc_um = blur_diameter_um(tp.defocus_mm, geom) * blur_scale
     sheet_um = (
         sheet_sigma_um(tp.diffusion, tp.diffusion.alpha, geom) * blur_scale
