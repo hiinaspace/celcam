@@ -38,7 +38,6 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-import os
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -414,27 +413,33 @@ def vignette(geom: Geometry, height: int, width: int, strength: float = 1.0) -> 
 _SRGB_DECODE = np.asarray(srgb_decode(np.arange(256) / 255.0), dtype=np.float32)
 
 
-def _shifted_scale(arr: NDArray[Any], k: float, fill: float) -> NDArray[Any]:
-    """Nearest-neighbour scale of a sheet by ``k`` about its centre (multiplane levels)."""
-    if abs(k - 1.0) < 1e-9:
-        return arr
-    h, w = arr.shape[:2]
-    ys = ((np.arange(h) + 0.5 - h / 2) / k + h / 2).astype(int)
-    xs = ((np.arange(w) + 0.5 - w / 2) / k + w / 2).astype(int)
-    inside_y = (ys >= 0) & (ys < h)
-    inside_x = (xs >= 0) & (xs < w)
-    out = np.full_like(arr, fill)
-    out[np.ix_(np.flatnonzero(inside_y), np.flatnonzero(inside_x))] = arr[
-        np.ix_(ys[inside_y], xs[inside_x])
-    ]
-    return out
+def raised_disc_px(scale: float, geom: Geometry) -> float:
+    """Blur-circle diameter (film px) of a sheet off the focus plane.
+
+    ``scale`` is the sheet's :func:`~celcam.shot.scene.elevation_scale`, ``(D - h) / D``.
+    The sheet is cut down by that factor and perspective enlarges it by the same factor, so
+    a raised level frames the field exactly and the only thing left to model is its blur.
+    """
+    disc_mm = geom.aperture_diameter_mm * geom.magnification * abs(1.0 - scale) / scale
+    return disc_mm * 1e3 / geom.pitch_um
+
+
+def defocus_sheet(plate: NDArray[Any], disc_px: float) -> NDArray[Any]:
+    """``(h, w, c)`` through a disc. Zero padded: a sheet ends at the edge of the frame."""
+    if disc_px < 0.5:
+        return plate
+    kernel = blur_kernel(disc_px, 0.0)
+    out = np.stack(
+        [fft_convolve_same(plate[..., c], kernel) for c in range(plate.shape[-1])], axis=-1
+    )
+    return np.maximum(out, 0.0).astype(plate.dtype)
 
 
 def composite_reflectance(
     spec: ShotSpec,
     background: NDArray[np.uint8],
     cels: dict[str, ImportedCel],
-    scales: dict[str, float],
+    discs_px: dict[str, float],
     height: int,
     width: int,
     acetate_roundtrip: float,
@@ -444,23 +449,22 @@ def composite_reflectance(
     Back to front, alpha-over with the cel's area coverage, so antialiasing is the area
     mean of the authoring grid. Light that reaches a lower layer through a clear cel pays
     ``acetate_roundtrip`` per cel; a painted pixel sees no acetate above itself (the tracer
-    puts paint and carrier on one sheet).
+    puts paint and carrier on one sheet). ``discs_px`` is each layer's blur circle; shadows a
+    raised sheet casts on the levels below are not modelled.
     """
     bg = _SRGB_DECODE[background[..., :3]]
-    bg = _shifted_scale(bg, scales[spec.layers[0].name], 0.0)
-    out = box_downsample(bg, height, width)
+    out = defocus_sheet(box_downsample(bg, height, width), discs_px[spec.layers[0].name])
     for layer in spec.layers[1:]:
         cel = cels[layer.name]
-        k = scales[layer.name]
-        cov = _shifted_scale(cel.coverage, k, False)
-        surf = cel.surface_srgb()
-        if k != 1.0:
-            surf = _shifted_scale(surf, k, 0)
-        premult = _SRGB_DECODE[surf] * cov[..., None]
-        a = box_downsample(cov, height, width)
-        out = box_downsample(premult, height, width) + (1.0 - a)[..., None] * (
-            acetate_roundtrip * out
+        premult = _SRGB_DECODE[cel.surface_srgb()] * cel.coverage[..., None]
+        sheet = np.dstack(
+            [
+                box_downsample(premult, height, width),
+                box_downsample(cel.coverage, height, width),
+            ]
         )
+        sheet = defocus_sheet(sheet, discs_px[layer.name])
+        out = sheet[..., :3] + (1.0 - sheet[..., 3:]) * (acetate_roundtrip * out)
     return out
 
 
@@ -537,8 +541,9 @@ def build_plates(
     # main
     temp = spec.stand.lamps.temperature_k
     scales = elevation_scale(spec, geom.object_distance_m)
+    discs = {name: raised_disc_px(k, geom) for name, k in scales.items()}
     rgb = composite_reflectance(
-        spec, background, cels, scales, height, width, cal.acetate_roundtrip
+        spec, background, cels, discs, height, width, cal.acetate_roundtrip
     )
     rel = rgb_to_layer_exposure(rgb, stock, temp).astype(np.float64)
     vig = vignette(geom, height, width, cal.vignette)
@@ -679,12 +684,6 @@ def run_preview(
 ) -> PreviewResult:
     """Build plates in 2D, run the film chain, write the print and refilm-style plates."""
     t_start = time.perf_counter()
-    # Cross-screen PSFs take ~16 s to build and depend only on the filter, geometry and
-    # pitch, not on the artwork: keep them on disk across previews (the tracer path's own
-    # cache switch, CELCAM_FILTER_CACHE, wins if the caller set it).
-    os.environ.setdefault(
-        "CELCAM_FILTER_CACHE", str(Path.home() / ".cache" / "celcam" / "filter_psf")
-    )
     spec = loaded.spec
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
