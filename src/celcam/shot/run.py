@@ -48,7 +48,7 @@ from celcam.render import RenderResult, render_chunked
 from celcam.review.compare import ComparePanel, write_compare_viewer
 from celcam.scene.cel_import import (
     ImportedCel,
-    read_binary_mask,
+    read_light_mask,
     read_png,
     require_authoring_oversample,
     sha256_file,
@@ -166,11 +166,11 @@ def _cached_bg(path: Path) -> NDArray[np.uint8]:
     return _BG_CACHE[key].copy()
 
 
-def _cached_mask(path: Path, coverage: str) -> tuple[NDArray[np.bool_], dict[str, object]]:
+def _cached_mask(path: Path, coverage: str) -> tuple[NDArray[Any], dict[str, object]]:
     """Decoded mask: a private copy of the array and a fresh provenance dict per call."""
     key = (sha256_file(path), coverage)
     if key not in _MASK_CACHE:
-        arr, info = read_binary_mask(path, coverage=coverage)
+        arr, info = read_light_mask(path, coverage=coverage)
         arr.setflags(write=False)
         _MASK_CACHE[key] = (arr, info)
     arr, info = _MASK_CACHE[key]
@@ -201,7 +201,7 @@ def load_assets(loaded: LoadedShot) -> dict[str, Any]:
             coverage=layer.coverage,
             alpha=layer.alpha,
         )
-    masks: dict[str, tuple[NDArray[np.bool_], dict[str, object]]] = {}
+    masks: dict[str, tuple[NDArray[Any], dict[str, object]]] = {}
     for tp in spec.t_passes:
         masks[tp.name] = _cached_mask(loaded.asset(tp.mask), tp.coverage)
     shapes = {background.shape[:2]} | {c.shape for c in cels.values()}
@@ -247,7 +247,7 @@ def run_shot(
     assets = load_assets(loaded)
     background: NDArray[np.uint8] = assets["background"]
     cels: dict[str, ImportedCel] = assets["cels"]
-    masks: dict[str, tuple[NDArray[np.bool_], dict[str, object]]] = assets["masks"]
+    masks: dict[str, tuple[NDArray[Any], dict[str, object]]] = assets["masks"]
     art_h, art_w = background.shape[:2]
     oversample = require_authoring_oversample(art_w, width)
     expected_height = width * art_h / art_w

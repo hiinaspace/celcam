@@ -345,6 +345,11 @@ and `print_mtf` of the shot spec (`dye_cloud`, `kodak_2383_datasheet`), wired th
 `celcam validate`, rostrum and dangerous-light numbers are identical. Grain was already CRN in
 `NegativePipeline`; nothing further to switch.
 
+**Graded T-light masks (2026-12-23).** `coverage = "transmission"` on a `[[t_passes]]` reads the
+mask byte / 255 as linear transmission instead of requiring 0 or 255. Exposure is linear in the
+mask, so a binary mask averaged over the positions it takes while the shutter is open gives the
+streak of a move during exposure in one pass. The averaging is the artwork's job.
+
 **Frame-relative T-light softening (R7, 2026-10-20).** `defocus_mm` and the diffusion
 sheet's Beckmann `alpha` are film-plane/angle quantities: one setting blurs 16 mm (gate
 10.26 mm) about twice as much, relative to the frame, as Academy (21.95 mm). A `[[t_passes]]`

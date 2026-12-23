@@ -14,6 +14,7 @@ width is an exact area average in linear light (the kindest honest comparator).
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
@@ -79,7 +80,7 @@ class GlowPass:
     same mask by the same amount instead.
     """
 
-    open_mask: NDArray[np.bool_]  # authoring resolution, True = glows
+    open_mask: NDArray[Any]  # authoring resolution, True (or 1.0) = glows
     gel: GelDecl
     sigma_px: float = 0.0
 

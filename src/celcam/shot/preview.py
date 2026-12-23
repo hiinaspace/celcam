@@ -472,7 +472,7 @@ def composite_reflectance(
 
 
 def t_plate_shape(
-    mask: NDArray[np.bool_],
+    mask: NDArray[Any],
     tp: TPass,
     geom: Geometry,
     height: int,

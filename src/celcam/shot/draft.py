@@ -50,7 +50,7 @@ from celcam.film.print import PrintPipeline, print_mtf_spec
 from celcam.optics.film_format import film_format
 from celcam.scene.cel_import import (
     import_cel,
-    read_binary_mask,
+    read_light_mask,
     read_png,
     require_authoring_oversample,
     sha256_file,
@@ -165,7 +165,7 @@ def cel_layer(
 
 def mask_layer(path: Path, coverage: str, height: int, width: int) -> Float32Array:
     def make() -> Float32Array:
-        mask, _ = read_binary_mask(path, coverage=coverage)
+        mask, _ = read_light_mask(path, coverage=coverage)
         return pv.box_downsample(mask.astype(np.float32), height, width)
 
     return _cached(("mask", sha256_file(path), coverage, height, width), make)
@@ -367,7 +367,7 @@ def draft_plates(
         small = mask_layer(loaded.asset(tp.mask), tp.coverage, height, width)
         # Already at film resolution, so t_plate_shape only convolves.
         shape, _ = pv.t_plate_shape(
-            small,  # ty: ignore[invalid-argument-type]
+            small,
             tp,
             geom,
             height,

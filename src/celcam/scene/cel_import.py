@@ -57,7 +57,7 @@ import hashlib
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import numpy as np
 from numpy.typing import NDArray
@@ -194,6 +194,35 @@ def read_binary_mask(
         values = array
     binary, n_soft = _binarise_alpha(values, coverage, f"mask {path}")
     return binary, {"sha256": sha256_file(path), "soft_pixels": n_soft, "coverage": coverage}
+
+
+def read_light_mask(
+    path: str | Path, *, coverage: str = "binary"
+) -> tuple[NDArray[Any], dict[str, object]]:
+    """Read a T-light mask: binary as :func:`read_binary_mask`, or graded.
+
+    ``coverage = "transmission"`` reads the byte / 255 as the *linear* transmission of the
+    mask (no sRGB decode) and returns float32. Exposure is linear in it, so the average of
+    a binary mask over the positions it takes while the shutter is open gives the streak
+    that movement leaves, in one exposure.
+    """
+    if coverage != "transmission":
+        return read_binary_mask(path, coverage=coverage)
+    array = read_png(path)
+    if array.dtype != np.uint8:
+        raise CelImportError(f"{path}: a transmission mask must be an 8-bit PNG")
+    if array.ndim == 3:
+        if array.shape[2] == 4 and np.any(array[..., 3] != 255):
+            raise CelImportError(f"{path}: a mask must be opaque; it has transparent pixels")
+        if array.shape[2] >= 3 and np.any(array[..., 1:3] != array[..., :1]):
+            raise CelImportError(f"{path}: a mask must be gray (R == G == B)")
+        array = array[..., 0]
+    info: dict[str, object] = {
+        "sha256": sha256_file(path),
+        "soft_pixels": int(np.count_nonzero((array != 0) & (array != 255))),
+        "coverage": coverage,
+    }
+    return array.astype(np.float32) / np.float32(255.0), info
 
 
 @dataclass(frozen=True)

@@ -22,6 +22,8 @@ and is a plain structural bound; none was tuned to make a render pass.
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 from numpy.typing import NDArray
 
@@ -59,7 +61,7 @@ def run_checks(
     main_only_linear: FloatArray,
     exposures: dict[str, FloatArray],
     cels: dict[str, ImportedCel],
-    t_masks: dict[str, NDArray[np.bool_]],
+    t_masks: dict[str, NDArray[Any]],
     width: int,
     height: int,
 ) -> tuple[dict[str, bool], dict[str, object]]:

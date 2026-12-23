@@ -602,7 +602,17 @@ def t_scene(
 
 
 def write_opacity_png(open_mask: np.ndarray, path: Path) -> Path:
-    """Mask opacity (1 = opaque) from a boolean open mask, as an exact 0/1 image."""
+    """Mask opacity (1 = opaque) from an open mask: exact 0/1 if boolean, else graded.
+
+    The scene's mask passes each ray with probability ``1 - opacity``, so the expected
+    exposure is linear in a graded mask.
+    """
+    if open_mask.dtype != np.bool_:
+        level = np.rint((1.0 - open_mask) * 255.0).astype(np.uint8)
+        graded = ("graded_opacity", hashlib.sha256(level.tobytes()).hexdigest(), level.shape)
+        return _cached_asset(
+            graded, Path(path), lambda: np.repeat(level[..., None], 3, axis=-1)
+        )
     key = (
         "opacity",
         hashlib.sha256(np.packbits(open_mask).tobytes()).hexdigest(),

@@ -214,7 +214,9 @@ class TPass(_Base):
     """
 
     name: str
-    mask: str  # white = open (glows), black = opaque
+    # White = open (glows), black = opaque. With coverage = "transmission" the byte / 255 is
+    # the mask's linear transmission, e.g. an open mask averaged over a move during exposure.
+    mask: str
     gel: GelDecl
     exposure_ratio: float = Field(gt=0.0)
     defocus_mm: float = 0.0

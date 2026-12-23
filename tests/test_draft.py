@@ -85,6 +85,51 @@ def test_raised_layer_frames_and_blurs_like_the_tracer(tmp_path):
                 assert np.argmax(ea > level) == pytest.approx(np.argmax(eb > level), abs=1)
 
 
+def test_graded_light_mask_exposes_like_the_tracer(tmp_path):
+    """A mask averaged over a move gives the average of the exposures at each position."""
+    from celcam.film import load_vision3_500t
+    from celcam.render import render
+    from celcam.scene.cel_import import read_light_mask, write_png_rgba
+    from celcam.shot.run import Timings, render_layers
+    from celcam.shot.scene import t_scene, write_opacity_png
+    from celcam.shot.spec import GelDecl, TPass
+
+    levels = np.zeros((AUTH_H, AUTH_W), np.uint8)
+    for i, v in enumerate((255, 128, 32)):
+        levels[:, AUTH_W * (2 * i + 1) // 7 : AUTH_W * (2 * i + 2) // 7] = v
+    write_png_rgba(np.repeat(levels[..., None], 3, axis=-1), tmp_path / "t.png")
+    mask, info = read_light_mask(tmp_path / "t.png", coverage="transmission")
+    assert mask.dtype == np.float32
+    assert info["soft_pixels"] == int(np.count_nonzero((levels == 128) | (levels == 32)))
+
+    tp = TPass(
+        name="t", mask="t.png", coverage="transmission",
+        gel=GelDecl(srgb="#ffffff"), exposure_ratio=4.0,
+    )  # fmt: skip
+    loaded = make_loaded(tmp_path, {})
+    spec = loaded.spec.model_copy(update={"t_passes": [tp]})
+    loaded = loaded.model_copy(update={"spec": spec})
+    plates, geom = draft.draft_plates(loaded, WIDTH)
+    scene = t_scene(
+        spec, geom, load_vision3_500t().bands(), tp,
+        opacity_png=write_opacity_png(mask, tmp_path / "o.png"), spp=1024, seed=1,
+        sheet_hw=(geom.field_w_m / 2, geom.field_w_m / 2 * AUTH_H / AUTH_W), name="t",
+    )  # fmt: skip
+    traced = render_layers(scene, 1024, 1, render, Timings({}), "t").sum(axis=-1)
+    for plate in (
+        traced,
+        plates["t"].sum(axis=-1),
+        build_plates(loaded, WIDTH).plates["t"].sum(axis=-1),
+    ):
+        mid = plate[plate.shape[0] // 3 : -(plate.shape[0] // 3)]
+        bar = [
+            mid[:, round(WIDTH * (2 * i + 1.5) / 7) + np.arange(-2, 3)].mean() for i in range(3)
+        ]
+        # The outer bars are equally far from the axis, so lens shading cancels between them.
+        assert bar[2] / bar[0] == pytest.approx(32 / 255, rel=0.05)
+        assert bar[1] / bar[0] == pytest.approx(128 / 255, rel=0.08)
+
+
 def test_edited_artwork_is_not_served_from_the_cache(tmp_path):
     from celcam.scene.cel_import import read_png, write_png_rgba
 
