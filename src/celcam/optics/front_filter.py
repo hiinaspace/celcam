@@ -34,6 +34,7 @@ import math
 import os
 from collections import OrderedDict
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Annotated, Any, Literal
 
@@ -222,18 +223,34 @@ _NU_CACHE: OrderedDict[str, object] = OrderedDict()
 _NU_CACHE_MAX = 2
 
 
+@lru_cache(maxsize=1)
+def _source_digest() -> str:
+    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:8]
+
+
+def _disk_path(key: str) -> Path | None:
+    """Where a PSF lives on disk; ``CELCAM_FILTER_CACHE`` moves it, or turns it off if empty.
+
+    A cross-screen PSF takes 8 to 20 s to build and depends only on the filter, geometry and
+    pitch. The name carries this file's own digest, so editing the optics never serves a PSF
+    built by the old code.
+    """
+    root = os.environ.get("CELCAM_FILTER_CACHE")
+    if root is None:
+        root = str(Path.home() / ".cache" / "celcam" / "filter_psf")
+    return Path(root) / f"{key}-{_source_digest()}.npz" if root else None
+
+
 def _cache_get(key: str) -> Any:
     if key in _MEM_CACHE:
         _MEM_CACHE.move_to_end(key)
         return _MEM_CACHE[key]
-    root = os.environ.get("CELCAM_FILTER_CACHE")
-    if root:
-        path = Path(root) / f"{key}.npz"
-        if path.exists():
-            with np.load(path, allow_pickle=True) as z:  # our own cache files (info is a dict)
-                value = (z["kernel"], dict(z["info"].item()))
-            _cache_put(key, value, write_disk=False)
-            return value
+    path = _disk_path(key)
+    if path is not None and path.exists():
+        with np.load(path, allow_pickle=True) as z:  # our own cache files (info is a dict)
+            value = (z["kernel"], dict(z["info"].item()))
+        _cache_put(key, value, write_disk=False)
+        return value
     return None
 
 
@@ -241,12 +258,14 @@ def _cache_put(key: str, value: object, write_disk: bool = True) -> None:
     _MEM_CACHE[key] = value
     while len(_MEM_CACHE) > _MEM_CACHE_MAX:
         _MEM_CACHE.popitem(last=False)
-    root = os.environ.get("CELCAM_FILTER_CACHE")
-    if root and write_disk and isinstance(value, tuple) and len(value) == 2:
-        Path(root).mkdir(parents=True, exist_ok=True)
-        np.savez(
-            Path(root) / f"{key}.npz", kernel=value[0], info=np.array(value[1], dtype=object)
-        )
+    path = _disk_path(key) if write_disk else None
+    if path is not None and isinstance(value, tuple) and len(value) == 2:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Write then rename: several processes may want the same PSF at once.
+        tmp = path.with_suffix(f".{os.getpid()}.tmp")
+        with tmp.open("wb") as fh:
+            np.savez(fh, kernel=value[0], info=np.array(value[1], dtype=object))
+        tmp.replace(path)
 
 
 def _key(*parts: object) -> str:
