@@ -1,0 +1,118 @@
+"""Draft previews must be the preview, evaluated faster."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from celcam.determinism import configure
+from celcam.film import HalationSpec
+from celcam.film.negative import apply_halation
+from celcam.shot import draft
+from celcam.shot.preview import build_plates, film_chain
+from shot_fixture import AUTH_H, AUTH_W, make_loaded, render_raw
+
+WIDTH = 96
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _variant():
+    configure("llvm_ad_spectral")
+
+
+@pytest.fixture(autouse=True)
+def _cache(tmp_path, monkeypatch):
+    monkeypatch.setenv("CELCAM_DRAFT_CACHE", str(tmp_path / "draft"))
+
+
+def test_film_blur_matches_apply_halation():
+    exposure = np.random.default_rng(3).random((90, 121, 3)) ** 6
+    for pitch in (10.0, 43.0):
+        got = draft.film_blur(exposure, pitch, HalationSpec())
+        ref = apply_halation(exposure, pitch, HalationSpec())
+        # The halo blurs an already blurred frame there and the raw frame's reflection
+        # here, so only the border can differ.
+        assert got[20:-20, 20:-20] == pytest.approx(ref[20:-20, 20:-20], rel=2e-3)
+        assert got.mean() == pytest.approx(ref.mean(), rel=1e-3)
+
+
+def _glow_shot(tmp):
+    from test_preview import _shot
+
+    loaded = _shot(tmp)
+    film = loaded.spec.film.model_copy(update={"grain": True, "halation": True})
+    return loaded.model_copy(update={"spec": loaded.spec.model_copy(update={"film": film})})
+
+
+def test_draft_matches_the_preview(tmp_path):
+    loaded = _glow_shot(tmp_path)
+    built = build_plates(loaded, WIDTH)
+    ref, *_ = film_chain(built.plates, loaded.spec, built.geometry, 7)
+    for _ in range(2):  # cold, then from the layer cache (stored as float16)
+        got = draft.draft_frame(loaded, WIDTH, seed=7)
+        for name, plate in built.plates.items():
+            # Layers are stored as float16 (5e-4 per value); where a cel edge covers most of
+            # a pixel the small remainder magnifies it. Measured worst pixel: 2.2e-3.
+            assert got.plates[name] == pytest.approx(plate, rel=4e-3, abs=1e-6 * plate.max())
+        # One 8-bit step near mid grey is about 0.004 in linear light.
+        assert np.abs(got.linear - ref)[4:-4, 4:-4].max() < 0.012
+        assert np.abs(got.linear - ref).mean() < 0.001
+
+
+def test_raised_layer_frames_and_blurs_like_the_tracer(tmp_path):
+    """The tracer cuts a raised sheet down and perspective enlarges it again; the preview once
+    did only the first half, and kept the sheet sharp."""
+    mark = np.zeros((AUTH_H, AUTH_W), dtype=bool)
+    mark[: AUTH_H // 3, : AUTH_W // 3] = True
+    loaded = make_loaded(tmp_path, {"mid": np.zeros_like(mark), "top": mark})
+    layers = list(loaded.spec.layers)
+    layers[2] = layers[2].model_copy(update={"elevation_mm": 250.0})
+    lens = loaded.spec.lens.model_copy(update={"focus_layer": "mid", "f_number": 4.0})
+    spec = loaded.spec.model_copy(update={"layers": layers, "lens": lens})
+    loaded = loaded.model_copy(update={"spec": spec})
+    traced = np.asarray(render_raw(loaded, tmp_path, width=64, spp=256))[..., 1]
+    for plate in (
+        build_plates(loaded, 64).plates["main"][..., 1],
+        draft.draft_plates(loaded, 64)[0]["main"][..., 1],
+    ):
+        a, b = (p / np.median(p[-20:, -20:]) for p in (plate, traced))
+        # Edge position and width along a row and a column through the mark.
+        for ea, eb in (
+            (a[4:10].mean(0), b[4:10].mean(0)),
+            (a[:, 4:10].mean(1), b[:, 4:10].mean(1)),
+        ):
+            for level in (0.3, 0.5, 0.7):
+                assert np.argmax(ea > level) == pytest.approx(np.argmax(eb > level), abs=1)
+
+
+def test_edited_artwork_is_not_served_from_the_cache(tmp_path):
+    from celcam.scene.cel_import import read_png, write_png_rgba
+
+    loaded = _glow_shot(tmp_path)
+    before = draft.draft_plates(loaded, WIDTH)[0]["main"]
+    write_png_rgba(np.full_like(read_png(tmp_path / "bg.png"), 60), tmp_path / "bg.png")
+    after = draft.draft_plates(loaded, WIDTH)[0]["main"]
+    assert after.mean() < 0.6 * before.mean()
+
+
+def test_double_exposure_mixes_main_plates_by_share(tmp_path):
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    a = make_loaded(tmp_path / "a", {}, bg_srgb=(40, 40, 40))
+    b = make_loaded(tmp_path / "b", {}, bg_srgb=(200, 200, 200))
+    pa, pb = (draft.draft_plates(s, WIDTH)[0]["main"] for s in (a, b))
+    mix = draft.draft_frame(a, WIDTH, exposures=[(b, 0.25)]).plates["main"]
+    assert mix == pytest.approx(0.75 * pa + 0.25 * pb)
+    with pytest.raises(ValueError, match="more than 1"):
+        draft.draft_frame(a, WIDTH, exposures=[(b, 1.5)])
+
+
+def test_cache_is_pruned_oldest_first(tmp_path):
+    import os
+
+    root = draft.cache_dir()
+    for i in range(4):
+        np.save(root / f"{i}.npy", np.zeros(1000, np.uint8))
+        os.utime(root / f"{i}.npy", (i, i))
+    draft.prune_cache(limit=2500)
+    assert sorted(p.name for p in root.glob("*.npy")) == ["2.npy", "3.npy"]

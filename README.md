@@ -98,6 +98,27 @@ includes warm/cold grain cost, flat-field standard deviations and radial power
 spectrum differences. For a sandbox without `/work`, set `CELCAM_RUN_ROOT` to
 a writable scratch directory when running the full test suite.
 
+### Drafts and draft loops
+
+`celcam draft` is the same preview made fast enough to choose with: held artwork is
+composited once and kept in `~/.cache/celcam/draft`, and the film steps use tables and one
+FFT per channel.
+
+```bash
+uv run celcam draft shot.toml --out out/draft                # one frame, 512 px
+uv run celcam draft frames/f*.toml --out out/loop --fps 24   # frames and loop.mp4
+```
+
+On eight reference shots, a warm frame takes 0.2 to 0.3 s at 512 px and 0.6 to 1.7 s at
+1024 px, against about 9 s for a warm trace (GPU) and 5 s for `celcam preview`. Wherever two
+traces with different seeds agree on which of two prints is brighter, more contrasty, more
+colourful or glows more, the 1024 px draft agrees too in 164 of 165 pairs across shots and
+1250 of 1255 pairs across settings of one shot (`tools/preview_rank`).
+
+Do not judge these from a draft: grain and fine texture (127 of 146 pairs), the darkest
+blacks, small highlights at 512 px, the shadow a raised layer casts on the level below, and
+the outermost edge of the frame.
+
 ## What is checked
 
 Analytic fixtures, graded against closed form rather than against a saved image:
