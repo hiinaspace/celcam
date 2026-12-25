@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import time
 from collections.abc import Sequence
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 
@@ -64,6 +66,20 @@ def render(spec: SceneSpec, seed: int | None = None) -> RenderResult:
     )
 
 
+_trace_gate: AbstractContextManager[Any] = nullcontext()
+
+
+def set_trace_gate(gate: AbstractContextManager[Any]) -> None:
+    """Hold ``gate`` while :func:`render_chunked` traces.
+
+    Processes that share one graphics card share one lock here, so a single process
+    traces at a time while the others load artwork or develop film. Seconds spent
+    waiting for the gate are not counted as transport.
+    """
+    global _trace_gate
+    _trace_gate = gate
+
+
 def render_chunked(
     spec: SceneSpec, chunks: Sequence[tuple[int, int]]
 ) -> tuple[SpectralImage, float]:
@@ -80,20 +96,21 @@ def render_chunked(
 
     scene = build(spec)
     total_spp = sum(n for n, _ in chunks)
-    start = time.perf_counter()
-    acc = None
-    for n, seed in chunks:
-        # ty: the stub declares seed as mi.UInt32; the runtime takes a Python int.
-        # float64 accumulator: summing ~100 float32 chunks on the GPU would add rounding
-        # the old host-side float64 sum did not have.
-        piece = mi.TensorXf64(  # ty: ignore[call-non-callable]  (variant-dependent attribute)
-            mi.render(scene, spp=n, seed=seed)  # ty: ignore[invalid-argument-type]
-        ) * float(n)
-        acc = piece if acc is None else acc + piece
+    with _trace_gate:
+        start = time.perf_counter()
+        acc = None
+        for n, seed in chunks:
+            # ty: the stub declares seed as mi.UInt32; the runtime takes a Python int.
+            # float64 accumulator: summing ~100 float32 chunks on the GPU would add rounding
+            # the old host-side float64 sum did not have.
+            piece = mi.TensorXf64(  # ty: ignore[call-non-callable]
+                mi.render(scene, spp=n, seed=seed)  # ty: ignore[invalid-argument-type]
+            ) * float(n)
+            acc = piece if acc is None else acc + piece
+            dr.eval(acc)
+        assert acc is not None
+        acc = acc / float(total_spp)
         dr.eval(acc)
-    assert acc is not None
-    acc = acc / float(total_spp)
-    dr.eval(acc)
-    dr.sync_thread()
-    seconds = time.perf_counter() - start
+        dr.sync_thread()
+        seconds = time.perf_counter() - start
     return from_render(np.array(acc), spec.film.channel_names), seconds

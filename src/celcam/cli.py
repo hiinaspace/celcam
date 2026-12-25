@@ -1047,6 +1047,34 @@ def preview(
         typer.echo(json.dumps(report, indent=2))
 
 
+@app.command("shot-sequence")
+def shot_sequence(
+    sheet: Path = typer.Argument(..., help="Exposure sheet (.json), as for `celcam draft`."),
+    out: Path = typer.Option(..., "--out", "-o", help="Output directory."),
+    width: int = typer.Option(384, min=32, help="Render width in pixels."),
+    spp: int = typer.Option(64, min=1, help="Samples per pixel for each pass."),
+    jobs: int = typer.Option(
+        3, min=1, help="Processes. One traces at a time; the others do CPU work."
+    ),
+    variant: str = typer.Option(DEFAULT_VARIANT),
+) -> None:
+    """Trace every unfinished frame of a sheet, overlapping CPU and tracing work."""
+    from celcam.shot.draft import read_sheet
+    from celcam.shot.sequence import render_sequence
+
+    done = render_sequence(
+        read_sheet(sheet),
+        out,
+        width=width,
+        spp=spp,
+        variant=variant,
+        jobs=jobs,
+        thread_count=env_thread_override(),
+        on_done=lambda task, s: typer.echo(f"frame {task.index} {s:.1f} s"),
+    )
+    typer.echo(f"{done} frames rendered into {out}")
+
+
 @app.command()
 def draft(
     specs: list[Path] = typer.Argument(

@@ -642,5 +642,8 @@ def run_shot(
         "environment": environment_provenance(),
     }
     metrics = out_dir / "metrics.json"
-    metrics.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    # Written last and in one step: its presence means the frame is finished.
+    partial = out_dir / ".metrics.json.tmp"
+    partial.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    partial.replace(metrics)
     return ShotResult(out_dir, print_png, comparator_png, metrics, viewer, checks)
