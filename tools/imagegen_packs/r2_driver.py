@@ -1,6 +1,6 @@
 """Round-2 renders in one process (amortises startup and kernel compiles).
 
-usage (sayu, repo root, under the GPU flock):
+usage (GPU machine, repo root, under the GPU flock):
   nix develop -c uv run python runs/imagegen-r2/r2_driver.py stills neon_alley forest_multiplane platform_pan
   nix develop -c uv run python runs/imagegen-r2/r2_driver.py motion 36      # one render per drawing
   nix develop -c uv run python runs/imagegen-r2/r2_driver.py frames 36      # 2 frames/drawing, own grain seed each

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Fetch round-4 frames from sayu, encode the clip, build review stills (reference GIF frame beside the render).
+# Fetch round-4 frames from the render machine ($RENDER_HOST, an ssh name), encode the clip, build review stills (reference GIF frame beside the render).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 R=r4; V=${REVIEW_DIR:-$HOME/celcam-review}/cel-camera-sim-imagegen-packs-r4
 mkdir -p $R/frames "$V"
-for f in $(ssh sayu 'cd ~/code/cel-camera-sim/runs/imagegen-r4/out/motion_frames && ls -d f*'); do
-  [ -e $R/frames/$f.png ] || scp -q sayu:code/cel-camera-sim/runs/imagegen-r4/out/motion_frames/$f/print/print_k75p.png $R/frames/$f.png
+for f in $(ssh ${RENDER_HOST:?} 'cd ~/code/cel-camera-sim/runs/imagegen-r4/out/motion_frames && ls -d f*'); do
+  [ -e $R/frames/$f.png ] || scp -q ${RENDER_HOST:?}:code/cel-camera-sim/runs/imagegen-r4/out/motion_frames/$f/print/print_k75p.png $R/frames/$f.png
 done
 ffmpeg -loglevel error -y -framerate 24 -i $R/frames/f%03d.png -vf "crop=iw:ih-mod(ih\,2)" -c:v libx264 -crf 16 -pix_fmt yuv420p $R/island_r4.mp4
 ffmpeg -loglevel error -y -stream_loop 2 -i $R/island_r4.mp4 -c copy $R/island_r4_x3.mp4

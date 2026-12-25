@@ -1,4 +1,4 @@
-"""Round-5 renders in one process (sayu, repo root, under the GPU flock).
+"""Round-5 renders in one process (GPU machine, repo root, under the GPU flock).
 
   nix develop -c uv run python runs/imagegen-r5/r3_driver.py still              # island_house hold, 1024 px 4096 spp
   nix develop -c uv run python runs/imagegen-r5/r3_driver.py motion 48          # one render per drawing, 2048 spp

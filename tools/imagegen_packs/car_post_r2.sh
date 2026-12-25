@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Fetch the car loop frames from sayu, encode the 2 s loop (and x4 for review), build review stills.
+# Fetch the car loop frames from the render machine ($RENDER_HOST, an ssh name), encode the 2 s loop (and x4 for review), build review stills.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 R=car_loop/render_r2; V=${REVIEW_DIR:-$HOME/celcam-review}/cel-camera-sim-car-loop
 mkdir -p $R/frames "$V"
 for f in $(seq -w 0 47); do
-  [ -e $R/frames/f$f.png ] || scp -q sayu:code/cel-camera-sim/runs/imagegen-car-r2/out/f$f/print_k75p.png $R/frames/f$f.png
+  [ -e $R/frames/f$f.png ] || scp -q ${RENDER_HOST:?}:code/cel-camera-sim/runs/imagegen-car-r2/out/f$f/print_k75p.png $R/frames/f$f.png
 done
 ffmpeg -loglevel error -y -framerate 24 -i $R/frames/f%02d.png -vf "crop=iw:ih-mod(ih\,2)" -c:v libx264 -crf 16 -pix_fmt yuv420p $R/car_loop.mp4
 ffmpeg -loglevel error -y -stream_loop 3 -i $R/car_loop.mp4 -c copy $R/car_loop_x4.mp4

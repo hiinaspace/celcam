@@ -509,7 +509,7 @@
     "worktree": "/home/s/code/cel-camera-sim"
   },
   "environment": {
-    "host": "sayu",
+    "host": "desktop",
     "platform": "Linux-7.3.0-x86_64-with-glibc2.44",
     "python": "3.13.13",
     "mitsuba": "3.9.1",

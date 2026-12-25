@@ -1,4 +1,4 @@
-"""Render the car loop frames (sayu, repo root, under the GPU flock). Each frame is its own shot (the pan
+"""Render the car loop frames (GPU machine, repo root, under the GPU flock). Each frame is its own shot (the pan
 moves every frame), with its own grain seed in the TOML.
   nix develop -c uv run python runs/imagegen-car-r2/car_driver.py 0 48     # frames [a, b)
 """

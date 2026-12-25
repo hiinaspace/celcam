@@ -6,7 +6,7 @@ Reuse it for further shots of the mech-vr game model.
 ## Pipeline
 
 1. **One Blender scene, every layer from it** (`scene.py <config.json>`, EEVEE on the RTX 4090 desktop under
-   `flock /tmp/sayu-gpu.lock`, skip if `pgrep -x monado-service`).
+   `flock ${GPU_LOCK:-/tmp/gpu.lock}`, skip if `pgrep -x monado-service`).
    - Game-visible meshes only: `p3.godot.glb`, viewer_data defaults (P3 armour/weapons, L7 skirt), plus
      `head_frame__P3` (it carries the mono-eye). No blockout/ghost/package.
    - Moving parts become their own object by vertex group (`head_eye` faces split with bmesh), so the held

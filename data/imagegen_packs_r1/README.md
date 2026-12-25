@@ -12,8 +12,8 @@ decomposition only), the celcam shot TOML plus `convert_stats.json`, and `sim_me
 (1024 px, 4096 spp, cuda_ad_spectral, night_street settings, untuned).
 
 Images are not committed (about 130 MB on the laptop, plus 4096 x 2986 shot assets and EXRs on
-the RTX 4090 desktop). Their sha256s are in `SHA256SUMS.natto` (the laptop; paths relative to
-`~/code/cel-camera-sim/out/imagegen-packs/`) and `SHA256SUMS.sayu` (the desktop; relative to
+the RTX 4090 desktop). Their sha256s are in `SHA256SUMS.laptop` (the laptop; paths relative to
+`~/code/cel-camera-sim/out/imagegen-packs/`) and `SHA256SUMS.desktop` (the desktop; relative to
 `~/code/cel-camera-sim/runs/imagegen-r1/`).
 
 Tools: `tools/imagegen_packs/` (briefs, check_pack.py, to_shot.py, sheet.py, run_r1.sh). The Python

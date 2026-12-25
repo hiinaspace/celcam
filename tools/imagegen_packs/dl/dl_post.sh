@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Fetch an audition loop's frames from sayu (out_fast), encode, measure the loop seam.  usage: dl_post.sh <shot>
+# Fetch an audition loop's frames from the render machine ($RENDER_HOST, an ssh name) (out_fast), encode, measure the loop seam.  usage: dl_post.sh <shot>
 set -euo pipefail
 cd "$(dirname "$0")"; S=$1; R=renders/$S; mkdir -p $R/frames
 for f in $(seq -w 0 47); do
-  [ -e $R/frames/f$f.png ] || scp -q sayu:code/cel-camera-sim/runs/dl/${DL_OUT:-out_v2}/$S/f$f/print_k75p.png $R/frames/f$f.png
+  [ -e $R/frames/f$f.png ] || scp -q ${RENDER_HOST:?}:code/cel-camera-sim/runs/dl/${DL_OUT:-out_v2}/$S/f$f/print_k75p.png $R/frames/f$f.png
 done
 ffmpeg -loglevel error -y -framerate 24 -i $R/frames/f%02d.png -vf "crop=iw:ih-mod(ih\,2)" -c:v libx264 -crf 16 -pix_fmt yuv420p $R/$S.mp4
 ffmpeg -loglevel error -y -stream_loop 2 -framerate 24 -i $R/frames/f%02d.png -vf "scale=800:-2" -c:v libx264 -crf 30 -pix_fmt yuv420p $R/${S}_review.mp4

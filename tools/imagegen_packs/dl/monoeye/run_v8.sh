@@ -17,7 +17,7 @@ cd ~/code/cel-camera-sim
 for v in p; do
   mkdir -p $R/shots; ln -sfn $R/shot_v8$v $R/shots/monoeye
   while pgrep -x monado-service >/dev/null; do sleep 60; done
-  DL_RUNS=$R DL_OUT=trace_v8$v flock /tmp/sayu-gpu.lock nix develop -c uv run python tools/imagegen_packs/dl/dl_driver.py monoeye monoeye 0 96 > $R/v8${v}_trace.log 2>&1
+  DL_RUNS=$R DL_OUT=trace_v8$v flock ${GPU_LOCK:-/tmp/gpu.lock} nix develop -c uv run python tools/imagegen_packs/dl/dl_driver.py monoeye monoeye 0 96 > $R/v8${v}_trace.log 2>&1
   mkdir -p $R/trace8${v}_frames; for f in $(seq -w 0 95); do cp $R/trace_v8$v/monoeye/f$f/print_k75p.png $R/trace8${v}_frames/f$f.png; done
   nix-shell -p ffmpeg --run "ffmpeg -y -loglevel error -framerate 24 -stream_loop 2 -i $R/trace8${v}_frames/f%02d.png -vf scale=1024:748 -c:v libx264 -pix_fmt yuv420p -crf 18 $R/monoeye_trace_v8$v.mp4"
   echo TRACE_DONE_$v
