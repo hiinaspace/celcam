@@ -34,11 +34,11 @@ from celcam.film import (
     HalationSpec,
     NegativePipeline,
     PrintPipeline,
+    develop_to_display,
     fit_k75p_neutral_proxy_500t_2383,
     invert_profile_midscale_neutral,
     load_kodak_2383,
     load_vision3_500t,
-    scan_spectral_density,
 )
 from celcam.film.gamut import DisplayGamut, gamut_report, srgb8
 from celcam.imageio import SpectralImage, write_exr
@@ -425,14 +425,7 @@ def run_shot(
     film_pitch_um = pipeline.pitch_um(total)
 
     def develop(exposure: FloatArray) -> FloatArray:
-        neg = pipeline.process_exposure(exposure)
-        printed = printer.process(neg, pitch_um=film_pitch_um)
-        return scan_spectral_density(
-            printed.spectral_density,
-            printed.wavelengths_nm,
-            endpoint="k75p_projector",
-            chromatic_adaptation=True,
-        ).linear_srgb
+        return develop_to_display(exposure, pipeline, printer)
 
     final_linear = develop(total)
     main_only_linear = develop(used["main"]) if diagnostics else None

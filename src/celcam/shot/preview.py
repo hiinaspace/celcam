@@ -51,11 +51,11 @@ from celcam.film import (
     HalationSpec,
     NegativePipeline,
     PrintPipeline,
+    develop_to_display,
     fit_k75p_neutral_proxy_500t_2383,
     invert_profile_midscale_neutral,
     load_kodak_2383,
     load_vision3_500t,
-    scan_spectral_density,
 )
 from celcam.film.gamut import DisplayGamut, gamut_report, srgb8
 from celcam.film.negative import GrainMode
@@ -650,18 +650,7 @@ def film_chain(
     )
     printer = PrintPipeline(print_stock, timing.light, print_mtf=spec.film.print_mtf)
     pitch = pipeline.pitch_um(total)
-    neg = pipeline.process_exposure(total, timings=timings)
-    start = time.perf_counter()
-    printed = printer.process(neg, pitch_um=pitch)
-    timings["print"] = time.perf_counter() - start
-    start = time.perf_counter()
-    linear = scan_spectral_density(
-        printed.spectral_density,
-        printed.wavelengths_nm,
-        endpoint="k75p_projector",
-        chromatic_adaptation=True,
-    ).linear_srgb
-    timings["scan"] = time.perf_counter() - start
+    linear = develop_to_display(total, pipeline, printer, timings=timings)
     return (
         linear,
         total,

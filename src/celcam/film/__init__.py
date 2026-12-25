@@ -11,6 +11,7 @@ from celcam.film.calibration import (
     invert_profile_midscale_neutral,
     midscale_negative,
 )
+from celcam.film.develop import develop_to_display
 from celcam.film.negative import (
     GRAIN_STRUCTURES,
     SCATTER_PROFILES,
@@ -57,6 +58,7 @@ __all__ = [
     "PrinterLight",
     "ProfileNeutralInversion",
     "ScalarVisualDensityTiming",
+    "develop_to_display",
     "film_stage_mtf",
     "fit_k75p_neutral_proxy_500t_2383",
     "fit_scalar_visual_density_500t_2383",

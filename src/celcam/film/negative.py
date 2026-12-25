@@ -520,10 +520,10 @@ class NegativePipeline:
         height, width = exposure.shape[:2]
         return self.film_format.pitch_um(width, height, self.crop)
 
-    def process_exposure(
+    def develop_density(
         self, exposure: np.ndarray, *, timings: dict[str, float] | None = None
-    ) -> NegativeImage:
-        """Develop three linear layer exposures into a spectral negative."""
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Halation, H-D curves and grain: ``(layer exposure, layer density)``."""
         exposure = np.asarray(exposure, dtype=np.float64)
         pixel_size_um = self.pitch_um(exposure)
         start = time.perf_counter()
@@ -546,12 +546,19 @@ class NegativePipeline:
                     density, self.stock, pixel_size_um, self.grain, seed=self.seed
                 )
         grained = time.perf_counter()
+        if timings is not None:
+            timings.update(negative_without_grain=developed - start, grain=grained - developed)
+        return spatial, density
+
+    def process_exposure(
+        self, exposure: np.ndarray, *, timings: dict[str, float] | None = None
+    ) -> NegativeImage:
+        """Develop three linear layer exposures into a spectral negative."""
+        spatial, density = self.develop_density(exposure, timings=timings)
+        start = time.perf_counter()
         spectral = reconstruct_spectral_density(density, self.stock)
         if timings is not None:
-            timings.update(
-                negative_without_grain=developed - start + time.perf_counter() - grained,
-                grain=grained - developed,
-            )
+            timings["negative_without_grain"] += time.perf_counter() - start
         return NegativeImage(
             layer_exposure=spatial,
             layer_density=density,

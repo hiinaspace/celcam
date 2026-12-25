@@ -28,11 +28,11 @@ from celcam.film import (
     GrainSpec,
     NegativePipeline,
     PrintPipeline,
+    develop_to_display,
     fit_k75p_neutral_proxy_500t_2383,
     halation_spec_for_scatter_profile,
     load_kodak_2383,
     load_vision3_500t,
-    scan_spectral_density,
 )
 from celcam.film.gamut import DisplayGamut, gamut_report, srgb8
 from celcam.film.print import print_mtf_spec
@@ -265,16 +265,10 @@ def refilm(
         grain=GrainSpec(structure=grain_structure) if spec.film.grain else None,
         seed=seed,
     )
-    neg = pipeline.process_exposure(total)
-    printed = PrintPipeline(
+    printer = PrintPipeline(
         print_stock, timing.light, print_mtf=print_mtf, print_path=print_path
-    ).process(neg, pitch_um=pipeline.pitch_um(total))
-    linear = scan_spectral_density(
-        printed.spectral_density,
-        printed.wavelengths_nm,
-        endpoint="k75p_projector",
-        chromatic_adaptation=True,
-    ).linear_srgb
+    )
+    linear = develop_to_display(total, pipeline, printer)
 
     git = subprocess.run(
         ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
